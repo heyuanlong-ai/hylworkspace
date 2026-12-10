@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教材学习工作台</title>
+<style>
+  :root {
+    --bg: #f4f7fd;
+    --panel: #ffffff;
+    --line: #e3ebf7;
+    --text: #1f2b45;
+    --text-sub: #6b7a94;
+    --brand: #4f8cff;
+    --green: #17b98a;
+    --orange: #ff8a3d;
+    --red: #f2555a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    padding: 20px 24px 40px;
+  }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .title { font-size: 22px; font-weight: 700; }
+  .sub { color: var(--text-sub); font-size: 13px; margin-top: 5px; }
+  .tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  select, input, button {
+    font-family: inherit;
+    font-size: 13px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--text);
+    border-radius: 9px;
+    padding: 8px 12px;
+    outline: none;
+  }
+  button { cursor: pointer; transition: 0.16s; }
+  button:hover { border-color: var(--brand); color: var(--brand); }
+  button.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  button.primary:hover { background: #3b7bf0; color: #fff; }
+  button.ghost { background: #f7faff; }
+  .tabs { display: flex; gap: 10px; margin: 18px 0 14px; flex-wrap: wrap; }
+  .tab {
+    padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line);
+    background: #fff; cursor: pointer; font-size: 13px; color: var(--text-sub);
+  }
+  .tab.active { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 600; }
+  .summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+  .mini { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .mini .k { color: var(--text-sub); font-size: 12px; }
+  .mini .v { font-size: 24px; font-weight: 700; margin-top: 6px; }
+  .mini .v small { font-size: 12px; font-weight: 400; color: var(--text-sub); margin-left: 4px; }
+  .unit { background: #fff; border: 1px solid var(--line); border-radius: 14px; margin-bottom: 12px; overflow: hidden; }
+  .unit-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px; cursor: pointer; gap: 12px;
+  }
+  .unit-head:hover { background: #f8fbff; }
+  .unit-title { font-weight: 700; font-size: 15px; }
+  .unit-theme { color: var(--text-sub); font-size: 12px; margin-top: 4px; }
+  .unit-progress { color: var(--text-sub); font-size: 12px; white-space: nowrap; }
+  .unit-bar { height: 4px; background: #eef3fb; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+  .unit-bar > i { display: block; height: 100%; background: linear-gradient(90deg, #4f8cff, #6fa6ff); border-radius: 999px; }
+  .filter-bar {
+    display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 14px; margin-bottom: 14px;
+  }
+  .filter-bar input { flex: 1; min-width: 180px; }
+  .filter-bar .hint { font-size: 12px; color: var(--text-sub); }
+  .empty-tip { padding: 24px; text-align: center; color: var(--text-sub); font-size: 13px; }
+  .lessons { border-top: 1px dashed var(--line); padding: 12px 18px 16px; display: none; }
+  .lessons.open { display: block; }
+  .lesson { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+  .lesson:last-child { margin-bottom: 0; }
+  .l-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .l-name { font-weight: 600; font-size: 14px; }
+  .l-badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #eef4ff; color: var(--brand); margin-left: 8px; }
+  .l-status { font-size: 11px; padding: 2px 9px; border-radius: 999px; }
+  .s0 { background: #f1f4f9; color: #8798b4; }
+  .s1 { background: #fff4e6; color: var(--orange); }
+  .s2 { background: #e8faf3; color: var(--green); }
+  .s3 { background: #eaf1ff; color: var(--brand); }
+  .l-words { margin-top: 9px; font-size: 13px; line-height: 1.75; color: #32405c; }
+  .l-words b { color: var(--brand); font-weight: 600; }
+  .l-points { margin-top: 6px; font-size: 12.5px; line-height: 1.75; color: var(--text-sub); }
+  .l-goal {
+    margin-top: 10px; border-left: 3px solid var(--brand); background: #f5f9ff;
+    border-radius: 0 10px 10px 0; padding: 10px 14px;
+  }
+  .l-sec-title {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 700; color: #40506e; margin-bottom: 6px;
+  }
+  .l-sec-title span.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); }
+  .l-goal .l-sec-title { color: var(--brand); }
+  .l-goal .l-sec-title span.dot { background: var(--brand); }
+  .l-text { font-size: 12.5px; line-height: 1.85; color: #3d4c68; white-space: pre-wrap; word-break: break-word; }
+  .l-block {
+    margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; background: #fcfdff;
+  }
+  .l-block.content-block { background: #fffdf8; border-color: #f2e6cf; }
+  .l-block.content-block .l-sec-title { color: #b0741c; }
+  .l-block.content-block .l-sec-title span.dot { background: #e6a23c; }
+  .l-block .l-text { color: #3a4152; }
+  .l-block.collapsed .l-text { max-height: 190px; overflow: hidden; position: relative; }
+  .l-block.collapsed .l-text::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 54px;
+    background: linear-gradient(to bottom, rgba(255,253,248,0), #fffdf8);
+  }
+  .l-toggle {
+    margin-top: 8px; font-size: 12px; padding: 4px 12px; border-radius: 8px;
+    background: #fff; border: 1px solid var(--line); color: var(--brand);
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .chip {
+    font-size: 12px; padding: 3px 10px; border-radius: 999px;
+    background: #eef4ff; color: #33507f; border: 1px solid #dfe9fb;
+  }
+  .nw-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .nw-item {
+    display: flex; flex-direction: column; align-items: center;
+    min-width: 40px; padding: 6px 8px; border-radius: 8px;
+    background: #fff; border: 1px solid #e7edf7;
+  }
+  .nw-item .py { font-size: 10.5px; color: #8798b4; line-height: 1.2; }
+  .nw-item .hz { font-size: 16px; font-weight: 600; color: #2b3b58; line-height: 1.3; }
+  .l-actions { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .l-actions select { padding: 6px 10px; font-size: 12px; }
+  .l-actions button { padding: 6px 12px; font-size: 12px; }
+  .calc-box { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-top: 18px; }
+  .calc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .calc-item { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; align-items: center; gap: 8px; }
+  .calc-item .expr { font-weight: 600; font-size: 15px; }
+  .calc-item input { width: 62px; padding: 5px 8px; text-align: center; }
+  .calc-item.right { border-color: var(--green); background: #f3fdf9; }
+  .calc-item.wrong { border-color: var(--red); background: #fff5f5; }
+  .wrong-box { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-top: 18px; }
+  .wrong-list { display: flex; flex-wrap: wrap; gap: 10px; }
+  .wrong-item {
+    border: 1px solid #f6dfe2; background: #fff8f8; border-radius: 10px;
+    padding: 8px 12px; min-width: 128px;
+  }
+  .wrong-item .w-expr { font-weight: 600; font-size: 14px; color: #b4353f; }
+  .wrong-item .w-ans { font-size: 12px; color: #6b7a95; margin-top: 3px; }
+  .wrong-item .w-cnt { font-size: 11px; color: #b4353f; margin-top: 3px; }
+  .wrong-item .w-date { font-size: 11px; color: #9aa8bf; margin-top: 2px; }
+  .mask {
+    position: fixed; inset: 0; background: rgba(15, 25, 45, 0.42);
+    display: none; align-items: center; justify-content: center; z-index: 10;
+  }
+  .mask.show { display: flex; }
+  .modal { background: #fff; border-radius: 16px; padding: 22px; width: 420px; max-width: 92vw; }
+  .modal h3 { font-size: 17px; margin-bottom: 16px; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 12.5px; color: var(--text-sub); margin-bottom: 6px; }
+  .field input, .field select, .field textarea { width: 100%; }
+  .field textarea { min-height: 62px; resize: vertical; padding: 9px 12px; border: 1px solid var(--line); border-radius: 9px; font-size: 13px; }
+  .modal-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+  .toast {
+    position: fixed; left: 50%; top: 24px; transform: translateX(-50%);
+    background: #1f2b45; color: #fff; padding: 10px 18px; border-radius: 10px;
+    font-size: 13px; opacity: 0; transition: 0.22s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  .hidden { display: none !important; }
+  @media (max-width: 900px) { .summary { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <div class="title">教材学习工作台</div>
+    <div class="sub" id="subLine">语文（统编版）· 数学（苏教版）· 每课重点字词与口算题</div>
+  </div>
+  <div class="tools">
+    <select id="childSelect" class="hidden" onchange="switchChild(this.value)"></select>
+    <button class="ghost" onclick="location.href='dashboard.html'">大屏看板</button>
+    <button class="ghost" onclick="location.href='index.html'">返回日记</button>
+  </div>
+</div>
+
+<div class="tabs" id="tabs"></div>
+
+<div class="summary">
+  <div class="mini"><div class="k">课时总数</div><div class="v" id="mTotal">--<small>课时</small></div></div>
+  <div class="mini"><div class="k">已完成</div><div class="v" id="mDone">--<small>课时</small></div></div>
+  <div class="mini"><div class="k">完成率</div><div class="v" id="mRate">--<small>%</small></div></div>
+  <div class="mini"><div class="k">口算正确率</div><div class="v" id="mCalc">--<small>%</small></div></div>
+</div>
+
+<div class="filter-bar">
+  <input id="kw" placeholder="搜索课时标题 / 重点字词 / 课文内容，如：小蝌蚪、余数、时分秒" oninput="applyFilter()">
+  <select id="statusFilter" onchange="applyFilter()">
+    <option value="-1">全部状态</option>
+    <option value="0">未学</option>
+    <option value="1">在学</option>
+    <option value="2">已学</option>
+    <option value="3">已掌握</option>
+  </select>
+  <button class="ghost" onclick="expandAll(true)">全部展开</button>
+  <button class="ghost" onclick="expandAll(false)">全部收起</button>
+  <span class="hint" id="filterTip"></span>
+</div>
+
+<div id="units"><div class="unit"><div class="unit-head"><div class="unit-title">加载中…</div></div></div></div>
+
+<div class="calc-box">
+  <div class="calc-head">
+    <div>
+      <div style="font-weight:700;font-size:15px">口算练习</div>
+      <div class="sub" id="calcTip">从当前教材抽取 10 道口算题，填完答案点提交</div>
+    </div>
+    <div class="tools">
+      <select id="calcUnit" onchange="loadCalc()">
+        <option value="">全部单元</option>
+      </select>
+      <select id="calcCount" onchange="loadCalc()">
+        <option value="10">10 题</option>
+        <option value="20">20 题</option>
+        <option value="30">30 题</option>
+      </select>
+      <button class="ghost" onclick="loadCalc()">换一组题</button>
+      <button class="primary" onclick="submitCalc()">提交结果</button>
+    </div>
+  </div>
+  <div class="calc-grid" id="calcGrid"><div class="sub">请先选择教材</div></div>
+</div>
+
+<div class="wrong-box">
+  <div class="calc-head">
+    <div>
+      <div style="font-weight:700;font-size:15px">口算错题本</div>
+      <div class="sub" id="wrongTip">汇总历史练习中的错题，按答错次数排序</div>
+    </div>
+    <div class="tools">
+      <button class="ghost" onclick="loadWrongBook()">刷新错题</button>
+      <button class="primary" onclick="practiceWrong()">错题重练</button>
+    </div>
+  </div>
+  <div class="wrong-list" id="wrongList"><div class="empty-tip">暂无错题记录</div></div>
+</div>
+
+<div class="mask" id="mask">
+  <div class="modal">
+    <h3>布置学习任务</h3>
+    <div class="field">
+      <label>任务标题</label>
+      <input id="fTitle" maxlength="100" placeholder="如：语文第3课朗读3遍并组词">
+    </div>
+    <div class="field">
+      <label>任务说明（可选）</label>
+      <textarea id="fDetail" maxlength="500" placeholder="生字注音、家长签字等要求"></textarea>
+    </div>
+    <div class="field">
+      <label>截止日期</label>
+      <input id="fDue" type="date">
+    </div>
+    <div class="field">
+      <label>完成奖励星星</label>
+      <select id="fStar">
+        <option value="1">1 颗</option>
+        <option value="2" selected>2 颗</option>
+        <option value="3">3 颗</option>
+        <option value="4">4 颗</option>
+        <option value="5">5 颗</option>
+      </select>
+    </div>
+    <div class="modal-foot">
+      <button onclick="closeAssign()">取消</button>
+      <button class="primary" onclick="saveAssign()">确认布置</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  var API = '/api';
+  var TOKEN_KEY = 'diary_token';
+  var token = localStorage.getItem(TOKEN_KEY) || '';
+  var viewUserId = null;
+  var textbooks = [];
+  var currentBook = null;
+  var tree = null;
+  var subjectMap = {};
+  var calcQuestions = [];
+  var wrongQuestions = [];
+  var assignCtx = null;
+  var expandedUnits = {};
+  var myRole = '';
+  var booksSeq = 0;
+  var autoPicked = false;
+
+  var STATUS_TEXT = { 0: '未学', 1: '在学', 2: '已学', 3: '已掌握' };
+
+  function esc(v) {
+    return (v === null || v === undefined ? '' : String(v)).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className = 'toast show';
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.className = 'toast'; }, 2400);
+  }
+
+  function api(path, opts) {
+    opts = opts || {};
+    var url = API + path;
+    if (opts.query) {
+      var qs = new URLSearchParams();
+      Object.keys(opts.query).forEach(function (k) {
+        var v = opts.query[k];
+        if (v !== undefined && v !== null && v !== '') { qs.append(k, v); }
+      });
+      var s = qs.toString();
+      if (s) { url += '?' + s; }
+    }
+    var headers = {};
+    if (token) { headers['Authorization'] = 'Bearer ' + token; }
+    if (opts.body !== undefined) { headers['Content-Type'] = 'application/json; charset=utf-8'; }
+    return fetch(url, {
+      method: opts.method || 'GET',
+      headers: headers,
+      body: opts.body === undefined ? undefined : JSON.stringify(opts.body)
+    }).then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (data) {
+        if (!data) { throw new Error('服务端返回异常（HTTP ' + res.status + '）'); }
+        if (data.code === 'A0401') {
+          localStorage.removeItem(TOKEN_KEY);
+          location.href = 'index.html';
+          throw new Error('登录已过期');
+        }
+        if (data.code !== '00000') { throw new Error(data.message || '操作失败'); }
+        return data.data;
+      });
+    });
+  }
+
+  function switchChild(id) {
+    viewUserId = id ? Number(id) : null;
+    loadAll();
+  }
+
+  function loadAll() {
+    if (!token) { location.href = 'index.html'; return; }
+    loadSubjects();
+    api('/user/info').then(function (u) {
+      myRole = u ? u.role : '';
+      if (u && u.role === 'parent') {
+        return api('/user/children').then(function (list) { renderChildren(list); });
+      }
+    }).catch(function () {});
+    loadBooks();
+    loadCalcStats();
+  }
+
+  function loadBooks() {
+    var seq = ++booksSeq;
+    api('/curriculum/textbooks', { query: { viewUserId: viewUserId } })
+      .then(function (list) {
+        if (seq !== booksSeq) { return; }
+        textbooks = list || [];
+        renderTabs();
+        if (textbooks.length) { selectBook(textbooks[0].id); }
+        else { document.getElementById('units').innerHTML = '<div class="unit"><div class="unit-head"><div class="unit-title">暂无教材数据，请先执行 upgrade_v5_curriculum.sql</div></div></div>'; }
+      })
+      .catch(function (e) { toast(e.message); });
+  }
+
+  function loadSubjects() {
+    api('/subject/list').then(function (list) {
+      (list || []).forEach(function (s) { subjectMap[s.name] = s.id; });
+    }).catch(function () {});
+  }
+
+  function renderChildren(list) {
+    var sel = document.getElementById('childSelect');
+    if (!list || !list.length) { return; }
+    sel.classList.remove('hidden');
+    var autoPick = (!viewUserId && !autoPicked) ? list[0].userId : null;
+    autoPicked = true;
+    var html = '<option value="">查看本人</option>';
+    list.forEach(function (c) {
+      var picked = viewUserId ? Number(viewUserId) === Number(c.userId) : Number(autoPick) === Number(c.userId);
+      var selected = picked ? ' selected' : '';
+      html += '<option value="' + c.userId + '"' + selected + '>' +
+        esc(c.nickname || c.username) + '（' + esc(c.grade || '') + '）</option>';
+    });
+    sel.innerHTML = html;
+    if (autoPick) {
+      viewUserId = autoPick;
+      loadBooks();
+    }
+  }
+
+  function renderTabs() {
+    document.getElementById('tabs').innerHTML = textbooks.map(function (b) {
+      var active = currentBook && currentBook === b.id ? ' active' : '';
+      return '<div class="tab' + active + '" onclick="selectBook(' + b.id + ')">' +
+        esc(b.title || (b.subjectName + ' ' + b.semester)) + '</div>';
+    }).join('');
+  }
+
+  function selectBook(id) {
+    currentBook = id;
+    renderTabs();
+    api('/curriculum/tree', { query: { textbookId: id, viewUserId: viewUserId } })
+      .then(function (t) {
+        tree = t;
+        renderSummary();
+        renderUnits();
+        renderCalcUnits();
+        loadCalc();
+        loadWrongBook();
+      })
+      .catch(function (e) { toast(e.message); });
+  }
+
+  function renderSummary() {
+    var b = tree.textbook || {};
+    document.getElementById('mTotal').innerHTML = (b.lessonTotal || 0) + '<small>课时</small>';
+    document.getElementById('mDone').innerHTML = (b.lessonDone || 0) + '<small>课时</small>';
+    document.getElementById('mRate').innerHTML = (b.rate || 0) + '<small>%</small>';
+  }
+
+  function renderUnits() {
+    var units = tree.units || [];
+    if (!units.length) {
+      document.getElementById('units').innerHTML =
+        '<div class="unit"><div class="unit-head"><div class="unit-title">该教材暂无单元数据</div></div></div>';
+      return;
+    }
+    document.getElementById('units').innerHTML = units.map(function (u, idx) {
+      var lessons = u.lessons || [];
+      var rate = u.lessonTotal ? Math.round((u.lessonDone || 0) * 100 / u.lessonTotal) : 0;
+      return '<div class="unit" data-unit="' + idx + '">' +
+        '<div class="unit-head" onclick="toggleUnit(' + idx + ')">' +
+          '<div style="flex:1;min-width:0"><div class="unit-title">' + esc(u.title) + '</div>' +
+          '<div class="unit-theme">' + esc(u.theme || '') + '</div>' +
+          '<div class="unit-bar"><i style="width:' + rate + '%"></i></div></div>' +
+          '<div class="unit-progress">' + (u.lessonDone || 0) + '/' + (u.lessonTotal || 0) + ' 课时 · ' + rate + '%</div>' +
+        '</div>' +
+        '<div class="lessons' + (expandedUnits[idx] ? ' open' : '') + '" id="lessons-' + idx + '">' + lessons.map(function (l) {
+          return lessonHtml(l, u);
+        }).join('') + '</div></div>';
+    }).join('');
+    applyFilter();
+  }
+
+  function applyFilter() {
+    var kwEl = document.getElementById('kw');
+    var stEl = document.getElementById('statusFilter');
+    if (!kwEl || !stEl || !tree) { return; }
+    var kw = kwEl.value.trim().toLowerCase();
+    var st = Number(stEl.value);
+    var totalShown = 0;
+    (tree.units || []).forEach(function (u, idx) {
+      var unitEl = document.querySelector('.unit[data-unit="' + idx + '"]');
+      if (!unitEl) { return; }
+      var shown = 0;
+      (u.lessons || []).forEach(function (l) {
+        var el = document.getElementById('lesson-' + l.id);
+        if (!el) { return; }
+        var stOk = st < 0 || Number(l.status || 0) === st;
+        var kwOk = !kw || [l.title, l.lessonNo, l.keyWords, l.keyPoints, l.content,
+          l.newWords, l.wordsList, l.exercises].some(function (v) {
+          return v && String(v).toLowerCase().indexOf(kw) >= 0;
+        });
+        var show = stOk && kwOk;
+        el.style.display = show ? '' : 'none';
+        if (show) { shown++; }
+      });
+      unitEl.style.display = shown ? '' : 'none';
+      if (shown && (kw || st >= 0)) {
+        var box = document.getElementById('lessons-' + idx);
+        if (box) { box.classList.add('open'); }
+      }
+      totalShown += shown;
+    });
+    var tip = document.getElementById('filterTip');
+    if (tip) {
+      tip.textContent = (kw || st >= 0) ? ('匹配 ' + totalShown + ' 个课时') : '';
+    }
+  }
+
+  function expandAll(open) {
+    (tree && tree.units || []).forEach(function (u, idx) {
+      var el = document.getElementById('lessons-' + idx);
+      if (el) {
+        if (open) { el.classList.add('open'); } else { el.classList.remove('open'); }
+        expandedUnits[idx] = open;
+      }
+    });
+  }
+
+  function lessonHtml(l, u) {
+    var status = l.status === null || l.status === undefined ? 0 : l.status;
+    var meta = [];
+    if (l.lessonType) { meta.push(esc(l.lessonType)); }
+    if (l.pageRange) { meta.push('P' + esc(l.pageRange)); }
+    if (l.difficulty) { meta.push(l.difficulty === 1 ? '简单' : l.difficulty === 3 ? '较难' : '适中'); }
+    if (l.studyMinutes) { meta.push('已学 ' + l.studyMinutes + ' 分钟'); }
+
+    var html = '<div class="lesson" id="lesson-' + l.id + '">' +
+      '<div class="l-head"><div><span class="l-name">' + esc(l.lessonNo ? l.lessonNo + '. ' : '') + esc(l.title) + '</span>' +
+      '<span class="l-badge">' + meta.join(' · ') + '</span></div>' +
+      '<span class="l-status s' + status + '">' + STATUS_TEXT[status] + '</span></div>';
+
+    if (l.learningGoals) {
+      html += '<div class="l-goal"><div class="l-sec-title"><span class="dot"></span>学习目标</div>' +
+        '<div class="l-text">' + esc(l.learningGoals) + '</div></div>';
+    }
+    if (l.keyWords) {
+      html += '<div class="l-words"><b>重点字词 / 公式：</b>' + esc(l.keyWords) + '</div>';
+    }
+    if (l.keyPoints) {
+      html += '<div class="l-points">学习要点：' + esc(l.keyPoints) + '</div>';
+    }
+    if (l.content) {
+      html += '<div class="l-block content-block collapsed" id="ct-' + l.id + '">' +
+        '<div class="l-sec-title"><span class="dot"></span>课文原文 / 知识讲解</div>' +
+        '<div class="l-text">' + esc(l.content) + '</div>' +
+        '<button class="l-toggle" onclick="toggleContent(' + l.id + ', this)">展开全文 ▾</button></div>';
+    }
+    if (l.newWords) {
+      html += '<div class="l-block"><div class="l-sec-title"><span class="dot"></span>生字表 / 核心概念</div>' +
+        renderNewWords(l.newWords) + '</div>';
+    }
+    if (l.wordsList) {
+      html += '<div class="l-block"><div class="l-sec-title"><span class="dot"></span>词语积累 / 公式口诀</div>' +
+        '<div class="chips">' + l.wordsList.split(/\s+/).filter(function (w) { return w; }).map(function (w) {
+          return '<span class="chip">' + esc(w) + '</span>';
+        }).join('') + '</div></div>';
+    }
+    if (l.exercises) {
+      html += '<div class="l-block"><div class="l-sec-title"><span class="dot"></span>课后练习 / 例题</div>' +
+        '<div class="l-text">' + esc(l.exercises) + '</div></div>';
+    }
+
+    html += '<div class="l-actions">' +
+        '<select id="st-' + l.id + '">' +
+          [0, 1, 2, 3].map(function (s) {
+            return '<option value="' + s + '"' + (s === status ? ' selected' : '') + '>' + STATUS_TEXT[s] + '</option>';
+          }).join('') +
+        '</select>' +
+        '<select id="ma-' + l.id + '">' +
+          '<option value="">掌握度</option>' +
+          ['A', 'B', 'C'].map(function (m) {
+            return '<option value="' + m + '"' + (l.mastery === m ? ' selected' : '') + '>' + m + ' 级</option>';
+          }).join('') +
+        '</select>' +
+        '<input id="min-' + l.id + '" type="number" min="0" placeholder="本次分钟" style="width:96px;padding:6px 8px;font-size:12px">' +
+        '<button onclick="saveProgress(' + l.id + ')">保存进度</button>' +
+        '<button class="ghost" onclick="openAssign(' + l.id + ')">布置任务</button>' +
+      '</div></div>';
+    return html;
+  }
+
+  var PINYIN_RE = /^[a-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff\u0100-\u01ff]+$/i;
+
+  function renderNewWords(text) {
+    var tokens = String(text).split(/\s+/).filter(function (t) { return t; });
+    var items = [];
+    var pinyinCount = 0;
+    var valid = tokens.length > 0;
+    tokens.forEach(function (t) {
+      if (PINYIN_RE.test(t) && items.length) {
+        items[items.length - 1].py = (items[items.length - 1].py + ' ' + t).trim();
+        pinyinCount++;
+      } else if (/^[\u4e00-\u9fa5]{1,3}$/.test(t)) {
+        items.push({ hz: t, py: '' });
+      } else {
+        valid = false;
+      }
+    });
+    if (valid && pinyinCount >= 3 && items.length >= 3) {
+      return '<div class="nw-list">' + items.map(function (it) {
+        return '<div class="nw-item"><span class="py">' + esc(it.py || '　') + '</span>' +
+          '<span class="hz">' + esc(it.hz) + '</span></div>';
+      }).join('') + '</div>';
+    }
+    return '<div class="l-text">' + esc(text) + '</div>';
+  }
+
+  function toggleContent(lessonId, btn) {
+    var el = document.getElementById('ct-' + lessonId);
+    if (!el) { return; }
+    var collapsed = el.classList.toggle('collapsed');
+    btn.textContent = collapsed ? '展开全文 ▾' : '收起 ▴';
+  }
+
+  function findLesson(lessonId) {
+    if (!tree || !tree.units) { return null; }
+    for (var i = 0; i < tree.units.length; i++) {
+      var lessons = tree.units[i].lessons || [];
+      for (var j = 0; j < lessons.length; j++) {
+        if (Number(lessons[j].id) === Number(lessonId)) { return lessons[j]; }
+      }
+    }
+    return null;
+  }
+
+  function toggleUnit(idx) {
+    var el = document.getElementById('lessons-' + idx);
+    if (el) {
+      el.classList.toggle('open');
+      expandedUnits[idx] = el.classList.contains('open');
+    }
+  }
+
+  function saveProgress(lessonId) {
+    var status = Number(document.getElementById('st-' + lessonId).value);
+    var mastery = document.getElementById('ma-' + lessonId).value;
+    var minutes = document.getElementById('min-' + lessonId).value;
+    var body = { lessonId: lessonId, status: status };
+    if (mastery) { body.mastery = mastery; }
+    if (minutes) { body.studyMinutes = Number(minutes); }
+    api('/curriculum/progress', { method: 'PUT', query: { viewUserId: viewUserId }, body: body })
+      .then(function () {
+        toast('进度已保存');
+        selectBook(currentBook);
+      })
+      .catch(function (e) { toast(e.message); });
+  }
+
+  function openAssign(lessonId) {
+    if (myRole === 'parent' && !viewUserId) {
+      toast('请先在上方选择要布置给哪个孩子');
+      return;
+    }
+    var lesson = findLesson(lessonId);
+    var title = lesson ? lesson.title : '';
+    assignCtx = { lessonId: lessonId, title: title };
+    document.getElementById('fTitle').value = '完成《' + title + '》学习与练习';
+    document.getElementById('fDetail').value = (function () {
+      var parts = [];
+      if (lesson && lesson.keyWords) { parts.push('重点字词：' + lesson.keyWords); }
+      if (lesson && lesson.learningGoals) { parts.push('学习目标：' + lesson.learningGoals); }
+      return parts.join('\n');
+    })();
+    document.getElementById('fDue').value = todayStr();
+    document.getElementById('mask').classList.add('show');
+  }
+
+  function closeAssign() {
+    document.getElementById('mask').classList.remove('show');
+  }
+
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function saveAssign() {
+    var title = document.getElementById('fTitle').value.trim();
+    if (!title) { toast('请填写任务标题'); return; }
+    var body = {
+      title: title,
+      detail: document.getElementById('fDetail').value.trim() || undefined,
+      dueDate: document.getElementById('fDue').value || undefined,
+      priority: 2,
+      rewardStar: Number(document.getElementById('fStar').value),
+      textbookId: currentBook,
+      lessonId: assignCtx ? assignCtx.lessonId : undefined
+    };
+    if (viewUserId) { body.targetUserId = viewUserId; }
+    var subjectName = tree && tree.textbook ? tree.textbook.subjectName : '';
+    if (subjectName && subjectMap[subjectName]) { body.subjectId = subjectMap[subjectName]; }
+    api('/task/assign', { method: 'POST', body: body })
+      .then(function () { closeAssign(); toast('任务已布置'); })
+      .catch(function (e) { toast(e.message); });
+  }
+
+  function loadCalcStats() {
+    api('/curriculum/oral-calc/stats', { query: { viewUserId: viewUserId } })
+      .then(function (s) {
+        document.getElementById('mCalc').innerHTML = (s.accuracy || 0) + '<small>%</small>';
+        document.getElementById('calcTip').textContent =
+          '累计 ' + (s.total || 0) + ' 题，正确 ' + (s.correct || 0) + ' 题；今日 ' +
+          (s.todayTotal || 0) + ' 题';
+      })
+      .catch(function () {});
+  }
+
+  function loadCalc() {
+    if (!currentBook) { return; }
+    var unitSel = document.getElementById('calcUnit');
+    var cntSel = document.getElementById('calcCount');
+    var unitId = unitSel && unitSel.value ? Number(unitSel.value) : undefined;
+    var limit = cntSel ? Number(cntSel.value) : 10;
+    var query = { textbookId: currentBook, limit: limit };
+    if (unitId) { query.unitId = unitId; }
+    api('/curriculum/oral-calc', { query: query })
+      .then(function (list) {
+        calcQuestions = list || [];
+        if (!calcQuestions.length) {
+          var isChinese = tree && tree.textbook && tree.textbook.subjectCode === 'chinese';
+          document.getElementById('calcGrid').innerHTML = '<div class="empty-tip">' +
+            (isChinese ? '语文教材暂无口算题，请切换到数学教材练习口算' : '该范围暂无口算题，试试切换单元') +
+            '</div>';
+          return;
+        }
+        document.getElementById('calcGrid').innerHTML = calcQuestions.map(function (q, i) {
+          return '<div class="calc-item" id="calc-' + i + '">' +
+            '<span class="expr">' + esc(exprText(q.expression)) + '</span>' +
+            '<input id="ans-' + i + '" placeholder="答案">' +
+            '</div>';
+        }).join('');
+      })
+      .catch(function (e) { toast(e.message); });
+  }
+
+  function renderCalcUnits() {
+    var sel = document.getElementById('calcUnit');
+    if (!sel) { return; }
+    var units = (tree && tree.units) || [];
+    var keep = sel.value;
+    sel.innerHTML = '<option value="">全部单元</option>' + units.map(function (u) {
+      return '<option value="' + u.id + '">' + esc(u.title) + '</option>';
+    }).join('');
+    sel.value = keep && units.some(function (u) { return String(u.id) === keep; }) ? keep : '';
+  }
+
+  function exprText(expression) {
+    var text = String(expression || '');
+    if (text.indexOf('=') >= 0 || text.indexOf('（') >= 0 || text.indexOf('(') >= 0) { return text; }
+    return text + ' =';
+  }
+
+  function loadWrongBook() {
+    api('/curriculum/oral-calc/wrong', { query: { viewUserId: viewUserId, limit: 30 } })
+      .then(function (list) {
+        wrongQuestions = list || [];
+        var box = document.getElementById('wrongList');
+        var tip = document.getElementById('wrongTip');
+        if (!wrongQuestions.length) {
+          box.innerHTML = '<div class="empty-tip">暂无错题记录，继续保持！</div>';
+          tip.textContent = '汇总历史练习中的错题，按答错次数排序';
+          return;
+        }
+        tip.textContent = '共 ' + wrongQuestions.length + ' 道错题，可一键重新练习';
+        box.innerHTML = wrongQuestions.map(function (q) {
+          return '<div class="wrong-item">' +
+            '<div class="w-expr">' + esc(q.expression) + '</div>' +
+            '<div class="w-ans">正确答案：' + esc(q.answer || '—') + '</div>' +
+            '<div class="w-cnt">答错 ' + (q.wrongCount || 1) + ' 次</div>' +
+            '<div class="w-date">' + esc(q.lastPracticeDate || '') + '</div>' +
+            '</div>';
+        }).join('');
+      })
+      .catch(function () {
+        document.getElementById('wrongList').innerHTML = '<div class="empty-tip">错题本加载失败</div>';
+      });
+  }
+
+  function practiceWrong() {
+    if (!wrongQuestions.length) { toast('暂无错题可练'); return; }
+    calcQuestions = wrongQuestions.map(function (q) {
+      return { expression: q.expression, answer: q.answer, unitId: undefined };
+    });
+    document.getElementById('calcGrid').innerHTML = calcQuestions.map(function (q, i) {
+      return '<div class="calc-item" id="calc-' + i + '">' +
+        '<span class="expr">' + esc(exprText(q.expression)) + '</span>' +
+        '<input id="ans-' + i + '" placeholder="答案">' +
+        '</div>';
+    }).join('');
+    toast('已载入 ' + calcQuestions.length + ' 道错题，请重新作答');
+    document.getElementById('calcGrid').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function submitCalc() {
+    if (!calcQuestions.length) { toast('请先抽题'); return; }
+    var total = calcQuestions.length;
+    var correct = 0;
+    var wrong = [];
+    calcQuestions.forEach(function (q, i) {
+      var input = document.getElementById('ans-' + i);
+      var val = input.value.trim();
+      var box = document.getElementById('calc-' + i);
+      box.classList.remove('right', 'wrong');
+      if (val && normAns(val) === normAns(q.answer)) {
+        correct++;
+        box.classList.add('right');
+      } else {
+        box.classList.add('wrong');
+        input.value = q.answer;
+        wrong.push(q.expression);
+      }
+    });
+    var body = {
+      textbookId: currentBook,
+      unitId: calcQuestions[0].unitId || undefined,
+      total: total,
+      correct: correct,
+      durationSeconds: 0,
+      wrongList: wrong.join(',') || undefined
+    };
+    api('/curriculum/oral-calc/submit', { method: 'POST', query: { viewUserId: viewUserId }, body: body })
+      .then(function () {
+        toast('本次 ' + correct + '/' + total + ' 题正确');
+        loadCalcStats();
+        loadWrongBook();
+      })
+      .catch(function (e) { toast(e.message); });
+  }
+
+  function normAns(v) {
+    return String(v || '').replace(/[．。]/g, '.').replace(/[，,]/g, ',').replace(/…/g, ',')
+      .replace(/[＃#]/g, ',').replace(/\s+/g, '').replace(/余/g, ',');
+  }
+
+  loadAll();
+</script>
+</body>
+</html>

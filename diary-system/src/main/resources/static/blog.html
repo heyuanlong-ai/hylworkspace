@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习博客 · 小学生学习工作台</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --brand: #e6162d;
+    --brand-dark: #c0111f;
+    --brand-soft: #fdecec;
+    --link: #1a5fb4;
+    --text: #333;
+    --text-strong: #1f1f1f;
+    --sub: #999;
+    --line: #e5e5e5;
+    --line-dash: #f0f0f0;
+    --bg: #f2f2f2;
+    --panel: #fff;
+    --panel-soft: #fafafa;
+    --panel-soft2: #f5f5f5;
+    --input-bg: #fff;
+    --input-border: #d9d9d9;
+    --topbar-bg: #3a3a3a;
+    --topbar-text: #c8c8c8;
+    --topbar-hover: #fff;
+    --head-grad: linear-gradient(180deg, #fdfdfd, #f3f3f3);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .04);
+  }
+
+  html[data-theme="dark"] {
+    --brand: #ff5a5f;
+    --brand-dark: #e04348;
+    --brand-soft: #33191b;
+    --link: #7fb2ff;
+    --text: #d5d9e0;
+    --text-strong: #eef1f6;
+    --sub: #8b93a1;
+    --line: #2b3038;
+    --line-dash: #242830;
+    --bg: #131519;
+    --panel: #1b1e24;
+    --panel-soft: #20242b;
+    --panel-soft2: #262b33;
+    --input-bg: #20242b;
+    --input-border: #343a45;
+    --topbar-bg: #0d0f12;
+    --topbar-text: #9aa2b1;
+    --topbar-hover: #e8ecf2;
+    --head-grad: linear-gradient(180deg, #22262d, #1c2026);
+    --shadow: 0 1px 3px rgba(0, 0, 0, .35);
+  }
+
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", Arial, sans-serif;
+    font-size: 14px; color: var(--text); background: var(--bg); line-height: 1.6;
+    transition: background-color .25s ease, color .25s ease;
+  }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .hidden { display: none !important; }
+  .spacer { flex: 1; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ============ 顶部细条 ============ */
+  .topbar { background: var(--topbar-bg); color: var(--topbar-text); font-size: 12px; }
+  .topbar-inner {
+    max-width: 1100px; margin: 0 auto; padding: 7px 16px;
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  .topbar .tb-brand { color: #fff; font-weight: 700; letter-spacing: 1px; }
+  .topbar .tb-sep { width: 1px; height: 12px; background: rgba(255, 255, 255, .25); }
+  .topbar a { color: var(--topbar-text); }
+  .topbar a:hover { color: var(--topbar-hover); text-decoration: none; }
+  .topbar button {
+    background: none; border: 0; color: var(--topbar-text); font-size: 12px;
+    cursor: pointer; font-family: inherit; padding: 0;
+    transition: color .18s ease;
+  }
+  .topbar button:hover { color: var(--topbar-hover); }
+  .theme-btn {
+    border: 1px solid rgba(255, 255, 255, .25) !important;
+    padding: 2px 9px !important; border-radius: 10px;
+  }
+  .theme-btn:hover { border-color: var(--topbar-hover) !important; }
+  .kid-switch { display: inline-flex; align-items: center; gap: 6px; }
+  .kid-switch select {
+    font-family: inherit; font-size: 12px; padding: 1px 4px;
+    background: var(--topbar-bg); color: var(--topbar-text);
+    border: 1px solid rgba(255, 255, 255, .25); outline: none;
+  }
+
+  /* ============ 博客头 ============ */
+  .blog-header { background: var(--panel); border-bottom: 1px solid var(--line); }
+  .blog-header-inner {
+    max-width: 1100px; margin: 0 auto; padding: 18px 16px 14px;
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+  .brand-mark {
+    display: inline-block; background: var(--brand); color: #fff;
+    font-size: 22px; font-weight: 700; padding: 5px 12px; letter-spacing: 2px;
+  }
+  .brand-word { font-size: 26px; font-weight: 700; color: var(--brand); letter-spacing: 4px; }
+  .brand-en { font-size: 11px; color: var(--sub); letter-spacing: 2px; align-self: flex-end; padding-bottom: 4px; }
+  .blog-search { margin-left: auto; display: flex; }
+  .blog-search input {
+    width: 210px; padding: 8px 11px; border: 1px solid var(--input-border); border-right: 0;
+    background: var(--input-bg); color: var(--text);
+    font-size: 13px; font-family: inherit; outline: none;
+    transition: border-color .18s ease;
+  }
+  .blog-search input:focus { border-color: var(--brand); }
+  .blog-search button {
+    padding: 8px 18px; border: 0; background: var(--brand); color: #fff;
+    font-size: 13px; cursor: pointer; font-family: inherit; letter-spacing: 2px;
+    transition: background-color .18s ease;
+  }
+  .blog-search button:hover { background: var(--brand-dark); }
+
+  /* ============ 博客导航 ============ */
+  .blog-nav { background: var(--panel); border-bottom: 2px solid var(--brand); }
+  .blog-nav-inner {
+    max-width: 1100px; margin: 0 auto; padding: 0 16px;
+    display: flex; align-items: center; gap: 2px; flex-wrap: wrap;
+  }
+  .bn-item {
+    background: none; border: 0; font-family: inherit; font-size: 14px;
+    color: var(--text); padding: 9px 18px; cursor: pointer; white-space: nowrap;
+    border-bottom: 2px solid transparent; margin-bottom: -2px;
+    transition: color .18s ease, border-color .18s ease;
+  }
+  .bn-item:hover { color: var(--brand); }
+  .bn-item.active { color: var(--brand); font-weight: 700; border-bottom-color: var(--brand); }
+  .bn-link { text-decoration: none; display: inline-block; }
+  .blog-nav-inner .nav-tip { font-size: 12px; color: var(--sub); padding: 0 6px; }
+
+  /* ============ 主体布局 ============ */
+  .blog-layout {
+    max-width: 1100px; margin: 0 auto; padding: 16px;
+    display: grid; grid-template-columns: 1fr 300px; gap: 16px; align-items: start;
+  }
+  .blog-main { min-width: 0; }
+  .blog-side { display: flex; flex-direction: column; gap: 14px; }
+  .view { animation: fadeIn .28s ease both; }
+
+  .panel { background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .panel-head {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--head-grad);
+  }
+  .panel-head h3 { font-size: 14px; font-weight: 700; color: var(--text-strong); }
+  .panel-head h3::before {
+    content: ""; display: inline-block; width: 3px; height: 13px;
+    background: var(--brand); margin-right: 8px; vertical-align: -2px;
+  }
+  .panel-head .count { font-size: 12px; color: var(--sub); }
+  .panel-body { padding: 12px 14px; }
+
+  /* ============ 筛选条 ============ */
+  .filter-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--panel-soft);
+  }
+  .filter-bar input, .filter-bar select {
+    padding: 6px 9px; border: 1px solid var(--input-border);
+    background: var(--input-bg); color: var(--text);
+    font-size: 12px; font-family: inherit; outline: none;
+    transition: border-color .18s ease;
+  }
+  .filter-bar input:focus, .filter-bar select:focus { border-color: var(--brand); }
+  .filter-bar button {
+    padding: 6px 13px; border: 1px solid var(--input-border); background: var(--panel);
+    font-size: 12px; cursor: pointer; font-family: inherit; color: var(--text);
+    transition: border-color .18s ease, color .18s ease;
+  }
+  .filter-bar button:hover { border-color: var(--brand); color: var(--brand); }
+  .filter-tip { font-size: 12px; color: var(--sub); }
+  .filter-tip b { color: var(--brand); font-weight: 400; }
+
+  /* ============ 博客文章列表 ============ */
+  .post-list { padding: 0; }
+  .post {
+    padding: 18px 20px 15px; border-bottom: 1px dashed var(--line-dash);
+    position: relative; transition: background-color .2s ease;
+  }
+  .post:hover { background: var(--panel-soft); }
+  .post:last-child { border-bottom: 0; }
+  .post::before {
+    content: ""; position: absolute; left: 0; top: 18px; bottom: 15px;
+    width: 3px; background: var(--brand); opacity: 0; transition: opacity .2s ease;
+  }
+  .post:hover::before { opacity: 1; }
+  .reveal { animation: fadeUp .36s ease both; }
+  .post-title { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+  .post-title a {
+    font-size: 18px; font-weight: 700; color: var(--text-strong); line-height: 1.45;
+    transition: color .18s ease;
+  }
+  .post-title a:hover { color: var(--brand); text-decoration: none; }
+  .flag {
+    font-size: 11px; padding: 1px 6px; border: 1px solid var(--brand);
+    color: var(--brand); line-height: 1.5; flex: 0 0 auto;
+  }
+  .post-excerpt {
+    font-size: 13px; color: var(--text); opacity: .8; line-height: 1.9;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; margin-bottom: 10px; word-break: break-word;
+  }
+  .post-meta {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    font-size: 12px; color: var(--sub);
+  }
+  .post-meta .tag {
+    color: var(--text); background: var(--panel-soft2); padding: 1px 7px;
+    border: 1px solid var(--line);
+    transition: color .18s ease, border-color .18s ease;
+  }
+  .post-meta .tag:hover { color: var(--brand); border-color: var(--brand); text-decoration: none; }
+  .post-meta .subject-chip {
+    color: #fff; padding: 1px 8px; font-size: 12px; white-space: nowrap;
+  }
+  .read-more { font-size: 12px; color: var(--brand); transition: letter-spacing .18s ease; }
+  .read-more:hover { letter-spacing: 1px; text-decoration: none; }
+
+  /* ============ 分页 / 空状态 ============ */
+  .pager {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 14px; border-top: 1px solid var(--line);
+  }
+  .pager button {
+    padding: 5px 13px; border: 1px solid var(--input-border); background: var(--panel);
+    font-size: 12px; cursor: pointer; font-family: inherit; color: var(--text);
+    transition: border-color .18s ease, color .18s ease;
+  }
+  .pager button:hover:not(:disabled) { border-color: var(--brand); color: var(--brand); }
+  .pager button:disabled { color: var(--sub); opacity: .5; cursor: not-allowed; }
+  .pager .info { font-size: 12px; color: var(--sub); }
+  .empty { text-align: center; padding: 56px 20px; color: var(--sub); font-size: 13px; }
+  .empty strong { display: block; font-size: 15px; color: var(--text); margin-bottom: 6px; }
+
+  /* ============ 博客正文 ============ */
+  .detail-bar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--head-grad);
+  }
+  .detail-bar button {
+    background: none; border: 1px solid var(--input-border); font-family: inherit;
+    font-size: 12px; color: var(--text); padding: 4px 12px; cursor: pointer;
+    transition: border-color .18s ease, color .18s ease;
+  }
+  .detail-bar button:hover { border-color: var(--brand); color: var(--brand); }
+  .detail-body { padding: 26px 30px 34px; animation: fadeUp .3s ease both; }
+  .detail-title {
+    font-size: 24px; font-weight: 700; color: var(--text-strong);
+    line-height: 1.45; margin-bottom: 12px; text-align: center;
+  }
+  .detail-meta {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px;
+    font-size: 12px; color: var(--sub);
+    padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 22px;
+  }
+  .detail-content {
+    font-family: "宋体", SimSun, "Songti SC", serif;
+    font-size: 15px; line-height: 2.05; color: var(--text);
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .detail-block {
+    margin-top: 20px; border-left: 3px solid var(--brand);
+    background: var(--panel-soft); padding: 12px 14px;
+  }
+  .detail-block .k { font-size: 12px; color: var(--brand); font-weight: 700; margin-bottom: 6px; }
+  .detail-block .v { font-size: 13px; line-height: 1.9; white-space: pre-wrap; word-break: break-word; }
+  .detail-tags { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .detail-tags .label { font-size: 12px; color: var(--sub); margin-right: 2px; }
+  .detail-tags button {
+    font-size: 12px; color: var(--text); background: var(--panel-soft2);
+    border: 1px solid var(--line); padding: 3px 10px; cursor: pointer;
+    font-family: inherit; transition: color .16s ease, border-color .16s ease;
+  }
+  .detail-tags button:hover { color: var(--brand); border-color: var(--brand); }
+
+  /* ============ 写博客 ============ */
+  .editor-body { padding: 18px 20px 22px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { display: block; font-size: 12px; color: var(--sub); margin-bottom: 5px; }
+  .field .req { color: var(--brand); }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 8px 10px; border: 1px solid var(--input-border);
+    background: var(--input-bg); color: var(--text);
+    font-size: 13px; font-family: inherit; outline: none;
+    transition: border-color .18s ease;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--brand); }
+  .field textarea { resize: vertical; line-height: 1.8; }
+  .editor-foot { display: flex; align-items: center; gap: 10px; margin-top: 18px; }
+  .btn-primary {
+    padding: 8px 22px; border: 0; background: var(--brand); color: #fff;
+    font-size: 13px; font-family: inherit; cursor: pointer; letter-spacing: 1px;
+    transition: background-color .18s ease, transform .12s ease;
+  }
+  .btn-primary:hover { background: var(--brand-dark); }
+  .btn-primary:active { transform: scale(.985); }
+  .btn-ghost {
+    padding: 8px 18px; border: 1px solid var(--input-border); background: var(--panel);
+    font-size: 13px; font-family: inherit; color: var(--text); cursor: pointer;
+    transition: border-color .18s ease, color .18s ease;
+  }
+  .btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
+  .editor-tip { font-size: 12px; color: var(--sub); }
+
+  /* ============ 侧边栏 ============ */
+  .blogger-card { text-align: center; padding: 20px 14px 16px; }
+  .blogger-avatar {
+    width: 64px; height: 64px; margin: 0 auto 10px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--brand), #ff7a45);
+    color: #fff; font-size: 24px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .blogger-name { font-size: 16px; font-weight: 700; color: var(--text-strong); }
+  .blogger-sub { font-size: 12px; color: var(--sub); margin-top: 3px; }
+  .blogger-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 12px;
+  }
+  .blogger-stats .s { text-align: center; }
+  .blogger-stats .s b { display: block; font-size: 17px; font-weight: 700; color: var(--brand); line-height: 1.3; }
+  .blogger-stats .s span { font-size: 11px; color: var(--sub); }
+
+  .side-list { list-style: none; }
+  .side-list li {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 0; border-bottom: 1px dashed var(--line-dash); font-size: 13px;
+  }
+  .side-list li:last-child { border-bottom: 0; }
+  .side-list a, .side-list button {
+    background: none; border: 0; padding: 0; text-align: left;
+    font-family: inherit; font-size: 13px; color: var(--text); cursor: pointer;
+    flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    transition: color .18s ease;
+  }
+  .side-list a:hover, .side-list button:hover { color: var(--brand); text-decoration: none; }
+  .side-list .n { font-size: 11px; color: var(--sub); flex: 0 0 auto; }
+  .side-empty { font-size: 12px; color: var(--sub); }
+
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag-chip {
+    font-size: 12px; color: var(--text); background: var(--panel-soft2);
+    border: 1px solid var(--line); padding: 4px 10px; cursor: pointer;
+    font-family: inherit; line-height: 1.6;
+    transition: color .16s ease, border-color .16s ease, background-color .16s ease;
+  }
+  .tag-chip:hover { border-color: var(--brand); color: var(--brand); background: var(--panel); }
+  .tag-chip b { font-weight: 400; color: var(--sub); margin-left: 4px; }
+  .tag-chip.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .tag-chip.on b { color: rgba(255, 255, 255, .8); }
+
+  .notice { font-size: 12px; color: var(--sub); line-height: 1.9; }
+
+  /* ============ Toast ============ */
+  .toast {
+    position: fixed; left: 50%; top: 24px; transform: translateX(-50%) translateY(-8px);
+    background: #333; color: #fff; padding: 9px 18px; font-size: 13px;
+    opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; z-index: 99;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.err { background: #b91c1c; }
+
+  @media (max-width: 900px) {
+    .blog-layout { grid-template-columns: 1fr; }
+    .blog-side { order: 2; }
+    .form-grid { grid-template-columns: 1fr; }
+    .blog-search input { width: 150px; }
+    .detail-body { padding: 20px 18px 26px; }
+    .detail-title { font-size: 20px; }
+  }
+
+  @media (max-width: 560px) {
+    .blog-header-inner { padding: 14px 16px; }
+    .brand-word { font-size: 22px; }
+    .blog-search { width: 100%; margin-left: 0; }
+    .blog-search input { flex: 1; width: auto; }
+    .post { padding: 14px 16px 12px; }
+    .post-title a { font-size: 16px; }
+    .kid-switch label { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, .view, .reveal, .detail-body { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="tb-brand">学习博客</span>
+    <span class="tb-sep"></span>
+    <a href="index.html">工作台首页</a>
+    <a href="curriculum.html">教材学习</a>
+    <a href="dashboard.html">家庭看板</a>
+    <a href="/doc.html" target="_blank" rel="noopener">接口文档</a>
+    <span class="spacer"></span>
+    <span id="tbUser"></span>
+    <span id="kidSwitchWrap" class="kid-switch hidden">
+      <label for="kidSelect">查看</label>
+      <select id="kidSelect"></select>
+    </span>
+    <button id="themeBtn" class="theme-btn">夜间模式</button>
+    <button id="logoutBtn">退出登录</button>
+  </div>
+</div>
+
+<header class="blog-header">
+  <div class="blog-header-inner">
+    <div class="brand">
+      <span class="brand-mark">学习</span>
+      <span class="brand-word">博客</span>
+      <span class="brand-en">STUDY BLOG</span>
+    </div>
+    <div class="blog-search">
+      <input id="searchInput" placeholder="搜索博客标题 / 内容 / 标签">
+      <button id="searchBtn">搜 索</button>
+    </div>
+  </div>
+</header>
+
+<nav class="blog-nav">
+  <div class="blog-nav-inner">
+    <button class="bn-item active" data-view="list">博客首页</button>
+    <button class="bn-item" data-view="write">写博客</button>
+    <a class="bn-item bn-link" href="index.html">返回工作台</a>
+    <span class="spacer"></span>
+    <span class="nav-tip" id="navTip">把每天的学习写成博客，回头看就是一条成长线</span>
+  </div>
+</nav>
+
+<div class="blog-layout">
+  <main class="blog-main">
+
+    <!-- 博客列表 -->
+    <section id="view-list" class="view">
+      <div class="panel">
+        <div class="panel-head">
+          <h3 id="listTitle">最新博客</h3>
+          <span class="spacer"></span>
+          <span class="count" id="listCount"></span>
+        </div>
+        <div class="filter-bar">
+          <select id="q-subject" title="按学科分类">
+            <option value="">全部分类</option>
+          </select>
+          <input id="q-tags" placeholder="标签" style="width:100px">
+          <input id="q-start" type="date" title="开始日期">
+          <span class="filter-tip">至</span>
+          <input id="q-end" type="date" title="结束日期">
+          <button id="q-btn">筛选</button>
+          <button id="q-reset">重置</button>
+          <span class="spacer"></span>
+          <span class="filter-tip hidden" id="filterTip"></span>
+        </div>
+        <div id="listBox" class="post-list"></div>
+        <div id="pager" class="pager hidden">
+          <button id="prevPage">上一页</button>
+          <span class="info" id="pageInfo"></span>
+          <button id="nextPage">下一页</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 博客正文 -->
+    <section id="view-detail" class="view hidden">
+      <div class="panel">
+        <div class="detail-bar">
+          <button id="detailBack">« 返回博客列表</button>
+          <span class="spacer"></span>
+          <button id="detailWrite">写新博客</button>
+        </div>
+        <div id="detailBody" class="detail-body"></div>
+      </div>
+    </section>
+
+    <!-- 写博客 -->
+    <section id="view-write" class="view hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>发表学习博客</h3>
+          <span class="spacer"></span>
+          <span class="count" id="writeTip">支持标题、正文、分类、标签与学习时长</span>
+        </div>
+        <div class="editor-body">
+          <form id="blogForm" class="form-grid">
+            <div class="field full">
+              <label>博客标题 <span class="req">*</span></label>
+              <input id="f-title" maxlength="100" placeholder="例如：这周把乘法口诀表背熟了">
+            </div>
+            <div class="field full">
+              <label>正文内容 <span class="req">*</span></label>
+              <textarea id="f-content" rows="7" maxlength="5000" placeholder="记录今天学了什么、哪里卡住了、怎么解决的"></textarea>
+            </div>
+            <div class="field full">
+              <label>今日完成</label>
+              <textarea id="f-workDone" rows="3" maxlength="2000" placeholder="今天完成的学习内容"></textarea>
+            </div>
+            <div class="field full">
+              <label>明日计划</label>
+              <textarea id="f-planNext" rows="3" maxlength="2000" placeholder="明天准备继续做什么"></textarea>
+            </div>
+            <div class="field">
+              <label>学科分类</label>
+              <select id="f-subject"><option value="">未选择</option></select>
+            </div>
+            <div class="field">
+              <label>标签（多个用逗号分隔）</label>
+              <input id="f-tags" maxlength="100" placeholder="乘法,口算">
+            </div>
+            <div class="field">
+              <label>学习时长（分钟）</label>
+              <input id="f-minutes" type="number" min="0" max="1440" step="5" placeholder="40">
+            </div>
+            <div class="field">
+              <label>心情</label>
+              <select id="f-mood">
+                <option value="">未选择</option>
+                <option value="1">开心</option>
+                <option value="2">平静</option>
+                <option value="3">难过</option>
+                <option value="4">愤怒</option>
+                <option value="5">其他</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>学习日期</label>
+              <input id="f-date" type="date">
+            </div>
+            <div class="field">
+              <label>天气</label>
+              <input id="f-weather" maxlength="20" placeholder="晴 / 多云">
+            </div>
+            <div class="field full">
+              <div class="editor-foot">
+                <button type="submit" class="btn-primary">发表博客</button>
+                <button type="button" class="btn-ghost" id="resetBtn">清空</button>
+                <span class="editor-tip" id="formTip"></span>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 侧边栏 -->
+  <aside class="blog-side">
+    <div class="panel">
+      <div class="blogger-card">
+        <div class="blogger-avatar" id="bloggerAvatar">学</div>
+        <div class="blogger-name" id="bloggerName">—</div>
+        <div class="blogger-sub" id="bloggerSub">学习博客</div>
+        <div class="blogger-stats">
+          <div class="s"><b id="bs-posts">0</b><span>博客</span></div>
+          <div class="s"><b id="bs-hours">0</b><span>小时</span></div>
+          <div class="s"><b id="bs-streak">0</b><span>连续打卡</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>博客分类</h3></div>
+      <div class="panel-body"><ul id="sideSubjects" class="side-list"></ul></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>最新博客</h3></div>
+      <div class="panel-body"><ul id="sideRecent" class="side-list"></ul></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>热门标签</h3></div>
+      <div class="panel-body"><div id="sideTags" class="tag-cloud"></div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>月度归档</h3></div>
+      <div class="panel-body"><ul id="sideArchive" class="side-list"></ul></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>博客公告</h3></div>
+      <div class="panel-body">
+        <div class="notice">
+          本博客与「工作台首页 · 学习日志」共用同一份数据：在这里写博客，首页的学习日志也会同步出现。
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  var API = '/api';
+  var TOKEN_KEY = 'diary_token';
+  var THEME_KEY = 'diary_theme';
+  var token = localStorage.getItem(TOKEN_KEY) || '';
+  var MOODS = { 1: '开心', 2: '平静', 3: '难过', 4: '愤怒', 5: '其他' };
+  var subjects = [];
+  var subjectMap = {};
+  var myRole = '';
+  var viewUserId = null;
+  var page = { current: 1, size: 8, pages: 0, total: 0 };
+  var filters = { keyword: '', tags: '', subjectId: '', startDate: '', endDate: '' };
+  var detailId = null;
+
+  function esc(v) {
+    return (v === null || v === undefined ? '' : String(v)).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+
+  function shortDate(t) {
+    if (!t) { return ''; }
+    return String(t).substring(0, 16).replace('T', ' ');
+  }
+
+  function dateOnly(t) {
+    return String(t || '').substring(0, 10);
+  }
+
+  function splitTags(v) {
+    return (v || '').split(/[,，]/).map(function (t) { return t.trim(); })
+      .filter(function (t) { return t; });
+  }
+
+  function fmtMinutes(min) {
+    var n = Number(min) || 0;
+    if (n < 60) { return n + ' 分钟'; }
+    var h = Math.floor(n / 60);
+    var m = n % 60;
+    return m ? h + ' 小时 ' + m + ' 分钟' : h + ' 小时';
+  }
+
+  function subjectOf(id) {
+    return subjectMap[String(id)] || null;
+  }
+
+  function toast(msg, isError) {
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className = 'toast show' + (isError ? ' err' : '');
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.className = 'toast'; }, 2400);
+  }
+
+  function viewQuery(q) {
+    var query = q || {};
+    if (viewUserId) { query.viewUserId = viewUserId; }
+    return query;
+  }
+
+  function api(path, opts) {
+    opts = opts || {};
+    var url = API + path;
+    if (opts.query) {
+      var qs = new URLSearchParams();
+      Object.keys(opts.query).forEach(function (k) {
+        var v = opts.query[k];
+        if (v !== undefined && v !== null && v !== '') { qs.append(k, v); }
+      });
+      var s = qs.toString();
+      if (s) { url += '?' + s; }
+    }
+    var headers = {};
+    if (token) { headers['Authorization'] = 'Bearer ' + token; }
+    if (opts.body !== undefined) { headers['Content-Type'] = 'application/json; charset=utf-8'; }
+    return fetch(url, {
+      method: opts.method || 'GET',
+      headers: headers,
+      body: opts.body === undefined ? undefined : JSON.stringify(opts.body)
+    }).then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (data) {
+        if (!data) { throw new Error('服务端返回异常（HTTP ' + res.status + '）'); }
+        if (data.code === 'A0401') {
+          localStorage.removeItem(TOKEN_KEY);
+          location.href = 'index.html';
+          throw new Error('登录已过期');
+        }
+        if (data.code !== '00000') { throw new Error(data.message || '操作失败'); }
+        return data.data;
+      });
+    });
+  }
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    document.getElementById('themeBtn').textContent = t === 'dark' ? '日间模式' : '夜间模式';
+    try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+  }
+
+  function toggleTheme() {
+    var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  }
+
+  function switchView(name) {
+    var navName = name === 'detail' ? 'list' : name;
+    document.querySelectorAll('.bn-item[data-view]').forEach(function (t) {
+      t.classList.toggle('active', t.dataset.view === navName);
+    });
+    document.querySelectorAll('.view').forEach(function (v) {
+      v.classList.toggle('hidden', v.id !== 'view-' + name);
+    });
+    if (name === 'list') { loadList(); }
+    if (name === 'write') { resetForm(); }
+  }
+
+  function emptyBox(title, sub) {
+    return '<div class="empty"><strong>' + esc(title) + '</strong>' + esc(sub) + '</div>';
+  }
+
+  function loadProfile() {
+    api('/user/info').then(function (info) {
+      var name = info.nickname || info.username || '—';
+      myRole = info.role || '';
+      document.getElementById('tbUser').textContent = name;
+      document.getElementById('bloggerName').textContent = name;
+      document.getElementById('bloggerAvatar').textContent = name.substring(0, 1).toUpperCase();
+      var sub = [];
+      if (myRole === 'parent') { sub.push('家长'); } else if (myRole === 'student') { sub.push('学生'); }
+      if (info.grade) { sub.push(info.grade); }
+      sub.push('的学习博客');
+      document.getElementById('bloggerSub').textContent = sub.join(' · ');
+      if (myRole === 'parent') { loadChildren(); }
+    }).catch(function () {});
+  }
+
+  function loadChildren() {
+    api('/user/children').then(function (list) {
+      var wrap = document.getElementById('kidSwitchWrap');
+      if (!list || !list.length) { wrap.classList.add('hidden'); return; }
+      var html = '<option value="">我自己</option>';
+      list.forEach(function (c) {
+        html += '<option value="' + c.userId + '">' + esc(c.nickname || c.username) + '</option>';
+      });
+      document.getElementById('kidSelect').innerHTML = html;
+      wrap.classList.remove('hidden');
+    }).catch(function () {});
+  }
+
+  function loadSubjects() {
+    api('/subject/list').then(function (list) {
+      subjects = list || [];
+      subjectMap = {};
+      subjects.forEach(function (s) { subjectMap[String(s.id)] = s; });
+      var optHtml = '<option value="">全部分类</option>';
+      var formHtml = '<option value="">未选择</option>';
+      subjects.forEach(function (s) {
+        var label = (s.icon || '') + ' ' + s.name;
+        optHtml += '<option value="' + s.id + '">' + esc(label) + '</option>';
+        formHtml += '<option value="' + s.id + '">' + esc(label) + '</option>';
+      });
+      document.getElementById('q-subject').innerHTML = optHtml;
+      document.getElementById('f-subject').innerHTML = formHtml;
+    }).catch(function () {});
+  }
+
+  function loadStats() {
+    api('/diary/stats', { query: viewQuery() }).then(function (st) {
+      document.getElementById('bs-posts').textContent = st.totalCount || 0;
+      var hours = Number(st.totalHours) || 0;
+      document.getElementById('bs-hours').textContent = hours ? hours.toFixed(1).replace('.0', '') : 0;
+      document.getElementById('bs-streak').textContent = st.streakDays || 0;
+      renderSideSubjects(st.subjectStats || []);
+      renderSideTags(st.tagStats || []);
+      renderSideArchive(st.monthStats || []);
+    }).catch(function () {});
+  }
+
+  function renderSideSubjects(list) {
+    var box = document.getElementById('sideSubjects');
+    if (!list.length) { box.innerHTML = '<li><span class="side-empty">暂无分类统计</span></li>'; return; }
+    box.innerHTML = list.map(function (s) {
+      return '<li><button data-act="subject" data-id="' + esc(s.subjectId) + '">' +
+        esc(s.subjectName || '未分类') + '</button><span class="n">' + (s.count || 0) + ' 篇</span></li>';
+    }).join('');
+  }
+
+  function renderSideTags(list) {
+    var box = document.getElementById('sideTags');
+    if (!list.length) { box.innerHTML = '<span class="side-empty">暂无标签</span>'; return; }
+    box.innerHTML = list.slice(0, 20).map(function (t) {
+      return '<button class="tag-chip" data-act="tag" data-tag="' + esc(t.tag) + '">' +
+        esc(t.tag) + '<b>' + (t.count || 0) + '</b></button>';
+    }).join('');
+  }
+
+  function renderSideArchive(list) {
+    var box = document.getElementById('sideArchive');
+    if (!list.length) { box.innerHTML = '<li><span class="side-empty">暂无归档</span></li>'; return; }
+    box.innerHTML = list.map(function (m) {
+      return '<li><button data-act="month" data-month="' + esc(m.month) + '">' +
+        esc(m.month) + '</button><span class="n">' + (m.count || 0) + ' 篇</span></li>';
+    }).join('');
+  }
+
+  function loadRecent() {
+    api('/diary/page', { query: viewQuery({ current: 1, size: 6 }) }).then(function (res) {
+      var box = document.getElementById('sideRecent');
+      var records = res.records || [];
+      if (!records.length) { box.innerHTML = '<li><span class="side-empty">还没有博客</span></li>'; return; }
+      box.innerHTML = records.map(function (d) {
+        return '<li><button data-act="detail" data-id="' + d.id + '">' + esc(d.title) + '</button></li>';
+      }).join('');
+    }).catch(function () {});
+  }
+
+  function renderPost(d, idx) {
+    var tags = splitTags(d.tags);
+    var delay = ' style="animation-delay:' + Math.min((idx || 0) * 40, 320) + 'ms"';
+    var html = '<div class="post reveal"' + delay + '">';
+    html += '<div class="post-title">';
+    if (d.isTop) { html += '<span class="flag">置顶</span>'; }
+    html += '<a href="javascript:void(0)" data-act="detail" data-id="' + d.id + '">' + esc(d.title) + '</a>';
+    html += '</div>';
+    html += '<div class="post-excerpt">' + esc(d.content) + '</div>';
+    html += '<div class="post-meta">';
+    html += '<span>' + esc(shortDate(d.createTime)) + '</span>';
+    var subj = subjectOf(d.subjectId);
+    if (subj) {
+      html += '<span class="subject-chip" style="background:' + esc(subj.color) + '">' +
+        esc((subj.icon || '') + ' ' + subj.name) + '</span>';
+    }
+    if (d.studyMinutes) { html += '<span>学习 ' + esc(fmtMinutes(d.studyMinutes)) + '</span>'; }
+    if (d.mood) { html += '<span>心情：' + esc(MOODS[d.mood] || '其他') + '</span>'; }
+    tags.forEach(function (t) {
+      html += '<a href="javascript:void(0)" class="tag" data-act="tag" data-tag="' + esc(t) + '">' + esc(t) + '</a>';
+    });
+    html += '<a href="javascript:void(0)" class="read-more" data-act="detail" data-id="' + d.id + '">阅读全文 &raquo;</a>';
+    html += '</div></div>';
+    return html;
+  }
+
+  function loadList() {
+    var box = document.getElementById('listBox');
+    var q = {
+      current: page.current,
+      size: page.size,
+      keyword: filters.keyword,
+      tags: filters.tags,
+      subjectId: filters.subjectId,
+      startDate: filters.startDate,
+      endDate: filters.endDate
+    };
+    api('/diary/page', { query: viewQuery(q) }).then(function (res) {
+      page.total = res.total || 0;
+      page.pages = res.pages || 0;
+      if (!res.records || !res.records.length) {
+        box.innerHTML = emptyBox('没有找到博客', page.current > 1 ? '试试回到上一页' : '换个分类或标签再试试');
+      } else {
+        box.innerHTML = res.records.map(function (d, i) { return renderPost(d, i); }).join('');
+      }
+      document.getElementById('listCount').textContent = '共 ' + page.total + ' 篇';
+      document.getElementById('listTitle').textContent =
+        (filters.keyword || filters.tags || filters.subjectId || filters.startDate || filters.endDate)
+          ? '筛选结果' : '最新博客';
+      var pager = document.getElementById('pager');
+      pager.classList.toggle('hidden', page.total === 0);
+      document.getElementById('pageInfo').textContent =
+        '第 ' + page.current + ' / ' + Math.max(page.pages, 1) + ' 页';
+      document.getElementById('prevPage').disabled = page.current <= 1;
+      document.getElementById('nextPage').disabled = page.current >= page.pages;
+      renderFilterTip();
+    }).catch(function (e) { box.innerHTML = emptyBox('加载失败', e.message); });
+  }
+
+  function renderFilterTip() {
+    var parts = [];
+    if (filters.keyword) { parts.push('关键词「' + filters.keyword + '」'); }
+    if (filters.tags) { parts.push('标签「' + filters.tags + '」'); }
+    if (filters.subjectId) {
+      var s = subjectOf(filters.subjectId);
+      parts.push('分类「' + (s ? s.name : filters.subjectId) + '」');
+    }
+    if (filters.startDate || filters.endDate) {
+      parts.push('时间 ' + (filters.startDate || '不限') + ' ~ ' + (filters.endDate || '不限'));
+    }
+    var el = document.getElementById('filterTip');
+    if (parts.length) {
+      el.innerHTML = '当前筛选：<b>' + esc(parts.join('，')) + '</b>';
+      el.classList.remove('hidden');
+    } else {
+      el.classList.add('hidden');
+    }
+  }
+
+  function applyFilter(patch) {
+    Object.keys(patch).forEach(function (k) { filters[k] = patch[k]; });
+    page.current = 1;
+    document.getElementById('q-subject').value = filters.subjectId || '';
+    document.getElementById('q-tags').value = filters.tags || '';
+    document.getElementById('q-start').value = filters.startDate || '';
+    document.getElementById('q-end').value = filters.endDate || '';
+    switchView('list');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openDetail(id) {
+    api('/diary/' + id, { query: viewQuery() }).then(function (d) {
+      detailId = d.id;
+      document.getElementById('detailBody').innerHTML = renderDetail(d);
+      switchView('detail');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }).catch(function (e) { toast(e.message, true); });
+  }
+
+  function renderDetail(d) {
+    var tags = splitTags(d.tags);
+    var html = '<div class="detail-title">';
+    if (d.isTop) { html += '<span class="flag">置顶</span>'; }
+    html += esc(d.title) + '</div>';
+
+    html += '<div class="detail-meta">';
+    html += '<span>' + esc(shortDate(d.createTime)) + '</span>';
+    var subj = subjectOf(d.subjectId);
+    if (subj) {
+      html += '<span class="subject-chip" style="background:' + esc(subj.color) + ';color:#fff;padding:1px 8px">' +
+        esc((subj.icon || '') + ' ' + subj.name) + '</span>';
+    }
+    if (d.logDate) { html += '<span>学习日期：' + esc(dateOnly(d.logDate)) + '</span>'; }
+    if (d.studyMinutes) { html += '<span>学习时长：' + esc(fmtMinutes(d.studyMinutes)) + '</span>'; }
+    if (d.mood) { html += '<span>心情：' + esc(MOODS[d.mood] || '其他') + '</span>'; }
+    if (d.hours !== null && d.hours !== undefined) { html += '<span>工时：' + esc(d.hours) + ' 小时</span>'; }
+    if (d.weather) { html += '<span>天气：' + esc(d.weather) + '</span>'; }
+    html += '</div>';
+
+    html += '<div class="detail-content">' + esc(d.content) + '</div>';
+
+    if (d.workDone) {
+      html += '<div class="detail-block"><div class="k">今日完成</div><div class="v">' + esc(d.workDone) + '</div></div>';
+    }
+    if (d.planNext) {
+      html += '<div class="detail-block"><div class="k">明日计划</div><div class="v">' + esc(d.planNext) + '</div></div>';
+    }
+    if (tags.length) {
+      html += '<div class="detail-tags"><span class="label">标签</span>';
+      tags.forEach(function (t) {
+        html += '<button data-act="tag" data-tag="' + esc(t) + '">' + esc(t) + '</button>';
+      });
+      html += '</div>';
+    }
+    return html;
+  }
+
+  function resetForm() {
+    document.getElementById('f-title').value = '';
+    document.getElementById('f-content').value = '';
+    document.getElementById('f-workDone').value = '';
+    document.getElementById('f-planNext').value = '';
+    document.getElementById('f-subject').value = '';
+    document.getElementById('f-tags').value = '';
+    document.getElementById('f-minutes').value = '';
+    document.getElementById('f-mood').value = '';
+    document.getElementById('f-weather').value = '';
+    document.getElementById('f-date').value = todayStr();
+    document.getElementById('formTip').textContent = viewUserId ? '家长查看模式下不能为孩子写博客' : '';
+  }
+
+  function submitBlog(e) {
+    if (e) { e.preventDefault(); }
+    if (viewUserId) { toast('家长查看模式下不能为孩子写博客，请先切回自己的数据', true); return; }
+    var title = document.getElementById('f-title').value.trim();
+    var content = document.getElementById('f-content').value.trim();
+    if (!title) { toast('请填写博客标题', true); return; }
+    if (!content) { toast('请填写博客正文', true); return; }
+    var subjectId = document.getElementById('f-subject').value;
+    var minutes = document.getElementById('f-minutes').value;
+    var mood = document.getElementById('f-mood').value;
+    var body = {
+      title: title,
+      content: content,
+      tags: document.getElementById('f-tags').value.trim() || null,
+      workDone: document.getElementById('f-workDone').value.trim() || null,
+      planNext: document.getElementById('f-planNext').value.trim() || null,
+      weather: document.getElementById('f-weather').value.trim() || null,
+      logDate: document.getElementById('f-date').value || null,
+      isTop: 0
+    };
+    if (subjectId) { body.subjectId = Number(subjectId); }
+    if (minutes !== '' && Number(minutes) > 0) { body.studyMinutes = Number(minutes); }
+    if (mood) { body.mood = Number(mood); }
+
+    api('/diary', { method: 'POST', body: body }).then(function () {
+      toast('博客发表成功');
+      resetForm();
+      page.current = 1;
+      switchView('list');
+      loadStats();
+      loadRecent();
+    }).catch(function (err) { toast(err.message, true); });
+  }
+
+  document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+  document.getElementById('logoutBtn').addEventListener('click', function () {
+    api('/user/logout', { method: 'POST' }).catch(function () {}).then(function () {
+      localStorage.removeItem(TOKEN_KEY);
+      location.href = 'index.html';
+    });
+  });
+
+  document.querySelectorAll('.bn-item[data-view]').forEach(function (t) {
+    t.addEventListener('click', function () {
+      if (t.dataset.view === 'write' && viewUserId) {
+        toast('家长查看模式下不能为孩子写博客，请先切回自己的数据', true);
+        return;
+      }
+      switchView(t.dataset.view);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  document.getElementById('searchBtn').addEventListener('click', function () {
+    applyFilter({ keyword: document.getElementById('searchInput').value.trim() });
+  });
+  document.getElementById('searchInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { document.getElementById('searchBtn').click(); }
+  });
+
+  document.getElementById('q-btn').addEventListener('click', function () {
+    applyFilter({
+      subjectId: document.getElementById('q-subject').value,
+      tags: document.getElementById('q-tags').value.trim(),
+      startDate: document.getElementById('q-start').value,
+      endDate: document.getElementById('q-end').value
+    });
+  });
+  document.getElementById('q-reset').addEventListener('click', function () {
+    filters = { keyword: '', tags: '', subjectId: '', startDate: '', endDate: '' };
+    document.getElementById('searchInput').value = '';
+    document.getElementById('q-subject').value = '';
+    document.getElementById('q-tags').value = '';
+    document.getElementById('q-start').value = '';
+    document.getElementById('q-end').value = '';
+    page.current = 1;
+    loadList();
+  });
+  document.getElementById('prevPage').addEventListener('click', function () {
+    if (page.current > 1) { page.current--; loadList(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  });
+  document.getElementById('nextPage').addEventListener('click', function () {
+    if (page.current < page.pages) { page.current++; loadList(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  });
+
+  document.getElementById('detailBack').addEventListener('click', function () {
+    detailId = null;
+    switchView('list');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.getElementById('detailWrite').addEventListener('click', function () {
+    if (viewUserId) { toast('家长查看模式下不能为孩子写博客，请先切回自己的数据', true); return; }
+    switchView('write');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.getElementById('blogForm').addEventListener('submit', submitBlog);
+  document.getElementById('resetBtn').addEventListener('click', resetForm);
+
+  document.getElementById('listBox').addEventListener('click', handleAct);
+  document.getElementById('sideRecent').addEventListener('click', handleAct);
+  document.getElementById('sideTags').addEventListener('click', handleAct);
+  document.getElementById('sideSubjects').addEventListener('click', handleAct);
+  document.getElementById('sideArchive').addEventListener('click', handleAct);
+  document.getElementById('detailBody').addEventListener('click', handleAct);
+
+  function handleAct(e) {
+    var el = e.target.closest('[data-act]');
+    if (!el) { return; }
+    var act = el.dataset.act;
+    if (act === 'detail') { openDetail(el.dataset.id); return; }
+    if (act === 'tag') {
+      document.getElementById('searchInput').value = '';
+      applyFilter({ keyword: '', tags: el.dataset.tag });
+      return;
+    }
+    if (act === 'subject') {
+      applyFilter({ subjectId: el.dataset.id });
+      return;
+    }
+    if (act === 'month') {
+      var month = el.dataset.month;
+      var parts = String(month).split('-');
+      var y = Number(parts[0]);
+      var m = Number(parts[1]);
+      var last = new Date(y, m, 0).getDate();
+      applyFilter({ startDate: month + '-01', endDate: month + '-' + pad2(last) });
+    }
+  }
+
+  document.getElementById('kidSelect').addEventListener('change', function () {
+    viewUserId = this.value ? Number(this.value) : null;
+    page.current = 1;
+    loadList();
+    loadStats();
+    loadRecent();
+    toast(viewUserId ? '已切换到孩子数据' : '已切回自己的数据');
+  });
+
+  (function init() {
+    var savedTheme = 'light';
+    try { savedTheme = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) {}
+    applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+    if (!token) { location.href = 'index.html'; return; }
+    document.getElementById('f-date').value = todayStr();
+    loadProfile();
+    loadSubjects();
+    switchView('list');
+    loadStats();
+    loadRecent();
+  })();
+</script>
+</body>
+</html>

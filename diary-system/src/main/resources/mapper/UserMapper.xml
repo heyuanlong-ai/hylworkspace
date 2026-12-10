@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--
+  用户Mapper XML
+  namespace 必须与 UserMapper 接口的全路径一致
+-->
+<mapper namespace="com.example.diary.mapper.UserMapper">
+
+    <!-- 根据用户名模糊查询用户（仅查询未删除用户，不返回密码字段） -->
+    <select id="selectByUsernameLike" resultType="com.example.diary.entity.User">
+        SELECT id, username, nickname, email, avatar, status, create_time, update_time, deleted
+        FROM sys_user
+        WHERE deleted = 0
+          AND username LIKE CONCAT('%', #{username}, '%')
+    </select>
+
+    <!--
+      批量更新用户状态
+      使用 <foreach> 标签遍历 ID 列表，拼接 IN 条件
+      collection: 要遍历的集合名
+      item: 每次遍历的元素变量名
+      open: 开始符号
+      separator: 分隔符
+      close: 结束符号
+    -->
+    <update id="batchUpdateStatus">
+        UPDATE sys_user
+        SET status = #{status}
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+
+</mapper>

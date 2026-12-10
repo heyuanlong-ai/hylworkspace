@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.diary.mapper.TaskMapper">
+
+    <!-- 统计指定用户累计获得的星星数（仅已完成任务） -->
+    <select id="selectStarCountByUser" resultType="java.lang.Long">
+        SELECT IFNULL(SUM(reward_star), 0)
+        FROM biz_task
+        WHERE user_id = #{userId}
+          AND status = 1
+          AND deleted = 0
+    </select>
+
+</mapper>

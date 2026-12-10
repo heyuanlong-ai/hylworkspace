@@ -1,0 +1,2702 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小学生学习工作台</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --brand: #d8232a;
+    --brand-dark: #b31c22;
+    --brand-soft: #fdecec;
+    --link: #1a5fb4;
+    --text: #333;
+    --text-strong: #1f1f1f;
+    --sub: #888;
+    --line: #e8e8e8;
+    --line-dash: #f0f0f0;
+    --bg: #f2f2f2;
+    --panel: #fff;
+    --panel-soft: #fafafa;
+    --panel-soft2: #f3f4f6;
+    --input-bg: #fff;
+    --input-border: #d5d5d5;
+    --topbar-bg: #333;
+    --topbar-text: #bbb;
+    --topbar-hover: #fff;
+    --shadow: 0 1px 3px rgba(0, 0, 0, .05);
+    --shadow-hover: 0 8px 22px rgba(0, 0, 0, .10);
+    --hero: linear-gradient(135deg, #d8232a, #ff7a45);
+    --bar-grad: linear-gradient(90deg, #d8232a, #ff7a45);
+    --heat-0: #f4f5f7;
+    --heat-1: #ffe1e1;
+    --heat-2: #ffb6b6;
+    --heat-3: #f87171;
+    --heat-4: #d8232a;
+    --heat-text: #8a1f22;
+  }
+
+  html[data-theme="dark"] {
+    --brand: #ff5a5f;
+    --brand-dark: #e04348;
+    --brand-soft: #33191b;
+    --link: #7fb2ff;
+    --text: #d5d9e0;
+    --text-strong: #eef1f6;
+    --sub: #8b93a1;
+    --line: #2b3038;
+    --line-dash: #242830;
+    --bg: #131519;
+    --panel: #1b1e24;
+    --panel-soft: #20242b;
+    --panel-soft2: #262b33;
+    --input-bg: #20242b;
+    --input-border: #343a45;
+    --topbar-bg: #0d0f12;
+    --topbar-text: #9aa2b1;
+    --topbar-hover: #e8ecf2;
+    --shadow: 0 1px 3px rgba(0, 0, 0, .35);
+    --shadow-hover: 0 8px 22px rgba(0, 0, 0, .55);
+    --hero: linear-gradient(135deg, #7b2328, #b3512f);
+    --bar-grad: linear-gradient(90deg, #ff5a5f, #ffa06a);
+    --heat-0: #242830;
+    --heat-1: #3a2426;
+    --heat-2: #5c2b2e;
+    --heat-3: #8c3238;
+    --heat-4: #d8434a;
+    --heat-text: #ffb9bb;
+  }
+
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", Arial, sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+    transition: background-color .25s ease, color .25s ease;
+  }
+  a { color: var(--link); text-decoration: none; transition: color .18s ease; }
+  a:hover { text-decoration: underline; }
+  .hidden { display: none !important; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ============ 登录页 ============ */
+  .login-page {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(216, 35, 42, .08), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(26, 95, 180, .08), transparent 45%);
+    padding: 24px;
+  }
+  .login-box {
+    width: 100%; max-width: 400px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--brand);
+    padding: 34px 30px 26px;
+    box-shadow: var(--shadow);
+    animation: fadeUp .4s ease both;
+  }
+  .login-box h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; color: var(--text-strong); }
+  .login-box .sub { color: var(--sub); font-size: 13px; margin-bottom: 24px; }
+  .login-box label { display: block; font-size: 13px; color: var(--text); margin-bottom: 16px; }
+  .login-box input {
+    width: 100%; margin-top: 7px; padding: 10px 12px;
+    border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text);
+    font-size: 14px; font-family: inherit; outline: none;
+    transition: border-color .18s ease, box-shadow .18s ease;
+  }
+  .login-box input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+  .login-box button {
+    width: 100%; padding: 11px; border: 0; background: var(--brand); color: #fff;
+    font-size: 15px; letter-spacing: 3px; cursor: pointer; font-family: inherit;
+    transition: background-color .18s ease, transform .12s ease;
+  }
+  .login-box button:hover { background: var(--brand-dark); }
+  .login-box button:active { transform: scale(.99); }
+  .login-box .tip { margin-top: 16px; font-size: 12px; color: var(--sub); text-align: center; }
+
+  /* ============ 顶部细条 ============ */
+  .topbar { background: var(--topbar-bg); color: var(--topbar-text); font-size: 12px; }
+  .topbar-inner {
+    max-width: 1100px; margin: 0 auto; padding: 7px 16px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .topbar-inner .spacer { flex: 1; }
+  .topbar a { color: var(--topbar-text); }
+  .topbar a:hover { color: var(--topbar-hover); text-decoration: none; }
+  .topbar button {
+    background: none; border: 0; color: var(--topbar-text); font-size: 12px;
+    cursor: pointer; font-family: inherit; padding: 0;
+    transition: color .18s ease;
+  }
+  .topbar button:hover { color: var(--topbar-hover); }
+  .theme-btn {
+    border: 1px solid rgba(255, 255, 255, .25) !important;
+    padding: 2px 9px !important; border-radius: 10px;
+  }
+  .theme-btn:hover { border-color: var(--topbar-hover) !important; }
+
+  /* ============ 头部 ============ */
+  .header { background: var(--panel); border-bottom: 3px solid var(--brand); transition: background-color .25s ease; }
+  .header-inner {
+    max-width: 1100px; margin: 0 auto; padding: 14px 16px;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px;
+  }
+  .logo { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+  .logo .mark {
+    display: inline-block; background: var(--brand); color: #fff;
+    font-size: 20px; font-weight: 700; padding: 4px 12px; letter-spacing: 2px;
+  }
+  .logo .slogan { font-size: 12px; color: var(--sub); letter-spacing: 1px; }
+  .nav {
+    order: 3; flex: 0 0 100%;
+    display: flex; flex-wrap: wrap; gap: 2px;
+  }
+  .nav-item {
+    background: none; border: 0; font-family: inherit; font-size: 15px;
+    color: var(--text); padding: 8px 16px; cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color .18s ease, border-color .18s ease;
+  }
+  .nav-item:hover { color: var(--brand); }
+  .nav-item.active { color: var(--brand); font-weight: 700; border-bottom-color: var(--brand); }
+  .nav-link { text-decoration: none; display: inline-block; }
+  .search-box { margin-left: auto; display: flex; }
+  .search-box input {
+    width: 190px; padding: 8px 11px; border: 1px solid var(--input-border); border-right: 0;
+    background: var(--input-bg); color: var(--text);
+    font-size: 13px; font-family: inherit; outline: none;
+    transition: border-color .18s ease;
+  }
+  .search-box input:focus { border-color: var(--brand); }
+  .search-box button {
+    padding: 8px 16px; border: 0; background: var(--brand); color: #fff;
+    font-size: 13px; cursor: pointer; font-family: inherit;
+    transition: background-color .18s ease;
+  }
+  .search-box button:hover { background: var(--brand-dark); }
+
+  /* ============ 博主横幅 ============ */
+  .banner { background: var(--panel); border-bottom: 1px solid var(--line); transition: background-color .25s ease; }
+  .banner-inner {
+    max-width: 1100px; margin: 0 auto; padding: 22px 16px;
+    display: flex; align-items: center; gap: 18px;
+  }
+  .avatar {
+    width: 62px; height: 62px; border-radius: 50%;
+    background: var(--hero);
+    color: #fff; font-size: 24px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex: 0 0 62px;
+    transition: transform .25s ease;
+  }
+  .avatar:hover { transform: rotate(-6deg) scale(1.05); }
+  .banner-info { flex: 1; min-width: 0; }
+  .banner-info h2 { font-size: 19px; font-weight: 700; margin-bottom: 3px; color: var(--text-strong); }
+  .banner-info p { font-size: 12px; color: var(--sub); }
+  .banner-stats { display: flex; gap: 30px; }
+  .banner-stats .s { text-align: center; }
+  .banner-stats .s b { display: block; font-size: 20px; color: var(--brand); font-weight: 700; line-height: 1.2; }
+  .banner-stats .s span { font-size: 12px; color: var(--sub); }
+
+  /* ============ 主区域 ============ */
+  .layout {
+    max-width: 1100px; margin: 18px auto 0; padding: 0 16px;
+    display: grid; grid-template-columns: 1fr 300px; gap: 18px;
+    align-items: start;
+  }
+  .main-col { min-width: 0; }
+  .side-col { display: flex; flex-direction: column; gap: 16px; }
+
+  .panel {
+    background: var(--panel); border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    transition: background-color .25s ease, border-color .25s ease, box-shadow .22s ease;
+  }
+  .panel:hover { box-shadow: var(--shadow-hover); }
+  .panel-head {
+    border-bottom: 1px solid var(--line);
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .panel-head h3 { font-size: 15px; font-weight: 700; color: var(--text-strong); }
+  .panel-head h3::before {
+    content: ""; display: inline-block; width: 4px; height: 14px;
+    background: var(--brand); margin-right: 8px; vertical-align: -2px;
+  }
+  .panel-head .spacer { flex: 1; }
+  .panel-head .count { font-size: 12px; color: var(--sub); }
+  .panel-body { padding: 16px; }
+
+  .view { animation: fadeIn .28s ease both; }
+
+  /* 文章列表 */
+  .article-list { padding: 4px 0; }
+  .article {
+    position: relative;
+    padding: 18px 20px 16px;
+    border-bottom: 1px dashed var(--line);
+    transition: background-color .2s ease;
+  }
+  .article:hover { background: var(--panel-soft); }
+  .article:last-child { border-bottom: 0; }
+  .article::before {
+    content: ""; position: absolute; left: 0; top: 18px; bottom: 16px;
+    width: 3px; background: var(--brand); opacity: 0;
+    transition: opacity .2s ease;
+  }
+  .article:hover::before { opacity: 1; }
+  .reveal { animation: fadeUp .38s ease both; }
+  .article-title {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+  }
+  .article-title a {
+    font-size: 17px; font-weight: 700; color: var(--text-strong); line-height: 1.4;
+    transition: color .18s ease;
+  }
+  .article-title a:hover { color: var(--brand); text-decoration: none; }
+  .flag {
+    font-size: 11px; padding: 1px 6px; border: 1px solid var(--brand);
+    color: var(--brand); line-height: 1.5; flex: 0 0 auto;
+  }
+  .article-excerpt {
+    font-size: 13px; color: var(--text); opacity: .82; line-height: 1.8;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; margin-bottom: 10px; word-break: break-word;
+  }
+  .article-sub {
+    font-size: 12px; color: var(--text); opacity: .9; background: var(--panel-soft);
+    border-left: 3px solid var(--line); padding: 8px 10px; margin-bottom: 10px;
+  }
+  .article-sub div { line-height: 1.7; word-break: break-word; }
+  .article-sub em { color: var(--sub); font-style: normal; }
+  .article-meta {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    font-size: 12px; color: var(--sub);
+  }
+  .article-meta .spacer { flex: 1; }
+  .article-meta .tag {
+    color: var(--text); background: var(--panel-soft2); padding: 1px 7px;
+    border: 1px solid var(--line);
+    transition: color .18s ease, border-color .18s ease;
+  }
+  .article-meta .tag:hover { color: var(--brand); border-color: var(--brand); text-decoration: none; }
+  .read-more {
+    font-size: 12px; color: var(--brand); cursor: pointer;
+    transition: letter-spacing .18s ease;
+  }
+  .read-more:hover { letter-spacing: 1px; text-decoration: none; }
+  .act {
+    background: none; border: 0; font-size: 12px; color: var(--link);
+    cursor: pointer; font-family: inherit; padding: 2px 4px;
+    transition: color .18s ease;
+  }
+  .act:hover { text-decoration: underline; }
+  .act.danger { color: #b91c1c; }
+  html[data-theme="dark"] .act.danger { color: #ff8a8a; }
+
+  /* 筛选条 */
+  .filter-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--panel-soft);
+  }
+  .filter-bar input {
+    padding: 6px 9px; border: 1px solid var(--input-border);
+    background: var(--input-bg); color: var(--text);
+    font-size: 12px; font-family: inherit; outline: none;
+    transition: border-color .18s ease;
+  }
+  .filter-bar input:focus { border-color: var(--brand); }
+  .filter-bar button {
+    padding: 6px 13px; border: 1px solid var(--input-border); background: var(--panel);
+    font-size: 12px; cursor: pointer; font-family: inherit; color: var(--text);
+    transition: border-color .18s ease, color .18s ease;
+  }
+  .filter-bar button:hover { border-color: var(--brand); color: var(--brand); }
+  .filter-tip { font-size: 12px; color: var(--sub); }
+  .filter-tip b { color: var(--brand); font-weight: 400; }
+
+  /* 分页 */
+  .pager {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 16px; border-top: 1px solid var(--line);
+  }
+  .pager button {
+    padding: 6px 14px; border: 1px solid var(--input-border); background: var(--panel);
+    font-size: 13px; cursor: pointer; font-family: inherit; color: var(--text);
+    transition: border-color .18s ease, color .18s ease;
+  }
+  .pager button:hover:not(:disabled) { border-color: var(--brand); color: var(--brand); }
+  .pager button:disabled { color: var(--sub); opacity: .5; cursor: not-allowed; }
+  .pager .info { font-size: 12px; color: var(--sub); }
+
+  /* 空状态 */
+  .empty { text-align: center; padding: 60px 20px; color: var(--sub); font-size: 13px; }
+  .empty strong { display: block; font-size: 15px; color: var(--text); margin-bottom: 6px; }
+
+  /* ============ 文章详情 ============ */
+  .detail-bar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 20px; border-bottom: 1px solid var(--line); background: var(--panel-soft);
+  }
+  .detail-bar .spacer { flex: 1; }
+  .detail-body { padding: 26px 28px 32px; animation: fadeUp .3s ease both; }
+  .detail-title {
+    font-size: 22px; font-weight: 700; color: var(--text-strong);
+    line-height: 1.45; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+  }
+  .detail-meta {
+    display: flex; flex-wrap: wrap; gap: 8px 18px;
+    font-size: 12px; color: var(--sub);
+    padding-bottom: 14px; border-bottom: 1px dashed var(--line); margin-bottom: 20px;
+  }
+  .detail-content {
+    font-size: 14px; line-height: 2; color: var(--text);
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .detail-block {
+    margin-top: 20px; border-left: 3px solid var(--brand);
+    background: var(--panel-soft); padding: 12px 14px;
+  }
+  .detail-block .k { font-size: 12px; color: var(--brand); font-weight: 700; margin-bottom: 6px; }
+  .detail-block .v { font-size: 13px; line-height: 1.9; white-space: pre-wrap; word-break: break-word; }
+  .detail-tags { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .detail-tags .label { font-size: 12px; color: var(--sub); margin-right: 2px; }
+
+  /* ============ 侧边栏 ============ */
+  .profile-card { text-align: center; padding: 22px 16px; }
+  .profile-card .avatar { margin: 0 auto 12px; }
+  .profile-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 4px; color: var(--text-strong); }
+  .profile-card .email { font-size: 12px; color: var(--sub); word-break: break-all; }
+  .profile-card .since { font-size: 12px; color: var(--sub); margin-top: 6px; }
+  .profile-card .write-btn {
+    display: block; margin-top: 16px; padding: 9px; background: var(--brand);
+    color: #fff; font-size: 14px; border: 0; width: 100%; cursor: pointer;
+    font-family: inherit; letter-spacing: 1px;
+    transition: background-color .18s ease, transform .12s ease;
+  }
+  .profile-card .write-btn:hover { background: var(--brand-dark); }
+  .profile-card .write-btn:active { transform: scale(.985); }
+
+  .recent-list { list-style: none; }
+  .recent-list li {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 0; border-bottom: 1px dashed var(--line-dash); font-size: 13px;
+  }
+  .recent-list li:last-child { border-bottom: 0; }
+  .recent-list a { color: var(--text); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color .18s ease; }
+  .recent-list a:hover { color: var(--brand); text-decoration: none; }
+  .recent-list .d { font-size: 11px; color: var(--sub); flex: 0 0 auto; }
+  .recent-empty { font-size: 12px; color: var(--sub); }
+
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .tag-chip {
+    font-size: 12px; color: var(--text); background: var(--panel-soft2);
+    border: 1px solid var(--line); padding: 4px 10px; cursor: pointer;
+    font-family: inherit; line-height: 1.6;
+    transition: transform .16s ease, color .16s ease, border-color .16s ease, background-color .16s ease, box-shadow .16s ease;
+  }
+  .tag-chip:hover {
+    border-color: var(--brand); color: var(--brand); background: var(--panel);
+    transform: translateY(-2px); box-shadow: var(--shadow);
+  }
+  .tag-chip b { font-weight: 400; color: var(--sub); margin-left: 4px; }
+  .tag-chip.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .tag-chip.on b { color: rgba(255, 255, 255, .75); }
+
+  .archive-list { list-style: none; }
+  .archive-list li {
+    display: flex; align-items: center; padding: 7px 0;
+    border-bottom: 1px dashed var(--line-dash); font-size: 13px;
+  }
+  .archive-list li:last-child { border-bottom: 0; }
+  .archive-list li a { color: var(--text); transition: color .18s ease; }
+  .archive-list li a:hover { color: var(--brand); text-decoration: none; }
+  .archive-list li .spacer { flex: 1; }
+  .archive-list li span { font-size: 12px; color: var(--sub); }
+
+  /* 日历热力 */
+  .cal-nav {
+    width: 22px; height: 22px; border: 1px solid var(--input-border);
+    background: var(--panel); color: var(--text); cursor: pointer;
+    font-family: inherit; line-height: 1; font-size: 13px;
+    transition: border-color .18s ease, color .18s ease;
+  }
+  .cal-nav:hover { border-color: var(--brand); color: var(--brand); }
+  .cal-month { font-size: 12px; color: var(--sub); min-width: 88px; text-align: center; }
+  .cal-week {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+    margin-bottom: 6px; text-align: center; font-size: 11px; color: var(--sub);
+  }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .cal-cell {
+    height: 30px; display: flex; align-items: center; justify-content: center;
+    border-radius: 3px; background: var(--heat-0); color: var(--sub);
+    font-size: 11px; font-family: inherit; border: 0; padding: 0;
+    transition: transform .16s ease, box-shadow .16s ease;
+  }
+  .cal-cell.blank { background: transparent; }
+  .cal-cell.today { outline: 1px solid var(--brand); outline-offset: -1px; }
+  .cal-cell.h1 { background: var(--heat-1); color: var(--heat-text); }
+  .cal-cell.h2 { background: var(--heat-2); color: var(--heat-text); }
+  .cal-cell.h3 { background: var(--heat-3); color: #fff; }
+  .cal-cell.h4 { background: var(--heat-4); color: #fff; }
+  .cal-cell.link { cursor: pointer; }
+  .cal-cell.link:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .cal-legend {
+    display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+    margin-top: 10px; font-size: 11px; color: var(--sub);
+  }
+  .cal-legend .lg { width: 12px; height: 12px; border-radius: 2px; }
+
+  .link-list { list-style: none; }
+  .link-list li { padding: 6px 0; font-size: 13px; border-bottom: 1px dashed var(--line-dash); }
+  .link-list li:last-child { border-bottom: 0; }
+  .link-list a { color: var(--text); transition: color .18s ease, padding-left .18s ease; display: block; }
+  .link-list a:hover { color: var(--brand); padding-left: 4px; text-decoration: none; }
+
+  /* ============ 家庭版：孩子切换 ============ */
+  .kid-switch { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--topbar-text); }
+  .kid-switch label { font-size: 12px; }
+  .kid-switch select {
+    background: transparent; color: var(--topbar-hover); border: 1px solid rgba(255, 255, 255, .28);
+    padding: 2px 6px; font-size: 12px; font-family: inherit; outline: none; cursor: pointer;
+  }
+  .kid-switch select option { color: #333; }
+
+  /* ============ 今日任务 ============ */
+  .task-add {
+    display: grid; grid-template-columns: 110px 1.4fr 1fr 100px auto;
+    gap: 10px; padding: 16px 20px; border-bottom: 1px solid var(--line);
+    background: var(--panel-soft);
+  }
+  .task-add input, .task-add select {
+    width: 100%; padding: 9px 11px; border: 1px solid var(--input-border);
+    background: var(--input-bg); color: var(--text); font-size: 13px; font-family: inherit; outline: none;
+    transition: border-color .18s ease, box-shadow .18s ease;
+  }
+  .task-add input:focus, .task-add select:focus {
+    border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft);
+  }
+  .task-filter { display: flex; gap: 8px; padding: 14px 20px 0; }
+  .task-tab {
+    padding: 6px 14px; border: 1px solid var(--line); background: var(--panel);
+    color: var(--sub); font-size: 12px; font-family: inherit; cursor: pointer;
+    transition: color .18s ease, border-color .18s ease, background-color .18s ease;
+  }
+  .task-tab:hover { color: var(--brand); border-color: var(--brand); }
+  .task-tab.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .task-list { padding: 14px 20px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .task-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    border: 1px solid var(--line); border-left: 4px solid var(--line);
+    background: var(--panel-soft); padding: 12px 14px;
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    animation: fadeUp .3s ease both;
+  }
+  .task-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .task-item.done { opacity: .62; }
+  .task-item.done .t-title { text-decoration: line-through; color: var(--sub); }
+  .task-check {
+    flex: 0 0 auto; width: 22px; height: 22px; margin-top: 2px;
+    border: 2px solid var(--input-border); background: var(--panel);
+    cursor: pointer; font-family: inherit; font-size: 13px; line-height: 1;
+    color: transparent; display: flex; align-items: center; justify-content: center;
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+  }
+  .task-check:hover { border-color: var(--brand); }
+  .task-check.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .task-main { flex: 1; min-width: 0; }
+  .task-line1 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .task-subject {
+    font-size: 11px; padding: 2px 8px; border-radius: 10px;
+    color: #fff; background: var(--brand); white-space: nowrap;
+  }
+  .t-title { font-size: 14px; font-weight: 700; color: var(--text-strong); }
+  .task-lesson {
+    font-size: 11px; padding: 2px 8px; border-radius: 10px;
+    color: var(--brand); border: 1px solid var(--brand); white-space: nowrap;
+  }
+  .task-detail { font-size: 12px; color: var(--sub); margin-top: 4px; }
+  .task-line2 { display: flex; align-items: center; gap: 12px; margin-top: 6px; font-size: 11px; color: var(--sub); flex-wrap: wrap; }
+  .task-stars { color: #e8a317; letter-spacing: 1px; }
+  .task-ops { flex: 0 0 auto; display: flex; gap: 6px; }
+
+  /* ============ 学科分布条 ============ */
+  .subject-row { display: flex; align-items: center; gap: 12px; margin-bottom: 11px; font-size: 13px; }
+  .subject-row .m { width: 84px; color: var(--text); display: flex; align-items: center; gap: 6px; }
+  .subject-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
+  .subject-row .bar-wrap { flex: 1; height: 8px; background: var(--panel-soft2); overflow: hidden; }
+  .subject-row .bar { height: 100%; width: 0; transition: width .6s cubic-bezier(.22, .61, .36, 1); }
+  .subject-row .n { width: 130px; text-align: right; font-size: 12px; color: var(--sub); }
+
+  /* ============ 写日志 ============ */
+  .editor-panel { background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .editor-head {
+    border-bottom: 1px solid var(--line); padding: 14px 20px;
+    display: flex; align-items: center;
+  }
+  .editor-head h3 { font-size: 16px; font-weight: 700; color: var(--text-strong); }
+  .editor-head h3::before {
+    content: ""; display: inline-block; width: 4px; height: 15px;
+    background: var(--brand); margin-right: 8px; vertical-align: -2px;
+  }
+  .editor-head .spacer { flex: 1; }
+  .editor-body { padding: 20px; }
+  .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full, .actions.full { grid-column: 1 / -1; }
+  .field label { font-size: 13px; color: var(--text); }
+  .field label .req { color: var(--brand); }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 9px 11px; border: 1px solid var(--input-border);
+    background: var(--input-bg); color: var(--text);
+    font-size: 14px; font-family: inherit; outline: none;
+    transition: border-color .18s ease, box-shadow .18s ease;
+  }
+  .field textarea { resize: vertical; line-height: 1.8; }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft);
+  }
+  .field.check { justify-content: flex-end; }
+  .field.check label { display: flex; align-items: center; gap: 7px; cursor: pointer; padding-bottom: 9px; }
+  .field.check input { width: auto; }
+  .actions { display: flex; align-items: center; gap: 12px; }
+  .btn-primary {
+    padding: 10px 28px; border: 0; background: var(--brand); color: #fff;
+    font-size: 14px; cursor: pointer; font-family: inherit; letter-spacing: 1px;
+    transition: background-color .18s ease, transform .12s ease;
+  }
+  .btn-primary:hover { background: var(--brand-dark); }
+  .btn-primary:active { transform: scale(.985); }
+  .btn-primary:disabled { background: var(--brand); opacity: .45; cursor: not-allowed; }
+  .btn-ghost {
+    padding: 9px 18px; border: 1px solid var(--input-border); background: var(--panel);
+    font-size: 13px; cursor: pointer; font-family: inherit; color: var(--text);
+    transition: border-color .18s ease, color .18s ease;
+  }
+  .btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
+  .form-hint { font-size: 12px; color: var(--sub); }
+
+  /* ============ 统计 ============ */
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+  .stat-card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-top: 3px solid var(--brand); padding: 16px 18px;
+    box-shadow: var(--shadow);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+  .stat-card .k { font-size: 12px; color: var(--sub); margin-bottom: 8px; }
+  .stat-card .v { font-size: 26px; font-weight: 700; color: var(--brand); line-height: 1; }
+  .stat-card .u { font-size: 12px; color: var(--sub); margin-left: 3px; font-weight: 400; }
+  .month-row { display: flex; align-items: center; gap: 12px; margin-bottom: 11px; font-size: 13px; }
+  .month-row .m { width: 68px; color: var(--text); }
+  .month-row .bar-wrap { flex: 1; height: 8px; background: var(--panel-soft2); overflow: hidden; }
+  .month-row .bar { height: 100%; width: 0; background: var(--bar-grad); transition: width .6s cubic-bezier(.22, .61, .36, 1); }
+  .month-row .n { width: 108px; text-align: right; font-size: 12px; color: var(--sub); }
+
+  /* ============ 页脚 ============ */
+  .footer {
+    margin-top: 26px; border-top: 1px solid var(--line); background: var(--panel);
+    padding: 20px 16px; text-align: center; font-size: 12px; color: var(--sub); line-height: 2;
+    transition: background-color .25s ease;
+  }
+
+  /* ============ Toast ============ */
+  .toast {
+    position: fixed; left: 50%; top: 70px;
+    transform: translateX(-50%) translateY(-12px);
+    background: #333; color: #fff; padding: 10px 20px; font-size: 13px;
+    opacity: 0; pointer-events: none; transition: opacity .22s, transform .22s; z-index: 99;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.err { background: #b91c1c; }
+
+  /* ============ 教资备考 ============ */
+  .exam-wrap { max-width: 1100px; margin: 18px auto 0; padding: 0 16px; }
+  .exam-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 20px 0; }
+  .exam-tab {
+    padding: 7px 16px; border: 1px solid var(--line); background: var(--panel);
+    color: var(--sub); font-size: 12px; font-family: inherit; cursor: pointer;
+    transition: color .18s ease, border-color .18s ease, background-color .18s ease;
+  }
+  .exam-tab:hover { color: var(--brand); border-color: var(--brand); }
+  .exam-tab.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .exam-body { padding: 16px 20px 22px; }
+  .exam-sub.hidden { display: none; }
+  .exam-stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+  .exam-kpi {
+    background: var(--panel-soft); border: 1px solid var(--line);
+    border-left: 4px solid var(--brand); padding: 12px 14px;
+    transition: box-shadow .2s ease, transform .2s ease;
+  }
+  .exam-kpi:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .exam-kpi .k { font-size: 12px; color: var(--sub); }
+  .exam-kpi .v { font-size: 21px; font-weight: 700; color: var(--brand); line-height: 1.35; word-break: break-all; }
+  .exam-kpi .s { font-size: 11px; color: var(--sub); }
+  .exam-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .exam-block { border: 1px solid var(--line); background: var(--panel); }
+  .exam-block-head {
+    padding: 10px 14px; border-bottom: 1px solid var(--line);
+    font-size: 13px; font-weight: 700; color: var(--text-strong);
+  }
+  .exam-block-head::before {
+    content: ""; display: inline-block; width: 3px; height: 12px;
+    background: var(--brand); margin-right: 7px; vertical-align: -1px;
+  }
+  .exam-block-head span { font-weight: 400; font-size: 12px; color: var(--sub); }
+  .exam-block-body { padding: 14px; }
+  .exam-today-item { margin-bottom: 12px; }
+  .exam-today-item .line1 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .exam-today-item .content { font-size: 13px; color: var(--text); line-height: 1.8; }
+  .exam-check-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .exam-check-form input {
+    padding: 7px 9px; border: 1px solid var(--input-border); background: var(--input-bg);
+    color: var(--text); font-size: 12px; font-family: inherit; outline: none;
+  }
+  .exam-check-form input[type="number"] { width: 88px; }
+  .exam-check-form input[type="text"] { flex: 1; min-width: 140px; }
+  .exam-check-form input:focus { border-color: var(--brand); }
+  .exam-filter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .exam-filter select {
+    padding: 6px 9px; border: 1px solid var(--input-border); background: var(--input-bg);
+    color: var(--text); font-size: 12px; font-family: inherit; outline: none;
+  }
+  .exam-mini {
+    padding: 5px 13px; border: 1px solid var(--line); background: var(--panel);
+    color: var(--sub); font-size: 12px; font-family: inherit; cursor: pointer;
+  }
+  .exam-mini.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .exam-mini:hover { color: var(--brand); border-color: var(--brand); }
+  .exam-mini.active:hover { color: #fff; }
+  .exam-table-wrap { overflow-x: auto; border: 1px solid var(--line); }
+  .exam-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .exam-table th, .exam-table td {
+    padding: 8px 8px; border-bottom: 1px solid var(--line);
+    text-align: left; vertical-align: top;
+  }
+  .exam-table th { background: var(--panel-soft); color: var(--sub); font-weight: 600; white-space: nowrap; }
+  .exam-table td { color: var(--text); }
+  .exam-table tbody tr:last-child td { border-bottom: 0; }
+  .exam-table .num { width: 40px; color: var(--sub); white-space: nowrap; }
+  .exam-table .nowrap { white-space: nowrap; }
+  .exam-table .wide { min-width: 200px; }
+  .exam-table tr.today-row td { background: var(--brand-soft); }
+  .exam-badge {
+    display: inline-block; font-size: 11px; padding: 1px 7px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--sub); white-space: nowrap;
+  }
+  .exam-badge.ok { color: var(--brand); border-color: var(--brand); background: var(--brand-soft); }
+  .exam-badge.warn { color: #b45309; border-color: #d97706; background: #fffbeb; }
+  .exam-badge.miss { color: #b91c1c; border-color: #b91c1c; background: transparent; }
+  .exam-badge.makeup { color: #1a5fb4; border-color: #1a5fb4; background: transparent; }
+  html[data-theme="dark"] .exam-badge.warn { color: #fbbf24; border-color: #fbbf24; background: #3a2a12; }
+  html[data-theme="dark"] .exam-badge.miss { color: #ff8a8a; border-color: #ff8a8a; }
+  html[data-theme="dark"] .exam-badge.makeup { color: #7fb2ff; border-color: #7fb2ff; }
+  .exam-edit-row td { background: var(--panel-soft); }
+  .exam-edit { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .exam-edit label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--sub); }
+  .exam-edit input, .exam-edit select {
+    padding: 6px 8px; border: 1px solid var(--input-border); background: var(--input-bg);
+    color: var(--text); font-size: 12px; font-family: inherit; outline: none;
+  }
+  .exam-edit input[type="date"] { width: 136px; }
+  .exam-edit input[type="number"] { width: 76px; }
+  .exam-edit .grow { flex: 1; min-width: 180px; }
+  .exam-edit .grow input { width: 100%; }
+  .exam-edit .btn-primary, .exam-edit .btn-ghost { padding: 6px 14px; font-size: 12px; }
+  .exam-price { white-space: nowrap; color: var(--sub); }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+    .side-col { order: 2; }
+    .banner-stats { display: none; }
+    .search-box input { width: 130px; }
+    .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    .form-grid { grid-template-columns: 1fr; }
+    .task-add { grid-template-columns: 1fr 1fr; }
+    .header-inner { flex-wrap: wrap; gap: 12px; }
+    .nav { order: 3; width: 100%; }
+    .detail-body { padding: 20px 16px 24px; }
+    .detail-title { font-size: 19px; }
+    .exam-stat-grid { grid-template-columns: repeat(2, 1fr); }
+    .exam-cols { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 560px) {
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+    .task-add { grid-template-columns: 1fr 1fr; padding: 14px 14px; }
+    .task-add input[id="t-title"] { grid-column: 1 / -1; }
+    .task-add input[id="t-detail"] { grid-column: 1 / -1; }
+    .task-add button { grid-column: 1 / -1; }
+    .task-list { padding: 12px 14px 16px; }
+    .task-item { padding: 10px 12px; }
+    .task-ops { flex-direction: column; }
+    .subject-row { gap: 8px; }
+    .subject-row .m { width: 62px; font-size: 12px; }
+    .subject-row .n { width: 96px; font-size: 11px; }
+    .kid-switch label { display: none; }
+    .search-box input { width: 100px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, .view, .reveal, .detail-body { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= 登录页 ================= -->
+<div id="loginPage" class="login-page">
+  <div class="login-box">
+    <h1>小学生学习工作台</h1>
+    <p class="sub">记录学习、完成任务、收集星星，让成长有迹可循</p>
+    <label>用户名
+      <input id="loginUser" value="xiaoming" autocomplete="username">
+    </label>
+    <label>密码
+      <input id="loginPass" type="password" value="123456" autocomplete="current-password">
+    </label>
+    <button id="loginBtn">登 录</button>
+    <p class="tip">示例账号：parent / xiaoming / xiaohong　·　密码均为 123456</p>
+  </div>
+</div>
+
+<!-- ================= 主站 ================= -->
+<div id="app" class="hidden">
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span id="topWelcome">您好，欢迎来到小学生学习工作台</span>
+      <span id="topDate"></span>
+      <span class="spacer"></span>
+      <span id="kidSwitchWrap" class="kid-switch hidden">
+        <label for="kidSelect">查看</label>
+        <select id="kidSelect"></select>
+      </span>
+      <a href="/doc.html" target="_blank" rel="noopener">接口文档</a>
+      <button id="themeBtn" class="theme-btn">夜间模式</button>
+      <button id="logoutBtn">退出登录</button>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="mark">学习</span>
+        <span class="slogan">STUDY DESK</span>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="home">学习日志</button>
+        <button class="nav-item" data-view="write">写日志</button>
+        <button class="nav-item" data-view="task">今日任务</button>
+        <button class="nav-item" data-view="today">今日记录</button>
+        <button class="nav-item" data-view="stats">学习统计</button>
+        <button class="nav-item hidden" data-view="exam" id="navExam">教资备考</button>
+        <a class="nav-item nav-link" href="blog.html">学习博客</a>
+        <a class="nav-item nav-link" href="curriculum.html">教材学习</a>
+        <a class="nav-item nav-link" href="dashboard.html">家庭看板</a>
+      </nav>
+      <div class="search-box">
+        <input id="searchInput" placeholder="搜索标题 / 内容 / 标签">
+        <button id="searchBtn">搜 索</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="banner">
+    <div class="banner-inner">
+      <div class="avatar" id="bannerAvatar">A</div>
+      <div class="banner-info">
+        <h2 id="bannerName">—</h2>
+        <p id="bannerDesc">记录每一天的学习与成长</p>
+      </div>
+      <div class="banner-stats">
+        <div class="s"><b id="b-total">0</b><span>学习日志</span></div>
+        <div class="s"><b id="b-hours">0</b><span>累计工时</span></div>
+        <div class="s"><b id="b-star">0</b><span>累计星星</span></div>
+        <div class="s"><b id="b-streak">0</b><span>连续打卡</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="main-col">
+
+      <!-- 首页：文章列表 -->
+      <section id="view-home" class="view">
+        <div class="panel">
+          <div class="panel-head">
+            <h3 id="listTitle">最新日志</h3>
+            <span class="spacer"></span>
+            <span class="count" id="listCount"></span>
+          </div>
+          <div class="filter-bar">
+            <input id="q-keyword" placeholder="关键词" style="width:140px">
+            <input id="q-tags" placeholder="标签" style="width:100px">
+            <input id="q-start" type="date" title="开始日期">
+            <span class="filter-tip">至</span>
+            <input id="q-end" type="date" title="结束日期">
+            <button id="q-btn">筛选</button>
+            <button id="q-reset">重置</button>
+            <span class="spacer"></span>
+            <span class="filter-tip hidden" id="filterTip"></span>
+          </div>
+          <div id="listBox" class="article-list"></div>
+          <div id="pager" class="pager hidden">
+            <button id="prevPage">上一页</button>
+            <span class="info" id="pageInfo"></span>
+            <button id="nextPage">下一页</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 文章详情 -->
+      <section id="view-detail" class="view hidden">
+        <div class="panel">
+          <div class="detail-bar">
+            <button class="btn-ghost" id="detailBack">返回列表</button>
+            <span class="spacer"></span>
+            <button class="act" id="detailEdit">编辑</button>
+            <button class="act danger" id="detailDel">删除</button>
+          </div>
+          <div id="detailBody" class="detail-body"></div>
+        </div>
+      </section>
+
+      <!-- 今日 -->
+      <section id="view-today" class="view hidden">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>今日记录</h3>
+            <span class="spacer"></span>
+            <span class="count" id="todayCount"></span>
+          </div>
+          <div id="todayList" class="article-list"></div>
+        </div>
+      </section>
+
+      <!-- 今日任务 -->
+      <section id="view-task" class="view hidden">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>今日任务清单</h3>
+            <span class="spacer"></span>
+            <span class="count" id="taskProgress"></span>
+          </div>
+          <div class="task-add">
+            <select id="t-subject"></select>
+            <input id="t-title" maxlength="100" placeholder="任务标题，例如：数学练习册 P12">
+            <input id="t-detail" maxlength="500" placeholder="任务说明（选填）">
+            <select id="t-star" title="完成可获得的星星">
+              <option value="1">⭐ 1 星</option>
+              <option value="2">⭐⭐ 2 星</option>
+              <option value="3">⭐⭐⭐ 3 星</option>
+            </select>
+            <button id="taskAddBtn" class="btn-primary">添加任务</button>
+          </div>
+          <div class="task-filter">
+            <button class="task-tab active" data-status="0">待完成</button>
+            <button class="task-tab" data-status="1">已完成</button>
+            <button class="task-tab" data-status="all">全部</button>
+          </div>
+          <div id="taskBox" class="task-list"></div>
+        </div>
+      </section>
+
+      <!-- 写日志 -->
+      <section id="view-write" class="view hidden">
+        <div class="editor-panel">
+          <div class="editor-head">
+            <h3 id="formTitle">发表新日志</h3>
+            <span class="spacer"></span>
+            <button id="cancelEdit" class="btn-ghost hidden">取消编辑</button>
+          </div>
+          <div class="editor-body">
+            <form id="diaryForm" class="form-grid">
+              <div class="field full">
+                <label>日志标题 <span class="req">*</span></label>
+                <input id="f-title" maxlength="100" placeholder="给今天的日志起个标题">
+              </div>
+              <div class="field full">
+                <label>正文内容 <span class="req">*</span></label>
+                <textarea id="f-content" rows="5" maxlength="5000" placeholder="详细记录今天的工作内容"></textarea>
+              </div>
+              <div class="field full">
+                <label>今日完成</label>
+                <textarea id="f-workDone" rows="3" maxlength="2000" placeholder="上午评审需求，下午完成登录接口"></textarea>
+              </div>
+              <div class="field full">
+                <label>明日计划</label>
+                <textarea id="f-planNext" rows="3" maxlength="2000" placeholder="补充接口单元测试"></textarea>
+              </div>
+              <div class="field">
+                <label>投入工时（小时）</label>
+                <input id="f-hours" type="number" min="0" max="24" step="0.5" placeholder="8">
+              </div>
+              <div class="field">
+                <label>心情</label>
+                <select id="f-mood">
+                  <option value="">未选择</option>
+                  <option value="1">开心</option>
+                  <option value="2">平静</option>
+                  <option value="3">难过</option>
+                  <option value="4">愤怒</option>
+                  <option value="5">其他</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>学习日期</label>
+                <input id="f-logDate" type="date" title="默认今天">
+              </div>
+              <div class="field">
+                <label>学科</label>
+                <select id="f-subject">
+                  <option value="">未选择</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>学习时长（分钟）</label>
+                <input id="f-studyMinutes" type="number" min="0" max="600" step="5" placeholder="40">
+              </div>
+              <div class="field">
+                <label>天气</label>
+                <input id="f-weather" list="weatherList" maxlength="20" placeholder="晴">
+                <datalist id="weatherList">
+                  <option>晴</option><option>多云</option><option>阴</option>
+                  <option>小雨</option><option>大雨</option><option>雪</option>
+                </datalist>
+              </div>
+              <div class="field">
+                <label>标签（多个用英文逗号分隔）</label>
+                <input id="f-tags" maxlength="100" placeholder="开发,联调">
+              </div>
+              <div class="field check">
+                <label><input id="f-isTop" type="checkbox"> 置顶这篇日志</label>
+              </div>
+              <div class="actions full">
+                <button type="submit" class="btn-primary" id="submitBtn">发表日志</button>
+                <span class="form-hint" id="formHint"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 统计 -->
+      <section id="view-stats" class="view hidden">
+        <div class="stat-grid">
+          <div class="stat-card"><div class="k">学习日志</div><div class="v"><span id="s-total">0</span><span class="u">篇</span></div></div>
+          <div class="stat-card"><div class="k">累计工时</div><div class="v"><span id="s-hours">0</span><span class="u">小时</span></div></div>
+          <div class="stat-card"><div class="k">今日学习</div><div class="v"><span id="s-today-min">0</span><span class="u">分钟</span></div></div>
+          <div class="stat-card"><div class="k">本周学习</div><div class="v"><span id="s-week-min">0</span><span class="u">分钟</span></div></div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="k">今日任务</div><div class="v"><span id="s-task">0/0</span><span class="u">已完成</span></div></div>
+          <div class="stat-card"><div class="k">累计星星</div><div class="v"><span id="s-star">0</span><span class="u">⭐</span></div></div>
+          <div class="stat-card"><div class="k">连续打卡</div><div class="v"><span id="s-streak">0</span><span class="u">天</span></div></div>
+          <div class="stat-card"><div class="k">累计学习</div><div class="v"><span id="s-total-min">0</span><span class="u">分钟</span></div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>学科学习分布</h3></div>
+          <div class="panel-body"><div id="subjectBox"></div></div>
+        </div>
+        <div class="panel" style="margin-top:16px">
+          <div class="panel-head"><h3>按月统计</h3></div>
+          <div class="panel-body"><div id="monthBox"></div></div>
+        </div>
+        <div class="panel" style="margin-top:16px">
+          <div class="panel-head"><h3>标签分布</h3></div>
+          <div class="panel-body"><div id="tagBox" class="tag-cloud"></div></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 右侧边栏 -->
+    <aside class="side-col">
+      <div class="panel">
+        <div class="profile-card">
+          <div class="avatar" id="sideAvatar">A</div>
+          <h4 id="sideName">—</h4>
+          <div class="email" id="sideEmail"></div>
+          <div class="since" id="sideSince"></div>
+          <button class="write-btn" id="sideWriteBtn">写 日 志</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>最近更新</h3></div>
+        <div class="panel-body"><ul id="sideRecent" class="recent-list"></ul></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>热门标签</h3></div>
+        <div class="panel-body"><div id="sideTags" class="tag-cloud"></div></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>日历热力</h3>
+          <span class="spacer"></span>
+          <button class="cal-nav" id="calPrev" title="上个月">‹</button>
+          <span class="cal-month" id="calMonth"></span>
+          <button class="cal-nav" id="calNext" title="下个月">›</button>
+        </div>
+        <div class="panel-body">
+          <div class="cal-week">
+            <span>日</span><span>一</span><span>二</span><span>三</span>
+            <span>四</span><span>五</span><span>六</span>
+          </div>
+          <div id="calGrid" class="cal-grid"></div>
+          <div class="cal-legend">
+            <span>少</span>
+            <span class="lg" style="background:var(--heat-1)"></span>
+            <span class="lg" style="background:var(--heat-2)"></span>
+            <span class="lg" style="background:var(--heat-3)"></span>
+            <span class="lg" style="background:var(--heat-4)"></span>
+            <span>多</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>月度归档</h3></div>
+        <div class="panel-body"><ul id="sideArchive" class="archive-list"></ul></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>友情链接</h3></div>
+        <div class="panel-body">
+          <ul class="link-list">
+            <li><a href="https://spring.io/projects/spring-boot" target="_blank" rel="noopener">Spring Boot 官方文档</a></li>
+            <li><a href="https://baomidou.com/" target="_blank" rel="noopener">MyBatis-Plus 官网</a></li>
+            <li><a href="/doc.html" target="_blank" rel="noopener" id="docLink">本站接口文档</a></li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 教资备考 -->
+  <section id="view-exam" class="view hidden">
+    <div class="exam-wrap">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>小学教资备考打卡</h3>
+          <span class="spacer"></span>
+          <span class="count" id="examHeadTip">—</span>
+        </div>
+        <div class="exam-tabs">
+          <button class="exam-tab active" data-exam="overview">进度看板</button>
+          <button class="exam-tab" data-exam="plan">每日打卡</button>
+          <button class="exam-tab" data-exam="recall">背诵追踪</button>
+          <button class="exam-tab" data-exam="mock">模考记录</button>
+          <button class="exam-tab" data-exam="material">资料清单</button>
+        </div>
+        <div class="exam-body">
+
+          <div id="exam-overview" class="exam-sub">
+            <div class="exam-stat-grid" id="examKpi1"></div>
+            <div class="exam-stat-grid" id="examKpi2"></div>
+            <div class="exam-cols">
+              <div class="exam-block">
+                <div class="exam-block-head">各科 / 环节进度</div>
+                <div class="exam-block-body" id="examProgressBox"></div>
+              </div>
+              <div class="exam-block">
+                <div class="exam-block-head">今日计划 <span id="examTodayDate"></span></div>
+                <div class="exam-block-body" id="examTodayBox"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="exam-plan" class="exam-sub hidden">
+            <div class="exam-filter" id="examPlanFilter"></div>
+            <div class="exam-table-wrap" id="examPlanBox"></div>
+          </div>
+
+          <div id="exam-recall" class="exam-sub hidden">
+            <div class="exam-filter">
+              <button class="exam-mini active" data-act="recallFilter" data-due="0">全部背诵</button>
+              <button class="exam-mini" data-act="recallFilter" data-due="1">只看今日应复习</button>
+            </div>
+            <div class="exam-table-wrap" id="examRecallBox"></div>
+          </div>
+
+          <div id="exam-mock" class="exam-sub hidden">
+            <div class="exam-table-wrap" id="examMockBox"></div>
+          </div>
+
+          <div id="exam-material" class="exam-sub hidden">
+            <div class="exam-filter" id="examMaterialFilter"></div>
+            <div class="exam-table-wrap" id="examMaterialBox"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>小学生学习工作台 · 家庭版 · 基于 Spring Boot 3 + MyBatis-Plus + Redis 构建</div>
+    <div>写日志、做任务、攒星星 —— 每一天的努力都值得被记住</div>
+  </footer>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  var API = '/api';
+  var TOKEN_KEY = 'diary_token';
+  var THEME_KEY = 'diary_theme';
+  var token = localStorage.getItem(TOKEN_KEY) || '';
+  var editingId = null;
+  var currentDetailId = null;
+  var calDate = new Date();
+  var page = { current: 1, size: 8, pages: 0, total: 0 };
+  var activeFilters = { keyword: '', tags: '', startDate: '', endDate: '' };
+  var MOODS = { 1: '开心', 2: '平静', 3: '难过', 4: '愤怒', 5: '其他' };
+  var subjects = [];
+  var subjectMap = {};
+  var myRole = '';
+  var viewUserId = null;
+  var taskStatus = 0;
+
+  /**
+   * 给查询参数附加家长查看目标孩子的ID
+   */
+  function viewQuery(q) {
+    var query = q || {};
+    if (viewUserId) { query.viewUserId = viewUserId; }
+    return query;
+  }
+
+  function subjectOf(id) {
+    return subjectMap[String(id)] || null;
+  }
+
+  function fmtMinutes(min) {
+    var n = Number(min) || 0;
+    if (n < 60) { return n + ' 分钟'; }
+    var h = Math.floor(n / 60);
+    var m = n % 60;
+    return m ? h + ' 小时 ' + m + ' 分钟' : h + ' 小时';
+  }
+
+  function esc(v) {
+    return (v === null || v === undefined ? '' : String(v)).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function toast(msg, isError) {
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className = 'toast show' + (isError ? ' err' : '');
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.className = 'toast'; }, 2400);
+  }
+
+  function api(path, opts) {
+    opts = opts || {};
+    var url = API + path;
+    if (opts.query) {
+      var qs = new URLSearchParams();
+      Object.keys(opts.query).forEach(function (k) {
+        var v = opts.query[k];
+        if (v !== undefined && v !== null && v !== '') { qs.append(k, v); }
+      });
+      var s = qs.toString();
+      if (s) { url += '?' + s; }
+    }
+    var headers = {};
+    if (token) { headers['Authorization'] = 'Bearer ' + token; }
+    if (opts.body !== undefined) { headers['Content-Type'] = 'application/json; charset=utf-8'; }
+    return fetch(url, {
+      method: opts.method || 'GET',
+      headers: headers,
+      body: opts.body === undefined ? undefined : JSON.stringify(opts.body)
+    }).then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (data) {
+        if (!data) { throw new Error('服务端返回异常（HTTP ' + res.status + '）'); }
+        if (data.code === 'A0401') {
+          clearSession();
+          throw new Error(data.message || '登录已过期，请重新登录');
+        }
+        if (data.code !== '00000') { throw new Error(data.message || '操作失败'); }
+        return data.data;
+      });
+    });
+  }
+
+  function clearSession() {
+    token = '';
+    localStorage.removeItem(TOKEN_KEY);
+    document.getElementById('app').classList.add('hidden');
+    document.getElementById('loginPage').classList.remove('hidden');
+  }
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    document.getElementById('themeBtn').textContent = t === 'dark' ? '日间模式' : '夜间模式';
+    try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+  }
+
+  function toggleTheme() {
+    var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  }
+
+  function showApp() {
+    document.getElementById('loginPage').classList.add('hidden');
+    document.getElementById('app').classList.remove('hidden');
+    var d = new Date();
+    var week = ['日', '一', '二', '三', '四', '五', '六'][d.getDay()];
+    document.getElementById('topDate').textContent =
+      d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 星期' + week;
+  }
+
+  function switchView(name) {
+    var navName = name === 'detail' ? 'home' : name;
+    document.querySelectorAll('.nav-item').forEach(function (t) {
+      t.classList.toggle('active', t.dataset.view === navName);
+    });
+    document.querySelectorAll('.view').forEach(function (v) {
+      v.classList.toggle('hidden', v.id !== 'view-' + name);
+    });
+    var layoutEl = document.querySelector('.layout');
+    if (layoutEl) { layoutEl.classList.toggle('hidden', name === 'exam'); }
+    if (name === 'home') { loadList(); }
+    if (name === 'today') { loadToday(); }
+    if (name === 'task') { loadTask(); }
+    if (name === 'stats') { loadStats(); }
+    if (name === 'exam') { loadExam(); }
+  }
+
+  /**
+   * 加载学科字典，填充下拉框
+   */
+  function loadSubjects() {
+    api('/subject/list').then(function (list) {
+      subjects = list || [];
+      subjectMap = {};
+      subjects.forEach(function (s) { subjectMap[String(s.id)] = s; });
+      var optHtml = '<option value="">未选择</option>';
+      subjects.forEach(function (s) {
+        optHtml += '<option value="' + s.id + '">' + esc((s.icon || '') + ' ' + s.name) + '</option>';
+      });
+      document.getElementById('f-subject').innerHTML = optHtml;
+      document.getElementById('t-subject').innerHTML = optHtml;
+    }).catch(function () {});
+  }
+
+  function shortDate(t) {
+    if (!t) { return ''; }
+    return String(t).substring(0, 16).replace('T', ' ');
+  }
+
+  function splitTags(v) {
+    return (v || '').split(/[,，]/).map(function (t) { return t.trim(); })
+      .filter(function (t) { return t; });
+  }
+
+  function renderItem(d, showActions, idx) {
+    var tags = splitTags(d.tags);
+    var delay = ' style="animation-delay:' + Math.min((idx || 0) * 40, 320) + 'ms"';
+    var html = '<div class="article reveal"' + delay + '>';
+
+    html += '<div class="article-title">';
+    if (d.isTop) { html += '<span class="flag">置顶</span>'; }
+    html += '<a href="javascript:void(0)" data-act="detail" data-id="' + d.id + '">' + esc(d.title) + '</a>';
+    html += '</div>';
+
+    html += '<div class="article-excerpt">' + esc(d.content) + '</div>';
+
+    if (d.workDone || d.planNext) {
+      html += '<div class="article-sub">';
+      if (d.workDone) { html += '<div><em>今日完成：</em>' + esc(d.workDone) + '</div>'; }
+      if (d.planNext) { html += '<div><em>明日计划：</em>' + esc(d.planNext) + '</div>'; }
+      html += '</div>';
+    }
+
+    html += '<div class="article-meta">';
+    html += '<span>' + esc(shortDate(d.createTime)) + '</span>';
+    var subj = subjectOf(d.subjectId);
+    if (subj) {
+      html += '<span class="task-subject" style="background:' + esc(subj.color) + '">' +
+        esc((subj.icon || '') + ' ' + subj.name) + '</span>';
+    }
+    if (d.studyMinutes) { html += '<span>学习 ' + esc(fmtMinutes(d.studyMinutes)) + '</span>'; }
+    if (d.mood) { html += '<span>心情：' + esc(MOODS[d.mood] || '其他') + '</span>'; }
+    if (d.hours !== null && d.hours !== undefined) { html += '<span>工时：' + esc(d.hours) + ' 小时</span>'; }
+    if (d.weather) { html += '<span>天气：' + esc(d.weather) + '</span>'; }
+    tags.forEach(function (t) {
+      html += '<a href="javascript:void(0)" class="tag" data-act="tag" data-tag="' + esc(t) + '">' + esc(t) + '</a>';
+    });
+    html += '<a href="javascript:void(0)" class="read-more" data-act="detail" data-id="' + d.id + '">阅读全文 &raquo;</a>';
+    if (showActions) {
+      html += '<span class="spacer"></span>';
+      html += '<button class="act" data-act="edit" data-id="' + d.id + '">编辑</button>';
+      html += '<button class="act danger" data-act="del" data-id="' + d.id + '">删除</button>';
+    }
+    html += '</div></div>';
+    return html;
+  }
+
+  function loadProfile() {
+    api('/user/info').then(function (info) {
+      var name = info.nickname || info.username || '—';
+      var initial = name.substring(0, 1).toUpperCase();
+      myRole = info.role || '';
+      document.getElementById('bannerName').textContent = name;
+      document.getElementById('sideName').textContent = name;
+      document.getElementById('bannerAvatar').textContent = initial;
+      document.getElementById('sideAvatar').textContent = initial;
+      document.getElementById('sideEmail').textContent = info.email || '';
+      document.getElementById('sideSince').textContent =
+        info.createTime ? '加入于 ' + String(info.createTime).substring(0, 10) : '';
+
+      var gradeText = info.grade ? '（' + info.grade + '年级）' : '';
+      var roleText = myRole === 'parent' ? '家长' : '学生';
+      document.getElementById('bannerDesc').textContent =
+        roleText + gradeText + ' · 记录每一天的学习与成长';
+      document.getElementById('topWelcome').textContent = '您好，' + name + '，欢迎回到学习工作台';
+
+      if (myRole === 'parent') {
+        document.getElementById('navExam').classList.remove('hidden');
+        loadChildren();
+      } else {
+        document.getElementById('navExam').classList.add('hidden');
+        document.getElementById('kidSwitchWrap').classList.add('hidden');
+      }
+    }).catch(function () {});
+  }
+
+  /**
+   * 家长账号加载绑定的孩子列表，并展示切换器
+   */
+  function loadChildren() {
+    api('/user/children').then(function (list) {
+      var wrap = document.getElementById('kidSwitchWrap');
+      var sel = document.getElementById('kidSelect');
+      if (!list || !list.length) {
+        wrap.classList.add('hidden');
+        return;
+      }
+      var html = '<option value="">我自己的数据</option>';
+      list.forEach(function (c) {
+        var label = (c.nickname || c.username) + (c.grade ? '（' + c.grade + '年级）' : '');
+        html += '<option value="' + c.userId + '">' + esc(label) + '</option>';
+      });
+      sel.innerHTML = html;
+      wrap.classList.remove('hidden');
+    }).catch(function () {});
+  }
+
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+
+  function resetForm() {
+    editingId = null;
+    document.getElementById('diaryForm').reset();
+    document.getElementById('f-logDate').value = todayStr();
+    document.getElementById('formTitle').textContent = '发表新日志';
+    document.getElementById('submitBtn').textContent = '发表日志';
+    document.getElementById('cancelEdit').classList.add('hidden');
+    document.getElementById('formHint').textContent = '';
+  }
+
+  function startEdit(id) {
+    if (viewUserId) { toast('家长查看模式下不能编辑孩子的日志', true); return; }
+    api('/diary/' + id).then(function (d) {
+      editingId = d.id;
+      document.getElementById('f-title').value = d.title || '';
+      document.getElementById('f-content').value = d.content || '';
+      document.getElementById('f-workDone').value = d.workDone || '';
+      document.getElementById('f-planNext').value = d.planNext || '';
+      document.getElementById('f-hours').value = d.hours === null || d.hours === undefined ? '' : d.hours;
+      document.getElementById('f-mood').value = d.mood ? String(d.mood) : '';
+      document.getElementById('f-logDate').value = d.logDate || '';
+      document.getElementById('f-subject').value = d.subjectId ? String(d.subjectId) : '';
+      document.getElementById('f-studyMinutes').value =
+        d.studyMinutes === null || d.studyMinutes === undefined ? '' : d.studyMinutes;
+      document.getElementById('f-weather').value = d.weather || '';
+      document.getElementById('f-tags').value = d.tags || '';
+      document.getElementById('f-isTop').checked = !!d.isTop;
+      document.getElementById('formTitle').textContent = '编辑日志 #' + d.id;
+      document.getElementById('submitBtn').textContent = '保存修改';
+      document.getElementById('cancelEdit').classList.remove('hidden');
+      switchView('write');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }).catch(function (e) { toast(e.message, true); });
+  }
+
+  function removeItem(id) {
+    if (viewUserId) { toast('家长查看模式下不能删除孩子的日志', true); return; }
+    if (!confirm('确定删除这篇日志吗？删除后不可恢复。')) { return; }
+    api('/diary/' + id, { method: 'DELETE' }).then(function () {
+      toast('已删除');
+      if (String(currentDetailId) === String(id)) {
+        currentDetailId = null;
+        switchView('home');
+      }
+      refreshAll();
+    }).catch(function (e) { toast(e.message, true); });
+  }
+
+  function submitForm(e) {
+    e.preventDefault();
+    var title = document.getElementById('f-title').value.trim();
+    var content = document.getElementById('f-content').value.trim();
+    if (!title) { toast('标题不能为空', true); return; }
+    if (!content) { toast('内容不能为空', true); return; }
+
+    var payload = { title: title, content: content };
+    var workDone = document.getElementById('f-workDone').value.trim();
+    var planNext = document.getElementById('f-planNext').value.trim();
+    var hours = document.getElementById('f-hours').value;
+    var mood = document.getElementById('f-mood').value;
+    var logDate = document.getElementById('f-logDate').value;
+    var subjectId = document.getElementById('f-subject').value;
+    var studyMinutes = document.getElementById('f-studyMinutes').value;
+    var weather = document.getElementById('f-weather').value.trim();
+    var tags = document.getElementById('f-tags').value.trim();
+    var isTop = document.getElementById('f-isTop').checked ? 1 : 0;
+
+    if (workDone) { payload.workDone = workDone; }
+    if (planNext) { payload.planNext = planNext; }
+    if (hours !== '' && hours !== null) { payload.hours = Number(hours); }
+    if (mood) { payload.mood = Number(mood); }
+    if (logDate) { payload.logDate = logDate; }
+    if (subjectId) { payload.subjectId = Number(subjectId); }
+    if (studyMinutes !== '' && studyMinutes !== null) { payload.studyMinutes = Number(studyMinutes); }
+    if (weather) { payload.weather = weather; }
+    if (tags) { payload.tags = tags; }
+    payload.isTop = isTop;
+
+    var btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    var isEdit = editingId !== null;
+    if (isEdit) { payload.id = editingId; }
+
+    var p = isEdit
+      ? api('/diary', { method: 'PUT', body: payload })
+      : api('/diary', { method: 'POST', body: payload });
+
+    p.then(function () {
+      toast(isEdit ? '修改已保存' : '日志发表成功');
+      resetForm();
+      refreshAll();
+      switchView('home');
+    }).catch(function (err) {
+      toast(err.message, true);
+    }).then(function () {
+      btn.disabled = false;
+    });
+  }
+
+  function doLogin() {
+    var username = document.getElementById('loginUser').value.trim();
+    var password = document.getElementById('loginPass').value;
+    if (!username || !password) { toast('请输入用户名和密码', true); return; }
+    var btn = document.getElementById('loginBtn');
+    btn.disabled = true;
+    api('/user/login', { method: 'POST', body: { username: username, password: password } })
+      .then(function (res) {
+        token = res.token;
+        localStorage.setItem(TOKEN_KEY, token);
+        viewUserId = null;
+        showApp();
+        switchView('home');
+        resetForm();
+        loadSubjects();
+        loadProfile();
+        refreshAll();
+        toast('欢迎回来，' + (res.nickname || res.username));
+      })
+      .catch(function (e) { toast(e.message, true); })
+      .then(function () { btn.disabled = false; });
+  }
+
+  function doLogout() {
+    api('/user/logout', { method: 'POST' }).catch(function () {}).then(function () {
+      clearSession();
+      toast('已退出登录');
+    });
+  }
+
+  function handleItemClick(e) {
+    var el = e.target.closest('[data-act]');
+    if (!el) { return; }
+    var act = el.dataset.act;
+    if (act === 'detail') { e.preventDefault(); openDetail(el.dataset.id); }
+    if (act === 'edit') { e.preventDefault(); startEdit(el.dataset.id); }
+    if (act === 'del') { e.preventDefault(); removeItem(el.dataset.id); }
+    if (act === 'tag') {
+      e.preventDefault();
+      applyFilter({ tags: el.dataset.tag, keyword: '', startDate: '', endDate: '' });
+      syncFilterInputs();
+    }
+    if (act === 'archive') { e.preventDefault(); filterByMonth(el.dataset.month); }
+    if (act === 'day') { e.preventDefault(); filterByDay(el.dataset.day); }
+  }
+
+  function syncFilterInputs() {
+    document.getElementById('q-keyword').value = activeFilters.keyword;
+    document.getElementById('q-tags').value = activeFilters.tags;
+    document.getElementById('q-start').value = activeFilters.startDate;
+    document.getElementById('q-end').value = activeFilters.endDate;
+    document.getElementById('searchInput').value = activeFilters.keyword;
+  }
+
+  function refreshAll() {
+    loadList();
+    loadToday();
+    loadStats();
+    loadRecent();
+    loadCalendar();
+  }
+
+
+  function emptyBox(title, sub) {
+    return '<div class="empty"><strong>' + esc(title) + '</strong>' + esc(sub) + '</div>';
+  }
+
+  function loadList() {
+    var box = document.getElementById('listBox');
+    var q = {
+      current: page.current,
+      size: page.size,
+      keyword: activeFilters.keyword,
+      tags: activeFilters.tags,
+      startDate: activeFilters.startDate,
+      endDate: activeFilters.endDate
+    };
+    api('/diary/page', { query: viewQuery(q) }).then(function (res) {
+      page.total = res.total || 0;
+      page.pages = res.pages || 0;
+      if (!res.records || !res.records.length) {
+        box.innerHTML = emptyBox('没有找到相关日志', page.current > 1 ? '试试回到上一页' : '换个关键词或标签再试试');
+      } else {
+        box.innerHTML = res.records.map(function (d, i) { return renderItem(d, true, i); }).join('');
+      }
+      document.getElementById('listCount').textContent = '共 ' + page.total + ' 篇';
+      document.getElementById('listTitle').textContent =
+        (activeFilters.keyword || activeFilters.tags || activeFilters.startDate || activeFilters.endDate)
+          ? '筛选结果' : '最新日志';
+      var pager = document.getElementById('pager');
+      pager.classList.toggle('hidden', page.total === 0);
+      document.getElementById('pageInfo').textContent =
+        '第 ' + page.current + ' / ' + Math.max(page.pages, 1) + ' 页';
+      document.getElementById('prevPage').disabled = page.current <= 1;
+      document.getElementById('nextPage').disabled = page.current >= page.pages;
+      renderFilterTip();
+    }).catch(function (e) { box.innerHTML = emptyBox('加载失败', e.message); });
+  }
+
+  function renderFilterTip() {
+    var parts = [];
+    if (activeFilters.keyword) { parts.push('关键词「' + activeFilters.keyword + '」'); }
+    if (activeFilters.tags) { parts.push('标签「' + activeFilters.tags + '」'); }
+    if (activeFilters.startDate || activeFilters.endDate) {
+      parts.push('时间 ' + (activeFilters.startDate || '不限') + ' ~ ' + (activeFilters.endDate || '不限'));
+    }
+    var el = document.getElementById('filterTip');
+    if (parts.length) {
+      el.innerHTML = '当前筛选：<b>' + esc(parts.join('，')) + '</b>';
+      el.classList.remove('hidden');
+    } else {
+      el.classList.add('hidden');
+    }
+  }
+
+  function applyFilter(patch) {
+    Object.keys(patch).forEach(function (k) { activeFilters[k] = patch[k]; });
+    page.current = 1;
+    switchView('home');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function loadToday() {
+    var box = document.getElementById('todayList');
+    api('/diary/today', { query: viewQuery() }).then(function (list) {
+      document.getElementById('todayCount').textContent = '共 ' + (list ? list.length : 0) + ' 篇';
+      if (!list || !list.length) {
+        box.innerHTML = emptyBox('今天还没有记录', '去「写日志」发表一篇吧');
+        return;
+      }
+      box.innerHTML = list.map(function (d, i) { return renderItem(d, true, i); }).join('');
+    }).catch(function (e) { box.innerHTML = emptyBox('加载失败', e.message); });
+  }
+
+  /**
+   * 渲染单条任务
+   */
+  function renderTask(t, idx) {
+    var done = t.status === 1;
+    var color = t.subjectColor || 'var(--brand)';
+    var stars = '';
+    for (var i = 0; i < (t.rewardStar || 1); i++) { stars += '⭐'; }
+    var delay = ' style="animation-delay:' + Math.min((idx || 0) * 40, 320) + 'ms"';
+    var html = '<div class="task-item' + (done ? ' done' : '') + '"' + delay + '>';
+    html += '<button class="task-check' + (done ? ' on' : '') + '" data-act="toggleTask" data-id="' +
+      t.id + '" title="' + (done ? '取消完成' : '标记完成') + '">✓</button>';
+    html += '<div class="task-main">';
+    html += '<div class="task-line1">';
+    if (t.subjectName) {
+      html += '<span class="task-subject" style="background:' + esc(color) + '">' +
+        esc((t.subjectIcon || '') + ' ' + t.subjectName) + '</span>';
+    }
+    html += '<span class="t-title">' + esc(t.title) + '</span>';
+    if (t.lessonTitle) { html += '<span class="task-lesson">' + esc(t.lessonTitle) + '</span>'; }
+    html += '</div>';
+    if (t.detail) { html += '<div class="task-detail">' + esc(t.detail) + '</div>'; }
+    html += '<div class="task-line2">';
+    html += '<span>截止 ' + esc(t.dueDate || '今天') + '</span>';
+    html += '<span class="task-stars">' + stars + '</span>';
+    if (done && t.finishTime) { html += '<span>完成于 ' + esc(shortDate(t.finishTime)) + '</span>'; }
+    html += '</div></div>';
+    if (!viewUserId) {
+      html += '<div class="task-ops">';
+      html += '<button class="act danger" data-act="delTask" data-id="' + t.id + '">删除</button>';
+      html += '</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function loadTask() {
+    var box = document.getElementById('taskBox');
+    var q = { current: 1, size: 100, dueDate: todayStr() };
+    if (taskStatus !== 'all') { q.status = taskStatus; }
+    api('/task/page', { query: viewQuery(q) }).then(function (res) {
+      var records = res.records || [];
+      var doneCount = records.filter(function (t) { return t.status === 1; }).length;
+      document.getElementById('taskProgress').textContent =
+        '共 ' + records.length + ' 项 · 已完成 ' + doneCount + ' 项';
+      if (!records.length) {
+        box.innerHTML = emptyBox('今天还没有任务', taskStatus === 0 ? '在上方添加一条学习任务吧' : '换个状态看看');
+        return;
+      }
+      box.innerHTML = records.map(function (t, i) { return renderTask(t, i); }).join('');
+    }).catch(function (e) { box.innerHTML = emptyBox('加载失败', e.message); });
+  }
+
+  function addTask() {
+    if (viewUserId) { toast('家长查看模式下不能添加任务', true); return; }
+    var title = document.getElementById('t-title').value.trim();
+    if (!title) { toast('请填写任务标题', true); return; }
+    var subjectId = document.getElementById('t-subject').value;
+    var detail = document.getElementById('t-detail').value.trim();
+    var rewardStar = document.getElementById('t-star').value;
+    var payload = { title: title, dueDate: todayStr(), rewardStar: Number(rewardStar) };
+    if (subjectId) { payload.subjectId = Number(subjectId); }
+    if (detail) { payload.detail = detail; }
+
+    var btn = document.getElementById('taskAddBtn');
+    btn.disabled = true;
+    api('/task', { method: 'POST', body: payload }).then(function () {
+      toast('任务已添加');
+      document.getElementById('t-title').value = '';
+      document.getElementById('t-detail').value = '';
+      loadTask();
+      loadStats();
+    }).catch(function (e) { toast(e.message, true); }).then(function () { btn.disabled = false; });
+  }
+
+  function toggleTask(id) {
+    if (viewUserId) { toast('家长查看模式下不能修改任务', true); return; }
+    api('/task/' + id + '/toggle', { method: 'PATCH' }).then(function (t) {
+      toast(t.status === 1 ? '完成任务，获得 ' + (t.rewardStar || 1) + ' 颗星星！' : '已取消完成');
+      loadTask();
+      loadStats();
+    }).catch(function (e) { toast(e.message, true); });
+  }
+
+  function deleteTask(id) {
+    if (viewUserId) { toast('家长查看模式下不能删除任务', true); return; }
+    if (!confirm('确定删除这条任务吗？')) { return; }
+    api('/task/' + id, { method: 'DELETE' }).then(function () {
+      toast('已删除');
+      loadTask();
+      loadStats();
+    }).catch(function (e) { toast(e.message, true); });
+  }
+
+  function handleTaskClick(e) {
+    var el = e.target.closest('[data-act]');
+    if (!el) { return; }
+    var act = el.dataset.act;
+    if (act === 'toggleTask') { toggleTask(el.dataset.id); }
+    if (act === 'delTask') { deleteTask(el.dataset.id); }
+  }
+
+  function loadStats() {
+    api('/diary/stats', { query: viewQuery() }).then(function (s) {
+      var total = s.totalCount || 0;
+      var hours = s.totalHours === null || s.totalHours === undefined ? 0 : Number(s.totalHours);
+      var monthStats = s.monthStats || [];
+
+      document.getElementById('s-total').textContent = total;
+      document.getElementById('s-hours').textContent = hours;
+      document.getElementById('s-today-min').textContent = s.todayStudyMinutes || 0;
+      document.getElementById('s-week-min').textContent = s.weekStudyMinutes || 0;
+      document.getElementById('s-total-min').textContent = s.totalStudyMinutes || 0;
+      document.getElementById('s-task').textContent =
+        (s.todayTaskDone || 0) + '/' + (s.todayTaskTotal || 0);
+      document.getElementById('s-star').textContent = s.starCount || 0;
+      document.getElementById('s-streak').textContent = s.streakDays || 0;
+
+      document.getElementById('b-total').textContent = total;
+      document.getElementById('b-hours').textContent = hours;
+      document.getElementById('b-star').textContent = s.starCount || 0;
+      document.getElementById('b-streak').textContent = s.streakDays || 0;
+
+      // 学科学习分布
+      var subjectStats = s.subjectStats || [];
+      var sMax = 0;
+      subjectStats.forEach(function (x) { if ((x.minutes || 0) > sMax) { sMax = x.minutes || 0; } });
+      var sb = document.getElementById('subjectBox');
+      sb.innerHTML = subjectStats.length
+        ? subjectStats.map(function (x) {
+            var w = sMax ? Math.round((x.minutes || 0) / sMax * 100) : 0;
+            var color = x.subjectColor || 'var(--brand)';
+            return '<div class="subject-row"><span class="m"><span class="subject-dot" style="background:' +
+              esc(color) + '"></span>' + esc(x.subjectName || '未分类') + '</span>' +
+              '<span class="bar-wrap"><span class="bar" data-w="' + w + '" style="background:' + esc(color) + '"></span></span>' +
+              '<span class="n">' + esc(fmtMinutes(x.minutes || 0)) + ' / ' + esc(x.count || 0) + ' 篇</span></div>';
+          }).join('')
+        : '<div style="color:var(--sub);font-size:13px">暂无学科数据，写日志时选择学科即可统计</div>';
+      requestAnimationFrame(function () {
+        sb.querySelectorAll('.bar').forEach(function (b) { b.style.width = b.dataset.w + '%'; });
+      });
+
+      var max = 0;
+      monthStats.forEach(function (m) { if (m.count > max) { max = m.count; } });
+      var mb = document.getElementById('monthBox');
+      mb.innerHTML = monthStats.length
+        ? monthStats.map(function (m) {
+            var w = max ? Math.round((m.count / max) * 100) : 0;
+            return '<div class="month-row"><span class="m">' + esc(m.month) + '</span>' +
+              '<span class="bar-wrap"><span class="bar" data-w="' + w + '"></span></span>' +
+              '<span class="n">' + esc(m.count) + ' 篇 / ' + esc(m.hours || 0) + ' 小时</span></div>';
+          }).join('')
+        : '<div style="color:var(--sub);font-size:13px">暂无数据</div>';
+      requestAnimationFrame(function () {
+        mb.querySelectorAll('.bar').forEach(function (b) { b.style.width = b.dataset.w + '%'; });
+      });
+
+      var tags = s.tagStats || [];
+      document.getElementById('tagBox').innerHTML = tags.length
+        ? tags.map(function (t) {
+            return '<span class="tag-chip">' + esc(t.tag) + '<b>' + esc(t.count) + '</b></span>';
+          }).join('')
+        : '<div style="color:var(--sub);font-size:13px">暂无标签</div>';
+
+      renderSidebar(tags, monthStats);
+    }).catch(function (e) { toast(e.message, true); });
+  }
+
+  function renderSidebar(tags, monthStats) {
+    var box = document.getElementById('sideTags');
+    if (!tags.length) {
+      box.innerHTML = '<span class="recent-empty">暂无标签</span>';
+    } else {
+      var max = 0;
+      tags.forEach(function (t) { if (t.count > max) { max = t.count; } });
+      box.innerHTML = tags.slice(0, 16).map(function (t) {
+        var on = activeFilters.tags === t.tag ? ' on' : '';
+        var ratio = max ? t.count / max : 0;
+        var fs = 12 + Math.round(ratio * 4);
+        return '<button class="tag-chip' + on + '" style="font-size:' + fs + 'px" ' +
+          'data-act="tag" data-tag="' + esc(t.tag) + '">' + esc(t.tag) +
+          '<b>' + esc(t.count) + '</b></button>';
+      }).join('');
+    }
+
+    var list = document.getElementById('sideArchive');
+    if (!monthStats.length) {
+      list.innerHTML = '<li class="recent-empty" style="border:0">暂无归档</li>';
+    } else {
+      list.innerHTML = monthStats.map(function (m) {
+        return '<li><a href="javascript:void(0)" data-act="archive" data-month="' + esc(m.month) + '">' +
+          esc(m.month) + '</a><span class="spacer"></span><span>' + esc(m.count) + ' 篇</span></li>';
+      }).join('');
+    }
+  }
+
+  function filterByMonth(month) {
+    var y = parseInt(month.substring(0, 4), 10);
+    var m = parseInt(month.substring(5, 7), 10);
+    var lastDay = new Date(y, m, 0).getDate();
+    applyFilter({
+      startDate: y + '-' + pad2(m) + '-01',
+      endDate: y + '-' + pad2(m) + '-' + pad2(lastDay),
+      keyword: '', tags: ''
+    });
+    syncFilterInputs();
+  }
+
+  function filterByDay(day) {
+    applyFilter({ startDate: day, endDate: day, keyword: '', tags: '' });
+    syncFilterInputs();
+  }
+
+  function loadRecent() {
+    api('/diary/page', { query: viewQuery({ current: 1, size: 6 }) }).then(function (res) {
+      var list = document.getElementById('sideRecent');
+      var records = res.records || [];
+      list.innerHTML = records.length
+        ? records.map(function (d) {
+            return '<li><a href="javascript:void(0)" data-act="detail" data-id="' + d.id + '">' +
+              esc(d.title) + '</a><span class="d">' +
+              esc(String(d.createTime || '').substring(5, 10).replace('-', '/')) + '</span></li>';
+          }).join('')
+        : '<li class="recent-empty" style="border:0">暂无日志</li>';
+    }).catch(function () {});
+  }
+
+  function loadCalendar() {
+    var y = calDate.getFullYear();
+    var m = calDate.getMonth() + 1;
+    var first = y + '-' + pad2(m) + '-01';
+    var last = y + '-' + pad2(m) + '-' + pad2(new Date(y, m, 0).getDate());
+    document.getElementById('calMonth').textContent = y + '年' + m + '月';
+    api('/diary/page', { query: viewQuery({ current: 1, size: 100, startDate: first, endDate: last }) })
+      .then(function (res) { renderCalendar(res.records || [], y, m); })
+      .catch(function () { renderCalendar([], y, m); });
+  }
+
+  function renderCalendar(records, y, m) {
+    var counts = {};
+    records.forEach(function (d) {
+      var t = String(d.createTime || '');
+      if (t.length >= 10) {
+        var day = parseInt(t.substring(8, 10), 10);
+        counts[day] = (counts[day] || 0) + 1;
+      }
+    });
+    var firstWeekday = new Date(y, m - 1, 1).getDay();
+    var days = new Date(y, m, 0).getDate();
+    var max = 0;
+    Object.keys(counts).forEach(function (k) { if (counts[k] > max) { max = counts[k]; } });
+    var today = new Date();
+    var html = '';
+    for (var i = 0; i < firstWeekday; i++) { html += '<span class="cal-cell blank"></span>'; }
+    for (var d = 1; d <= days; d++) {
+      var c = counts[d] || 0;
+      var level = c === 0 ? 0 : Math.min(4, Math.ceil(c / max * 4));
+      var cls = 'cal-cell' + (level ? ' h' + level : '') + (c ? ' link' : '');
+      if (today.getFullYear() === y && today.getMonth() + 1 === m && today.getDate() === d) {
+        cls += ' today';
+      }
+      var dateStr = y + '-' + pad2(m) + '-' + pad2(d);
+      var title = dateStr + '　' + (c ? c + ' 篇日志' : '无记录');
+      html += c
+        ? '<button class="' + cls + '" data-act="day" data-day="' + dateStr + '" title="' + title + '">' + d + '</button>'
+        : '<span class="' + cls + '" title="' + title + '">' + d + '</span>';
+    }
+    document.getElementById('calGrid').innerHTML = html;
+  }
+
+  function shiftCalMonth(delta) {
+    calDate = new Date(calDate.getFullYear(), calDate.getMonth() + delta, 1);
+    loadCalendar();
+  }
+
+  function openDetail(id) {
+    api('/diary/' + id, { query: viewQuery() }).then(function (d) {
+      currentDetailId = d.id;
+      document.getElementById('detailBody').innerHTML = renderDetail(d);
+      document.getElementById('detailEdit').classList.toggle('hidden', !!viewUserId);
+      document.getElementById('detailDel').classList.toggle('hidden', !!viewUserId);
+      switchView('detail');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }).catch(function (e) { toast(e.message, true); });
+  }
+
+  function renderDetail(d) {
+    var tags = splitTags(d.tags);
+    var html = '<div class="detail-title">';
+    if (d.isTop) { html += '<span class="flag">置顶</span>'; }
+    html += esc(d.title) + '</div>';
+
+    html += '<div class="detail-meta">';
+    html += '<span>' + esc(shortDate(d.createTime)) + '</span>';
+    var subj = subjectOf(d.subjectId);
+    if (subj) {
+      html += '<span class="task-subject" style="background:' + esc(subj.color) + '">' +
+        esc((subj.icon || '') + ' ' + subj.name) + '</span>';
+    }
+    if (d.logDate) { html += '<span>学习日期：' + esc(d.logDate) + '</span>'; }
+    if (d.studyMinutes) { html += '<span>学习时长：' + esc(fmtMinutes(d.studyMinutes)) + '</span>'; }
+    if (d.mood) { html += '<span>心情：' + esc(MOODS[d.mood] || '其他') + '</span>'; }
+    if (d.hours !== null && d.hours !== undefined) { html += '<span>工时：' + esc(d.hours) + ' 小时</span>'; }
+    if (d.weather) { html += '<span>天气：' + esc(d.weather) + '</span>'; }
+    html += '</div>';
+
+    html += '<div class="detail-content">' + esc(d.content) + '</div>';
+
+    if (d.workDone) {
+      html += '<div class="detail-block"><div class="k">今日完成</div><div class="v">' + esc(d.workDone) + '</div></div>';
+    }
+    if (d.planNext) {
+      html += '<div class="detail-block"><div class="k">明日计划</div><div class="v">' + esc(d.planNext) + '</div></div>';
+    }
+    if (tags.length) {
+      html += '<div class="detail-tags"><span class="label">标签</span>';
+      tags.forEach(function (t) {
+        html += '<button class="tag-chip" data-act="tag" data-tag="' + esc(t) + '">' + esc(t) + '</button>';
+      });
+      html += '</div>';
+    }
+    return html;
+  }
+
+  var examState = {
+    sub: 'overview',
+    planAll: null,
+    recallAll: null,
+    mockAll: null,
+    materialAll: null,
+    planStage: '',
+    planSubject: '',
+    planStatus: '',
+    materialCat: '',
+    recallOnlyDue: false
+  };
+
+  function examPct(done, total) {
+    var d = Number(done) || 0;
+    var t = Number(total) || 0;
+    return t > 0 ? Math.round(d * 100 / t) : 0;
+  }
+
+  function examKpi(k, v, s) {
+    return '<div class="exam-kpi"><div class="k">' + esc(k) + '</div>' +
+      '<div class="v">' + v + '</div><div class="s">' + esc(s || '') + '</div></div>';
+  }
+
+  function examBar(label, done, total) {
+    var w = examPct(done, total);
+    return '<div class="subject-row"><span class="m">' + esc(label) + '</span>' +
+      '<span class="bar-wrap"><span class="bar" data-w="' + w + '" style="background:var(--brand)"></span></span>' +
+      '<span class="n">' + (Number(done) || 0) + ' / ' + (Number(total) || 0) + ' · ' + w + '%</span></div>';
+  }
+
+  function examFind(list, id) {
+    var arr = list || [];
+    for (var i = 0; i < arr.length; i++) {
+      if (Number(arr[i].id) === Number(id)) { return arr[i]; }
+    }
+    return null;
+  }
+
+  function examNum(v) {
+    return v === null || v === undefined || v === '' ? '—' : v;
+  }
+
+  function examOptions(list, field) {
+    var arr = [];
+    (list || []).forEach(function (x) {
+      if (x[field] && arr.indexOf(x[field]) < 0) { arr.push(x[field]); }
+    });
+    return arr;
+  }
+
+  function switchExamSub(sub) {
+    examState.sub = sub;
+    document.querySelectorAll('.exam-tab').forEach(function (t) {
+      t.classList.toggle('active', t.dataset.exam === sub);
+    });
+    document.querySelectorAll('.exam-sub').forEach(function (s) {
+      s.classList.toggle('hidden', s.id !== 'exam-' + sub);
+    });
+    loadExam();
+  }
+
+  function loadExam() {
+    if (examState.sub === 'overview') { loadExamOverview(); return; }
+    if (examState.sub === 'plan') { loadExamPlan(false); return; }
+    if (examState.sub === 'recall') { loadExamRecall(false); return; }
+    if (examState.sub === 'mock') { loadExamMock(false); return; }
+    if (examState.sub === 'material') { loadExamMaterial(false); }
+  }
+
+  function loadExamOverview() {
+    var today = todayStr();
+    document.getElementById('examTodayDate').textContent = today;
+    api('/exam/overview').then(function (o) {
+      var rate = o.rate === null || o.rate === undefined ? 0 : o.rate;
+      document.getElementById('examHeadTip').textContent =
+        '距笔试 ' + (o.daysLeft || 0) + ' 天 · 完成率 ' + rate + '%';
+
+      var k1 = '';
+      k1 += examKpi('打卡完成率', rate + '%', (o.doneDays || 0) + ' / ' + (o.planDays || 0) + ' 天');
+      k1 += examKpi('距笔试', (o.daysLeft || 0) + ' 天', '笔试日期 ' + examNum(o.examDate));
+      k1 += examKpi('累计投入', (o.actualHours || 0) + ' h', '计划总时长 ' + (o.planHours || 0) + ' h');
+      k1 += examKpi('今日应复习', (o.recallDue || 0) + ' 条', '已开始背诵 ' + (o.recallDone || 0) + ' / ' + (o.recallTotal || 0));
+      document.getElementById('examKpi1').innerHTML = k1;
+
+      var k2 = '';
+      k2 += examKpi('科一 · 综合素质', (o.subject1Done || 0) + ' / ' + (o.subject1Total || 0), '完成 ' + examPct(o.subject1Done, o.subject1Total) + '%');
+      k2 += examKpi('科二 · 教育教学', (o.subject2Done || 0) + ' / ' + (o.subject2Total || 0), '完成 ' + examPct(o.subject2Done, o.subject2Total) + '%');
+      k2 += examKpi('复盘 / 模考日', (o.reviewDone || 0) + ' / ' + (o.reviewTotal || 0), '完成 ' + examPct(o.reviewDone, o.reviewTotal) + '%');
+      k2 += examKpi('模考已填分', (o.mockDone || 0) + ' / ' + (o.mockTotal || 0), '未完成打卡 ' + (o.missDays || 0) + ' 天');
+      document.getElementById('examKpi2').innerHTML = k2;
+
+      var pb = document.getElementById('examProgressBox');
+      pb.innerHTML = examBar('科一', o.subject1Done, o.subject1Total) +
+        examBar('科二', o.subject2Done, o.subject2Total) +
+        examBar('复盘·模考', o.reviewDone, o.reviewTotal) +
+        examBar('背诵', o.recallDone, o.recallTotal);
+      requestAnimationFrame(function () {
+        pb.querySelectorAll('.bar').forEach(function (b) { b.style.width = b.dataset.w + '%'; });
+      });
+    }).catch(function (e) { toast(e.message, true); });
+
+    api('/exam/plan/day', { query: { date: today } }).then(function (p) {
+      var box = document.getElementById('examTodayBox');
+      if (!p) {
+        box.innerHTML = emptyBox('今天不在备考周期内', '可切换到「每日打卡」查看完整计划');
+        return;
+      }
+      var stText = p.done === 1 ? '已完成' : p.done === 2 ? '未完成' : '未开始';
+      var stCls = p.done === 1 ? 'ok' : p.done === 2 ? 'miss' : 'todo';
+      var html = '<div class="exam-today-item"><div class="line1">' +
+        '<span class="exam-badge">第 ' + esc(p.seq) + ' 天</span>' +
+        '<span class="task-subject" style="background:var(--brand)">' + esc(p.subject || '—') + '</span>' +
+        '<span class="exam-badge ' + stCls + '">' + stText + '</span>' +
+        (p.makeup ? '<span class="exam-badge makeup">补打卡</span>' : '') +
+        '</div>' +
+        '<div class="content">' + esc(p.content || '') + '</div>' +
+        '<div style="font-size:11px;color:var(--sub);margin-top:6px">' +
+        esc(p.stage || '') + ' · 计划 ' + esc(examNum(p.planHours)) + ' 小时</div></div>';
+
+      html += '<div class="exam-check-form">' +
+        '<input type="number" id="examTodayHours" min="0" max="24" step="0.5" placeholder="实际小时" value="' + esc(examNum(p.actualHours)) + '">' +
+        '<input type="text" id="examTodayNote" maxlength="500" placeholder="复盘笔记 / 卡点" value="' + esc(p.note || '') + '">' +
+        '<button class="btn-primary" data-act="examTodayCheck" data-id="' + p.id + '" data-done="1">✓ 完成</button>' +
+        '<button class="btn-ghost" data-act="examTodayCheck" data-id="' + p.id + '" data-done="2">✗ 未完成</button>' +
+        '<button class="btn-ghost" data-act="examTodayCheck" data-id="' + p.id + '" data-done="0">撤销</button>' +
+        '</div>';
+      box.innerHTML = html;
+    }).catch(function (e) {
+      document.getElementById('examTodayBox').innerHTML = emptyBox('加载失败', e.message);
+    });
+  }
+
+  function loadExamPlan(force) {
+    var box = document.getElementById('examPlanBox');
+    if (force || !examState.planAll) {
+      api('/exam/plan/page', { query: { current: 1, size: 200 } }).then(function (res) {
+        examState.planAll = res.records || [];
+        renderExamPlan();
+      }).catch(function (e) { box.innerHTML = emptyBox('加载失败', e.message); });
+      return;
+    }
+    renderExamPlan();
+  }
+
+  function renderExamPlan() {
+    var all = examState.planAll || [];
+    var stages = examOptions(all, 'stage');
+    var subs = examOptions(all, 'subject');
+    var f = document.getElementById('examPlanFilter');
+    var sel = '<select data-filter="stage"><option value="">全部阶段</option>' +
+      stages.map(function (s) {
+        return '<option value="' + esc(s) + '"' + (examState.planStage === s ? ' selected' : '') + '>' + esc(s) + '</option>';
+      }).join('') + '</select>';
+    sel += '<select data-filter="subject"><option value="">全部科目</option>' +
+      subs.map(function (s) {
+        return '<option value="' + esc(s) + '"' + (examState.planSubject === s ? ' selected' : '') + '>' + esc(s) + '</option>';
+      }).join('') + '</select>';
+    sel += '<select data-filter="status"><option value="">全部状态</option>' +
+      '<option value="1"' + (examState.planStatus === '1' ? ' selected' : '') + '>已完成</option>' +
+      '<option value="2"' + (examState.planStatus === '2' ? ' selected' : '') + '>未完成</option>' +
+      '<option value="0"' + (examState.planStatus === '0' ? ' selected' : '') + '>未开始</option></select>';
+    sel += '<span style="flex:1"></span><span class="count" id="examPlanCount"></span>';
+    f.innerHTML = sel;
+
+    var rows = all.filter(function (p) {
+      if (examState.planStage && p.stage !== examState.planStage) { return false; }
+      if (examState.planSubject && p.subject !== examState.planSubject) { return false; }
+      if (examState.planStatus !== '' && String(p.done) !== examState.planStatus) { return false; }
+      return true;
+    });
+    var countEl = document.getElementById('examPlanCount');
+    if (countEl) { countEl.textContent = '共 ' + rows.length + ' 天'; }
+
+    var box = document.getElementById('examPlanBox');
+    if (!rows.length) {
+      box.innerHTML = emptyBox('没有符合条件的计划', '换个筛选条件试试');
+      return;
+    }
+    var today = todayStr();
+    var t = '<table class="exam-table"><thead><tr>' +
+      '<th class="num">天</th><th>日期</th><th>星期</th><th>阶段</th><th>科目</th>' +
+      '<th class="wide">当日任务</th><th>计划h</th><th>状态</th><th>实际h</th><th class="wide">复盘笔记</th><th>操作</th>' +
+      '</tr></thead><tbody>';
+    rows.forEach(function (p) {
+      var badge = p.done === 1 ? '<span class="exam-badge ok">✓ 完成</span>' :
+        p.done === 2 ? '<span class="exam-badge miss">✗ 未完成</span>' : '<span class="exam-badge">未开始</span>';
+      if (p.makeup) { badge += ' <span class="exam-badge makeup">补</span>'; }
+      var acts = '';
+      if (p.done !== 1) { acts += '<button class="act" data-act="examQuickCheck" data-id="' + p.id + '" data-done="1">完成</button>'; }
+      if (p.done !== 2) { acts += '<button class="act danger" data-act="examQuickCheck" data-id="' + p.id + '" data-done="2">未完成</button>'; }
+      if (p.done !== 0) { acts += '<button class="act" data-act="examQuickCheck" data-id="' + p.id + '" data-done="0">撤销</button>'; }
+      acts += '<button class="act" data-act="examPlanEdit" data-id="' + p.id + '">笔记</button>';
+      t += '<tr class="exam-plan-row' + (p.planDate === today ? ' today-row' : '') + '">' +
+        '<td class="num">' + esc(p.seq) + '</td>' +
+        '<td class="nowrap">' + esc(examNum(p.planDate)) + '</td>' +
+        '<td class="nowrap">' + esc(p.weekday || '') + '</td>' +
+        '<td class="nowrap">' + esc(p.stage || '') + '</td>' +
+        '<td class="nowrap">' + esc(p.subject || '') + '</td>' +
+        '<td>' + esc(p.content || '') + '</td>' +
+        '<td class="nowrap">' + esc(examNum(p.planHours)) + '</td>' +
+        '<td class="nowrap">' + badge + '</td>' +
+        '<td class="nowrap">' + esc(examNum(p.actualHours)) + '</td>' +
+        '<td>' + esc(p.note || '') + '</td>' +
+        '<td class="nowrap">' + acts + '</td></tr>';
+    });
+    t += '</tbody></table>';
+    box.innerHTML = t;
+  }
+
+  function examPlanEdit(id, el) {
+    var tr = el.closest('tr');
+    if (!tr) { return; }
+    var next = tr.nextElementSibling;
+    if (next && next.classList.contains('exam-edit-row')) { next.remove(); return; }
+    var p = examFind(examState.planAll, id);
+    if (!p) { return; }
+    var row = document.createElement('tr');
+    row.className = 'exam-edit-row';
+    row.innerHTML = '<td colspan="11"><div class="exam-edit">' +
+      '<label>实际时长<input type="number" min="0" max="24" step="0.5" id="pl-hours-' + id + '" value="' +
+      esc(p.actualHours === null || p.actualHours === undefined ? '' : p.actualHours) + '"></label>' +
+      '<label class="grow">复盘笔记<input type="text" maxlength="500" id="pl-note-' + id + '" value="' +
+      esc(p.note || '') + '" placeholder="今天学到什么，哪里卡住了"></label>' +
+      '<button class="btn-primary" data-act="examSavePlanNote" data-id="' + id + '">保存</button>' +
+      '<button class="btn-ghost" data-act="examCancelEdit">取消</button>' +
+      '</div></td>';
+    tr.parentNode.insertBefore(row, tr.nextSibling);
+  }
+
+  function examSavePlanNote(id) {
+    var p = examFind(examState.planAll, id);
+    var hoursEl = document.getElementById('pl-hours-' + id);
+    var noteEl = document.getElementById('pl-note-' + id);
+    var body = { done: p && p.done !== null && p.done !== undefined ? p.done : 0 };
+    if (hoursEl && hoursEl.value !== '') { body.actualHours = Number(hoursEl.value); }
+    if (noteEl && noteEl.value.trim()) { body.note = noteEl.value.trim(); }
+    api('/exam/plan/' + id + '/check', { method: 'PUT', body: body }).then(function () {
+      toast('已保存');
+      loadExamPlan(true);
+    }).catch(function (e) { toast(e.message, true); });
+  }
+
+  function examQuickCheck(id, done) {
+    api('/exam/plan/' + id + '/check', { method: 'PUT', body: { done: done } }).then(function () {
+      toast(done === 1 ? '已标记完成' : done === 2 ? '已标记未完成' : '已撤销打卡');
+      loadExamPlan(true);
+    }).catch(function (e) { toast(e.message, true); });
+  }
+
+  function examTodayCheck(id, done) {
+    var body = { done: done };
+    var hoursEl = document.getElementById('examTodayHours');
+    var noteEl = document.getElementById('examTodayNote');
+    if (hoursEl && hoursEl.value !== '' && hoursEl.value !== '—') { body.actualHours = Number(hoursEl.value); }
+    if (noteEl && noteEl.value.trim()) { body.note = noteEl.value.trim(); }
+    api('/exam/plan/' + id + '/check', { method: 'PUT', body: body }).then(function () {
+      toast(done === 1 ? '今日打卡完成' : done === 2 ? '已标记未完成' : '已撤销今日打卡');
+      loadExamOverview();
+    }).catch(function (e) { toast(e.message, true); });
+  }
+
+  function loadExamRecall(force) {
+    var box = document.getElementById('examRecallBox');
+    if (force || !examState.recallAll) {
+      api('/exam/recall/list').then(function (list) {
+        examState.recallAll = list || [];
+        renderExamRecall();
+      }).catch(function (e) { box.innerHTML = emptyBox('加载失败', e.message); });
+      return;
+    }
+    renderExamRecall();
+  }
+
+  function renderExamRecall() {
+    var all = examState.recallAll || [];
+    var rows = examState.recallOnlyDue
+      ? all.filter(function (r) { return r.reviewDue === true; })
+      : all;
+    var box = document.getElementById('examRecallBox');
+    if (!rows.length) {
+      box.innerHTML = emptyBox(examState.recallOnlyDue ? '今天没有需要复习的条目' : '暂无背诵条目',
+        examState.recallOnlyDue ? '可以切回「全部背诵」查看进度' : '');
+      return;
+    }
+    var t = '<table class="exam-table"><thead><tr>' +
+      '<th class="num">序号</th><th>模块</th><th class="wide">背诵要点</th><th>建议周</th>' +
+      '<th>首背</th><th>第2天</th><th>第4天</th><th>第7天</th><th>掌握度</th><th>下次复习</th><th>操作</th>' +
+      '</tr></thead><tbody>';
+    rows.forEach(function (r) {
+      var mastery = r.mastery
+        ? '<span class="exam-badge ' + (r.mastery === 'A' ? 'ok' : r.mastery === 'B' ? 'warn' : 'miss') + '">' + esc(r.mastery) + '</span>'
+        : '<span class="exam-badge">未评估</span>';
+      var next = '';
+      if (r.finished) {
+        next = '<span class="exam-badge ok">三轮已完成</span>';
+      } else if (!r.firstDate) {
+        next = '<span class="exam-badge">待首背</span>';
+      } else {
+        next = esc(examNum(r.nextReviewDate)) + ' · ' + esc(r.nextReviewStage || '') +
+          (r.reviewDue ? ' <span class="exam-badge miss">今日</span>' : '');
+      }
+      var acts = '';
+      if (!r.firstDate) {
+        acts += '<button class="act" data-act="recallFirst" data-id="' + r.id + '">今天首背</button>';
+      } else if (!r.finished) {
+        acts += '<button class="act" data-act="recallNext" data-id="' + r.id + '">完成本轮</button>';
+      }
+      acts += '<button class="act" data-act="recallEdit" data-id="' + r.id + '">编辑</button>';
+      t += '<tr class="' + (r.reviewDue ? 'today-row' : '') + '">' +
+        '<td class="num">' + esc(r.seq) + '</td>' +
+        '<td class="nowrap">' + esc(r.module || '') + '</td>' +
+        '<td>' + esc(r.content || '') + '</td>' +
+        '<td class="nowrap">' + esc(r.suggestWeek || '') + '</td>' +
+        '<td class="nowrap">' + esc(examNum(r.firstDate)) + '</td>' +
+        '<td class="nowrap">' + esc(examNum(r.review2Date)) + '</td>' +
+        '<td class="nowrap">' + esc(examNum(r.review4Date)) + '</td>' +
+        '<td class="nowrap">' + esc(examNum(r.review7Date)) + '</td>' +
+        '<td class="nowrap">' + mastery + '</td>' +
+        '<td class="nowrap">' + next + '</td>' +
+        '<td class="nowrap">' + acts + '</td></tr>';
+    });
+    t += '</tbody></table>';
+    box.innerHTML = t;
+  }
+
+  function examRecallQuick(id, mode) {
+    var r = examFind(examState.recallAll, id);
+    if (!r) { return; }
+    var body = {};
+    var today = todayStr();
+    if (mode === 'first') {
+      body.firstDate = today;
+    } else if (!r.firstDate) {
+      body.firstDate = today;
+    } else if (!r.review2Date) {
+      body.review2Date = today;
+    } else if (!r.review4Date) {
+      body.review4Date = today;
+    } else if (!r.review7Date) {
+      body.review7Date = today;
+    } else {
+      toast('该条已完成三轮复习');
+      return;
+    }
+    api('/exam/recall/' + id, { method: 'PUT', body: body }).then(function () {
+      toast(mode === 'first' ? '已记录首背日期' : '本轮复习已记录');
+      loadExamRecall(true);
+    }).catch(function (e) { toast(e.message, true); });
+  }
+
+  function examRecallEdit(id, el) {
+    var tr = el.closest('tr');
+    if (!tr) { return; }
+    var next = tr.nextElementSibling;
+    if (next && next.classList.contains('exam-edit-row')) { next.remove(); return; }
+    var r = examFind(examState.recallAll, id);
+    if (!r) { return; }
+    var opts = ['A', 'B', 'C'].map(function (m) {
+      return '<option value="' + m + '"' + (r.mastery === m ? ' selected' : '') + '>' + m + '</option>';
+    }).join('');
+    var row = document.createElement('tr');
+    row.className = 'exam-edit-row';
+    row.innerHTML = '<td colspan="11"><div class="exam-edit">' +
+      '<label>首背<input type="date" id="rc-first-' + id + '" value="' + esc(r.firstDate || '') + '"></label>' +
+      '<label>第2天<input type="date" id="rc-r2-' + id + '" value="' + esc(r.review2Date || '') + '"></label>' +
+      '<label>第4天<input type="date" id="rc-r4-' + id + '" value="' + esc(r.review4Date || '') + '"></label>' +
+      '<label>第7天<input type="date" id="rc-r7-' + id + '" value="' + esc(r.review7Date || '') + '"></label>' +
+      '<label>掌握度<select id="rc-mastery-' + id + '"><option value="">未评估</option>' + opts + '</select></label>' +
+      '<label class="grow">备注<input type="text" maxlength="500" id="rc-note-' + id + '" value="' + esc(r.note || '') + '"></label>' +
+      '<button class="btn-primary" data-act="examSaveRecall" data-id="' + id + '">保存</button>' +
+      '<button class="btn-ghost" data-act="examCancelEdit">取消</button>' +
+      '</div></td>';
+    tr.parentNode.insertBefore(row, tr.nextSibling);
+  }
+
+  function examSaveRecall(id) {
+    var body = {};
+    var f = document.getElementById('rc-first-' + id);
+    var r2 = document.getElementById('rc-r2-' + id);
+    var r4 = document.getElementById('rc-r4-' + id);
+    var r7 = document.getElementById('rc-r7-' + id);
+    var ms = document.getElementById('rc-mastery-' + id);
+    var nt = document.getElementById('rc-note-' + id);
+    if (f && f.value) { body.firstDate = f.value; }
+    if (r2 && r2.value) { body.review2Date = r2.value; }
+    if (r4 && r4.value) { body.review4Date = r4.value; }
+    if (r7 && r7.value) { body.review7Date = r7.value; }
+    if (ms && ms.value) { body.mastery = ms.value; }
+    if (nt && nt.value.trim()) { body.note = nt.value.trim(); }
+    api('/exam/recall/' + id, { method: 'PUT', body: body }).then(function () {
+      toast('背诵进度已保存');
+      loadExamRecall(true);
+    }).catch(function (e) { toast(e.message, true); });
+  }
+
+  function loadExamMock(force) {
+    var box = document.getElementById('examMockBox');
+    if (force || !examState.mockAll) {
+      api('/exam/mock/list').then(function (list) {
+        examState.mockAll = list || [];
+        renderExamMock();
+      }).catch(function (e) { box.innerHTML = emptyBox('加载失败', e.message); });
+      return;
+    }
+    renderExamMock();
+  }
+
+  function renderExamMock() {
+    var rows = examState.mockAll || [];
+    var box = document.getElementById('examMockBox');
+    if (!rows.length) {
+      box.innerHTML = emptyBox('暂无模考记录', '');
+      return;
+    }
+    var t = '<table class="exam-table"><thead><tr>' +
+      '<th class="num">序号</th><th>类型</th><th class="wide">卷别 / 内容</th><th>考试日期</th>' +
+      '<th>科一</th><th>科二</th><th>手写</th><th class="wide">主要问题</th><th class="wide">下一步</th><th>操作</th>' +
+      '</tr></thead><tbody>';
+    rows.forEach(function (m) {
+      var hw = m.handwritten === 1 ? '<span class="exam-badge ok">是</span>' : '<span class="exam-badge">否</span>';
+      t += '<tr>' +
+        '<td class="num">' + esc(m.seq) + '</td>' +
+        '<td class="nowrap">' + esc(m.mockType || '') + '</td>' +
+        '<td>' + esc(m.paper || '') + '</td>' +
+        '<td class="nowrap">' + esc(examNum(m.examDate)) + '</td>' +
+        '<td class="nowrap">' + esc(examNum(m.score1)) + '</td>' +
+        '<td class="nowrap">' + esc(examNum(m.score2)) + '</td>' +
+        '<td class="nowrap">' + hw + '</td>' +
+        '<td>' + esc(m.problem || '') + '</td>' +
+        '<td>' + esc(m.nextAction || '') + '</td>' +
+        '<td class="nowrap"><button class="act" data-act="mockEdit" data-id="' + m.id + '">编辑</button></td></tr>';
+    });
+    t += '</tbody></table>';
+    box.innerHTML = t;
+  }
+
+  function examMockEdit(id, el) {
+    var tr = el.closest('tr');
+    if (!tr) { return; }
+    var next = tr.nextElementSibling;
+    if (next && next.classList.contains('exam-edit-row')) { next.remove(); return; }
+    var m = examFind(examState.mockAll, id);
+    if (!m) { return; }
+    var hwOpts = '<option value="">未记录</option>' +
+      '<option value="1"' + (m.handwritten === 1 ? ' selected' : '') + '>是（手写）</option>' +
+      '<option value="0"' + (m.handwritten === 0 ? ' selected' : '') + '>否</option>';
+    var row = document.createElement('tr');
+    row.className = 'exam-edit-row';
+    row.innerHTML = '<td colspan="10"><div class="exam-edit">' +
+      '<label>考试日期<input type="date" id="mk-date-' + id + '" value="' + esc(m.examDate || '') + '"></label>' +
+      '<label>科一<input type="number" min="0" max="150" step="1" id="mk-s1-' + id + '" value="' +
+      esc(m.score1 === null || m.score1 === undefined ? '' : m.score1) + '"></label>' +
+      '<label>科二<input type="number" min="0" max="150" step="1" id="mk-s2-' + id + '" value="' +
+      esc(m.score2 === null || m.score2 === undefined ? '' : m.score2) + '"></label>' +
+      '<label>手写<select id="mk-hw-' + id + '">' + hwOpts + '</select></label>' +
+      '<label class="grow">主要问题<input type="text" maxlength="500" id="mk-problem-' + id + '" value="' +
+      esc(m.problem || '') + '"></label>' +
+      '<label class="grow">下一步<input type="text" maxlength="500" id="mk-next-' + id + '" value="' +
+      esc(m.nextAction || '') + '"></label>' +
+      '<button class="btn-primary" data-act="examSaveMock" data-id="' + id + '">保存</button>' +
+      '<button class="btn-ghost" data-act="examCancelEdit">取消</button>' +
+      '</div></td>';
+    tr.parentNode.insertBefore(row, tr.nextSibling);
+  }
+
+  function examSaveMock(id) {
+    var d = document.getElementById('mk-date-' + id);
+    var s1 = document.getElementById('mk-s1-' + id);
+    var s2 = document.getElementById('mk-s2-' + id);
+    var hw = document.getElementById('mk-hw-' + id);
+    var pm = document.getElementById('mk-problem-' + id);
+    var nx = document.getElementById('mk-next-' + id);
+    var body = {};
+    if (d && d.value) { body.examDate = d.value; }
+    if (s1 && s1.value !== '') { body.score1 = Number(s1.value); }
+    if (s2 && s2.value !== '') { body.score2 = Number(s2.value); }
+    if (hw && hw.value !== '') { body.handwritten = Number(hw.value); }
+    if (pm && pm.value.trim()) { body.problem = pm.value.trim(); }
+    if (nx && nx.value.trim()) { body.nextAction = nx.value.trim(); }
+    api('/exam/mock/' + id, { method: 'PUT', body: body }).then(function () {
+      toast('模考记录已保存');
+      loadExamMock(true);
+    }).catch(function (e) { toast(e.message, true); });
+  }
+
+  function loadExamMaterial(force) {
+    var box = document.getElementById('examMaterialBox');
+    if (force || !examState.materialAll) {
+      api('/exam/material/list').then(function (list) {
+        examState.materialAll = list || [];
+        renderExamMaterial();
+      }).catch(function (e) { box.innerHTML = emptyBox('加载失败', e.message); });
+      return;
+    }
+    renderExamMaterial();
+  }
+
+  function examPrice(m) {
+    if (m.priceMin === null || m.priceMin === undefined) { return '—'; }
+    if (m.priceMax === null || m.priceMax === undefined || m.priceMax === m.priceMin) {
+      return '¥' + m.priceMin;
+    }
+    return '¥' + m.priceMin + ' - ' + m.priceMax;
+  }
+
+  function renderExamMaterial() {
+    var all = examState.materialAll || [];
+    var cats = ['免费', '必买', '可选', '不买'];
+    var f = document.getElementById('examMaterialFilter');
+    var btns = '<button class="exam-mini' + (examState.materialCat === '' ? ' active' : '') +
+      '" data-act="materialCat" data-cat="">全部</button>';
+    cats.forEach(function (c) {
+      btns += '<button class="exam-mini' + (examState.materialCat === c ? ' active' : '') +
+        '" data-act="materialCat" data-cat="' + c + '">' + c + '</button>';
+    });
+    btns += '<span style="flex:1"></span><span class="count">共 ' + all.length + ' 项</span>';
+    f.innerHTML = btns;
+
+    var rows = examState.materialCat
+      ? all.filter(function (m) { return m.category === examState.materialCat; })
+      : all;
+    var box = document.getElementById('examMaterialBox');
+    if (!rows.length) {
+      box.innerHTML = emptyBox('暂无资料', '');
+      return;
+    }
+    var t = '<table class="exam-table"><thead><tr>' +
+      '<th class="num">序号</th><th>类别</th><th class="wide">资料名称</th><th class="wide">用途</th>' +
+      '<th class="wide">获取渠道</th><th>参考价</th><th>状态</th><th class="wide">备注</th><th>操作</th>' +
+      '</tr></thead><tbody>';
+    rows.forEach(function (m) {
+      var done = m.status === '已办';
+      t += '<tr>' +
+        '<td class="num">' + esc(m.seq) + '</td>' +
+        '<td class="nowrap"><span class="exam-badge' +
+        (m.category === '必买' ? ' ok' : m.category === '可选' ? ' warn' : m.category === '不买' ? ' miss' : '') +
+        '">' + esc(m.category || '') + '</span></td>' +
+        '<td>' + esc(m.name || '') + '</td>' +
+        '<td>' + esc(m.purpose || '') + '</td>' +
+        '<td>' + esc(m.channel || '') + '</td>' +
+        '<td class="exam-price">' + esc(examPrice(m)) + '</td>' +
+        '<td class="nowrap"><span class="exam-badge ' + (done ? 'ok' : '') + '">' + esc(m.status || '待办') + '</span></td>' +
+        '<td>' + esc(m.note || '') + '</td>' +
+        '<td class="nowrap"><button class="act" data-act="materialToggle" data-id="' + m.id + '" data-status="' +
+        esc(m.status || '待办') + '">' + (done ? '标记待办' : '标记已办') + '</button></td></tr>';
+    });
+    t += '</tbody></table>';
+    box.innerHTML = t;
+  }
+
+  function examMaterialToggle(id, status) {
+    var next = status === '已办' ? '待办' : '已办';
+    api('/exam/material/' + id + '/status', { method: 'PUT', body: { status: next } }).then(function () {
+      toast(next === '已办' ? '已标记为已办' : '已标记为待办');
+      loadExamMaterial(true);
+    }).catch(function (e) { toast(e.message, true); });
+  }
+
+  function handleExamClick(e) {
+    var el = e.target.closest('[data-act]');
+    if (!el) { return; }
+    var act = el.dataset.act;
+    var id = Number(el.dataset.id);
+    if (act === 'examTodayCheck') { examTodayCheck(id, Number(el.dataset.done)); return; }
+    if (act === 'examQuickCheck') { examQuickCheck(id, Number(el.dataset.done)); return; }
+    if (act === 'examPlanEdit') { examPlanEdit(id, el); return; }
+    if (act === 'examSavePlanNote') { examSavePlanNote(id); return; }
+    if (act === 'examCancelEdit') {
+      var tr = el.closest('tr');
+      if (tr) { tr.remove(); }
+      return;
+    }
+    if (act === 'recallFilter') {
+      examState.recallOnlyDue = el.dataset.due === '1';
+      document.querySelectorAll('#exam-recall .exam-mini').forEach(function (b) {
+        b.classList.toggle('active', b === el);
+      });
+      renderExamRecall();
+      return;
+    }
+    if (act === 'recallFirst') { examRecallQuick(id, 'first'); return; }
+    if (act === 'recallNext') { examRecallQuick(id, 'next'); return; }
+    if (act === 'recallEdit') { examRecallEdit(id, el); return; }
+    if (act === 'examSaveRecall') { examSaveRecall(id); return; }
+    if (act === 'mockEdit') { examMockEdit(id, el); return; }
+    if (act === 'examSaveMock') { examSaveMock(id); return; }
+    if (act === 'materialCat') {
+      examState.materialCat = el.dataset.cat || '';
+      renderExamMaterial();
+      return;
+    }
+    if (act === 'materialToggle') { examMaterialToggle(id, el.dataset.status); }
+  }
+
+  document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+  document.getElementById('loginBtn').addEventListener('click', doLogin);
+  document.getElementById('loginPass').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { doLogin(); }
+  });
+  document.getElementById('logoutBtn').addEventListener('click', doLogout);
+  document.getElementById('diaryForm').addEventListener('submit', submitForm);
+  document.getElementById('cancelEdit').addEventListener('click', resetForm);
+  document.getElementById('sideWriteBtn').addEventListener('click', function () {
+    if (viewUserId) { toast('家长查看模式下不能为孩子写日志，请先切回自己的数据', true); return; }
+    resetForm();
+    switchView('write');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.getElementById('detailBack').addEventListener('click', function () {
+    currentDetailId = null;
+    switchView('home');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.getElementById('detailEdit').addEventListener('click', function () {
+    if (currentDetailId !== null) { startEdit(currentDetailId); }
+  });
+  document.getElementById('detailDel').addEventListener('click', function () {
+    if (currentDetailId !== null) { removeItem(currentDetailId); }
+  });
+
+  document.querySelectorAll('.nav-item').forEach(function (t) {
+    t.addEventListener('click', function () {
+      if (t.dataset.view === 'write') {
+        if (viewUserId) { toast('家长查看模式下不能为孩子写日志，请先切回自己的数据', true); return; }
+        resetForm();
+      }
+      switchView(t.dataset.view);
+    });
+  });
+
+  document.getElementById('searchBtn').addEventListener('click', function () {
+    applyFilter({ keyword: document.getElementById('searchInput').value.trim() });
+    document.getElementById('q-keyword').value = activeFilters.keyword;
+  });
+  document.getElementById('searchInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { document.getElementById('searchBtn').click(); }
+  });
+
+  document.getElementById('q-btn').addEventListener('click', function () {
+    applyFilter({
+      keyword: document.getElementById('q-keyword').value.trim(),
+      tags: document.getElementById('q-tags').value.trim(),
+      startDate: document.getElementById('q-start').value,
+      endDate: document.getElementById('q-end').value
+    });
+    document.getElementById('searchInput').value = activeFilters.keyword;
+  });
+  document.getElementById('q-reset').addEventListener('click', function () {
+    activeFilters = { keyword: '', tags: '', startDate: '', endDate: '' };
+    document.getElementById('searchInput').value = '';
+    syncFilterInputs();
+    page.current = 1;
+    loadList();
+  });
+  document.getElementById('prevPage').addEventListener('click', function () {
+    if (page.current > 1) { page.current--; loadList(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  });
+  document.getElementById('nextPage').addEventListener('click', function () {
+    if (page.current < page.pages) { page.current++; loadList(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  });
+
+  document.getElementById('listBox').addEventListener('click', handleItemClick);
+  document.getElementById('todayList').addEventListener('click', handleItemClick);
+  document.getElementById('detailBody').addEventListener('click', handleItemClick);
+  document.getElementById('sideRecent').addEventListener('click', handleItemClick);
+  document.getElementById('sideTags').addEventListener('click', handleItemClick);
+  document.getElementById('sideArchive').addEventListener('click', handleItemClick);
+  document.getElementById('calGrid').addEventListener('click', handleItemClick);
+  document.getElementById('calPrev').addEventListener('click', function () { shiftCalMonth(-1); });
+  document.getElementById('calNext').addEventListener('click', function () { shiftCalMonth(1); });
+
+  document.getElementById('taskAddBtn').addEventListener('click', addTask);
+  document.getElementById('t-title').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { addTask(); }
+  });
+  document.getElementById('taskBox').addEventListener('click', handleTaskClick);
+  document.querySelectorAll('.task-tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      document.querySelectorAll('.task-tab').forEach(function (x) { x.classList.remove('active'); });
+      t.classList.add('active');
+      taskStatus = t.dataset.status === 'all' ? 'all' : Number(t.dataset.status);
+      loadTask();
+    });
+  });
+
+  document.querySelectorAll('.exam-tab').forEach(function (t) {
+    t.addEventListener('click', function () { switchExamSub(t.dataset.exam); });
+  });
+  document.getElementById('view-exam').addEventListener('click', handleExamClick);
+  document.getElementById('examPlanFilter').addEventListener('change', function (e) {
+    var s = e.target.closest('[data-filter]');
+    if (!s) { return; }
+    if (s.dataset.filter === 'stage') { examState.planStage = s.value; }
+    if (s.dataset.filter === 'subject') { examState.planSubject = s.value; }
+    if (s.dataset.filter === 'status') { examState.planStatus = s.value; }
+    renderExamPlan();
+  });
+
+  document.getElementById('kidSelect').addEventListener('change', function () {
+    viewUserId = this.value ? Number(this.value) : null;
+    page.current = 1;
+    refreshAll();
+    if (document.getElementById('view-task').classList.contains('hidden') === false) {
+      loadTask();
+    }
+    toast(viewUserId ? '已切换到孩子数据' : '已切回自己的数据');
+  });
+
+  (function init() {
+    var savedTheme = 'light';
+    try { savedTheme = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) {}
+    applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+    if (!token) { return; }
+    showApp();
+    switchView('home');
+    resetForm();
+    loadSubjects();
+    loadProfile();
+    loadStats();
+    loadRecent();
+    loadCalendar();
+  })();
+</script>
+</body>
+</html>

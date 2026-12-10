@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>家庭学习看板</title>
+<style>
+  :root {
+    --bg: #0b1220;
+    --panel: rgba(22, 32, 51, 0.86);
+    --panel-line: rgba(94, 140, 255, 0.18);
+    --text: #e8eefc;
+    --text-sub: #8fa3c8;
+    --brand: #4f8cff;
+    --green: #2fd0a5;
+    --orange: #ff9a4d;
+    --red: #ff6b81;
+    --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(1200px 600px at 12% -10%, #1b2c52 0%, transparent 60%),
+                radial-gradient(1000px 500px at 92% 8%, #15313a 0%, transparent 55%),
+                var(--bg);
+    color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    padding: 22px 26px 34px;
+  }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+  .title-wrap { display: flex; align-items: center; gap: 14px; }
+  .title { font-size: 26px; font-weight: 700; letter-spacing: 2px; }
+  .title span { color: var(--brand); }
+  .sub { color: var(--text-sub); font-size: 13px; margin-top: 4px; }
+  .tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  select, .btn {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--panel-line);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+  }
+  .btn:hover, select:hover { border-color: var(--brand); }
+  .btn.primary { background: linear-gradient(135deg, #4f8cff, #7c5cff); border: none; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--panel-line);
+    border-radius: 16px;
+    padding: 18px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--brand), transparent);
+    opacity: 0.7;
+  }
+  .card-label { color: var(--text-sub); font-size: 13px; letter-spacing: 1px; }
+  .card-value { font-size: 34px; font-weight: 700; margin-top: 8px; }
+  .card-value small { font-size: 14px; font-weight: 400; color: var(--text-sub); margin-left: 6px; }
+  .card-desc { color: var(--text-sub); font-size: 12px; margin-top: 8px; }
+  .bar { height: 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.1); margin-top: 12px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #4f8cff, #2fd0a5); }
+  .main { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; margin-top: 16px; }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--panel-line);
+    border-radius: 16px;
+    padding: 18px 20px;
+  }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .panel-title { font-size: 16px; font-weight: 700; letter-spacing: 1px; }
+  .panel-title b { color: var(--brand); }
+  .panel-extra { color: var(--text-sub); font-size: 12px; }
+  .book { margin-bottom: 16px; cursor: pointer; }
+  .book:hover .book-top .num { color: var(--brand); }
+  .book:last-child { margin-bottom: 0; }
+  .book-top { display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
+  .book-top .name { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+  .book-top .num { color: var(--text-sub); font-size: 13px; }
+  .task-list { display: flex; flex-direction: column; gap: 10px; max-height: 420px; overflow-y: auto; }
+  .task {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 12px 14px;
+    transition: 0.18s;
+  }
+  .task:hover { border-color: var(--panel-line); }
+  .task.done { opacity: 0.55; }
+  .task.done .t-title { text-decoration: line-through; }
+  .tick {
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 1px solid var(--panel-line);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; flex: 0 0 auto; margin-top: 2px; font-size: 13px;
+  }
+  .tick.on { background: var(--green); border-color: var(--green); color: #04201a; font-weight: 700; }
+  .t-main { flex: 1; min-width: 0; }
+  .t-title { font-size: 14px; line-height: 1.5; }
+  .t-meta { color: var(--text-sub); font-size: 12px; margin-top: 6px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .tag { padding: 1px 8px; border-radius: 999px; background: rgba(79, 140, 255, 0.16); color: #9dc0ff; font-size: 11px; }
+  .tag.star { background: rgba(255, 200, 80, 0.16); color: #ffd166; }
+  .empty { color: var(--text-sub); font-size: 13px; text-align: center; padding: 28px 0; }
+  .suggest {
+    margin-top: 16px;
+    background: linear-gradient(135deg, rgba(79, 140, 255, 0.16), rgba(167, 139, 250, 0.12));
+    border: 1px solid rgba(120, 160, 255, 0.28);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .suggest b { color: #ffd166; }
+  .exam-line { display: flex; align-items: baseline; gap: 8px; }
+  .ring { display: flex; align-items: center; gap: 18px; margin-top: 6px; }
+  .ring svg { flex: 0 0 auto; }
+  .ring-info { font-size: 12px; color: var(--text-sub); line-height: 1.9; }
+  .ring-info em { color: var(--text); font-style: normal; font-weight: 600; }
+  .hidden { display: none !important; }
+  @media (max-width: 1080px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .main { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="title-wrap">
+    <div>
+      <div class="title">家庭学习<span>看板</span></div>
+      <div class="sub" id="subLine">正在加载…</div>
+    </div>
+  </div>
+  <div class="tools">
+    <select id="childSelect" class="hidden" onchange="switchChild(this.value)"></select>
+    <button class="btn" onclick="loadAll()">刷新</button>
+    <button class="btn primary" onclick="location.href='index.html'">进入工作台</button>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <div class="card-label">教资笔试倒计时</div>
+    <div class="card-value" id="examDays">--<small>天</small></div>
+    <div class="card-desc" id="examDateLine">备考进度加载中…</div>
+    <div class="bar"><i id="examBar" style="width:0%"></i></div>
+  </div>
+  <div class="card">
+    <div class="card-label">今日任务完成</div>
+    <div class="card-value" id="taskRate">--<small>%</small></div>
+    <div class="card-desc" id="taskLine">0 / 0 项</div>
+    <div class="bar"><i id="taskBar" style="width:0%"></i></div>
+  </div>
+  <div class="card">
+    <div class="card-label">累计星星</div>
+    <div class="card-value" id="starCount">--<small>颗</small></div>
+    <div class="card-desc">完成任务自动累计，可兑换奖励</div>
+  </div>
+  <div class="card">
+    <div class="card-label">口算正确率</div>
+    <div class="card-value" id="calcAcc">--<small>%</small></div>
+    <div class="card-desc" id="calcLine">今日 0 题</div>
+    <div class="bar"><i id="calcBar" style="width:0%"></i></div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-title">今日任务清单</div>
+      <div class="panel-extra" id="taskExtra"></div>
+    </div>
+    <div class="task-list" id="taskList"><div class="empty">加载中…</div></div>
+    <div class="suggest" id="suggest" style="display:none"></div>
+  </div>
+
+  <div>
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title">教材学习进度</div>
+        <div class="panel-extra"><a href="curriculum.html" style="color:var(--brand);text-decoration:none">进入教材工作台 →</a></div>
+      </div>
+      <div id="bookList"><div class="empty">加载中…</div></div>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <div class="panel-head">
+        <div class="panel-title">家长教资备考</div>
+        <div class="panel-extra" id="examStage"></div>
+      </div>
+      <div class="ring">
+        <svg width="96" height="96" viewBox="0 0 96 96">
+          <circle cx="48" cy="48" r="40" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="8"></circle>
+          <circle id="examRing" cx="48" cy="48" r="40" fill="none" stroke="#4f8cff" stroke-width="8"
+                  stroke-linecap="round" transform="rotate(-90 48 48)"
+                  stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+        </svg>
+        <div class="ring-info">
+          <div>打卡天数：<em id="examDoneDays">0</em> / <em id="examPlanDays">0</em></div>
+          <div>科一：<em id="examS1">0/0</em>　科二：<em id="examS2">0/0</em></div>
+          <div>累计时长：<em id="examHours">0</em> 小时</div>
+          <div>模考记录：<em id="examMock">0/0</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  var API = '/api';
+  var TOKEN_KEY = 'diary_token';
+  var token = localStorage.getItem(TOKEN_KEY) || '';
+  var myRole = '';
+  var myId = null;
+  var viewUserId = null;
+  var autoPicked = false;
+
+  function esc(v) {
+    return (v === null || v === undefined ? '' : String(v)).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function toast(msg) {
+    var el = document.getElementById('subLine');
+    el.textContent = msg;
+    setTimeout(function () { if (el.textContent === msg) { renderSub(); } }, 2400);
+  }
+
+  function api(path, opts) {
+    opts = opts || {};
+    var url = API + path;
+    if (opts.query) {
+      var qs = new URLSearchParams();
+      Object.keys(opts.query).forEach(function (k) {
+        var v = opts.query[k];
+        if (v !== undefined && v !== null && v !== '') { qs.append(k, v); }
+      });
+      var s = qs.toString();
+      if (s) { url += '?' + s; }
+    }
+    var headers = {};
+    if (token) { headers['Authorization'] = 'Bearer ' + token; }
+    if (opts.body !== undefined) { headers['Content-Type'] = 'application/json; charset=utf-8'; }
+    return fetch(url, {
+      method: opts.method || 'GET',
+      headers: headers,
+      body: opts.body === undefined ? undefined : JSON.stringify(opts.body)
+    }).then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (data) {
+        if (!data) { throw new Error('服务端返回异常（HTTP ' + res.status + '）'); }
+        if (data.code === 'A0401') {
+          localStorage.removeItem(TOKEN_KEY);
+          location.href = 'index.html';
+          throw new Error('登录已过期');
+        }
+        if (data.code !== '00000') { throw new Error(data.message || '操作失败'); }
+        return data.data;
+      });
+    });
+  }
+
+  function renderSub() {
+    var d = new Date();
+    var week = ['日', '一', '二', '三', '四', '五', '六'][d.getDay()];
+    document.getElementById('subLine').textContent =
+      d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 星期' + week + ' · 数据实时汇总';
+  }
+
+  function switchChild(id) {
+    viewUserId = id ? Number(id) : null;
+    loadAll();
+  }
+
+  function loadAll() {
+    if (!token) { location.href = 'index.html'; return; }
+    renderSub();
+    api('/dashboard/family', { query: { viewUserId: viewUserId } })
+      .then(function (d) {
+        var viewUser = d.viewUser || {};
+        if (!viewUserId && viewUser.role === 'parent' && d.children && d.children.length && !autoPicked) {
+          autoPicked = true;
+          viewUserId = d.children[0].userId;
+          loadAll();
+          return;
+        }
+        autoPicked = true;
+        render(d);
+      })
+      .catch(function (e) { toast(e.message); });
+  }
+
+  function render(d) {
+    var viewUser = d.viewUser || {};
+    document.getElementById('subLine').textContent =
+      (viewUser.nickname || '当前用户') + ' · ' + (viewUser.grade || '') + ' 学习情况汇总';
+
+    renderChildren(d.children, viewUser);
+
+    var exam = d.exam || {};
+    var days = exam.daysLeft || 0;
+    document.getElementById('examDays').innerHTML = days + '<small>天</small>';
+    document.getElementById('examDateLine').textContent =
+      '笔试日期 ' + (exam.examDate || '未配置') + '　已打卡 ' + (exam.doneDays || 0) + '/' + (exam.planDays || 0) + ' 天';
+    var examRate = exam.rate || 0;
+    document.getElementById('examBar').style.width = Math.min(examRate, 100) + '%';
+    document.getElementById('examStage').textContent = exam.todayStage || '暂无今日计划';
+    document.getElementById('examDoneDays').textContent = exam.doneDays || 0;
+    document.getElementById('examPlanDays').textContent = exam.planDays || 0;
+    document.getElementById('examS1').textContent = (exam.subject1Done || 0) + '/' + (exam.subject1Total || 0);
+    document.getElementById('examS2').textContent = (exam.subject2Done || 0) + '/' + (exam.subject2Total || 0);
+    document.getElementById('examHours').textContent = exam.actualHours || 0;
+    document.getElementById('examMock').textContent = (exam.mockDone || 0) + '/' + (exam.mockTotal || 0);
+    var offset = 251.2 * (1 - Math.min(examRate, 100) / 100);
+    document.getElementById('examRing').setAttribute('stroke-dashoffset', offset);
+
+    document.getElementById('taskRate').innerHTML = (d.taskRate || 0) + '<small>%</small>';
+    document.getElementById('taskLine').textContent = (d.taskDone || 0) + ' / ' + (d.taskTotal || 0) + ' 项已完成';
+    document.getElementById('taskBar').style.width = Math.min(d.taskRate || 0, 100) + '%';
+    document.getElementById('taskExtra').textContent = '待办 ' + ((d.taskTotal || 0) - (d.taskDone || 0)) + ' 项';
+
+    document.getElementById('starCount').innerHTML = (d.starCount || 0) + '<small>颗</small>';
+
+    var calc = d.oralCalc || {};
+    document.getElementById('calcAcc').innerHTML = (calc.accuracy || 0) + '<small>%</small>';
+    document.getElementById('calcLine').textContent =
+      '今日 ' + (calc.todayTotal || 0) + ' 题，正确 ' + (calc.todayCorrect || 0) + ' 题';
+    document.getElementById('calcBar').style.width = Math.min(calc.accuracy || 0, 100) + '%';
+
+    renderTasks(d.todayTasks || []);
+    renderBooks(d.textbooks || []);
+
+    var sg = document.getElementById('suggest');
+    if (d.suggestion) {
+      sg.style.display = 'block';
+      sg.innerHTML = '今日建议：' + esc(d.suggestion);
+    } else {
+      sg.style.display = 'none';
+    }
+  }
+
+  function renderChildren(children, viewUser) {
+    var sel = document.getElementById('childSelect');
+    if (!children || children.length === 0) {
+      sel.classList.add('hidden');
+      return;
+    }
+    sel.classList.remove('hidden');
+    var html = '';
+    if (viewUser && viewUser.role === 'parent') {
+      html += '<option value="">' + esc(viewUser.nickname || '我') + '（本人）</option>';
+    }
+    children.forEach(function (c) {
+      var selected = viewUserId && Number(viewUserId) === Number(c.userId) ? ' selected' : '';
+      html += '<option value="' + c.userId + '"' + selected + '>' +
+        esc(c.nickname || c.username) + (c.grade ? '（' + esc(c.grade) + '）' : '') + '</option>';
+    });
+    sel.innerHTML = html;
+  }
+
+  function renderTasks(tasks) {
+    var box = document.getElementById('taskList');
+    if (!tasks.length) {
+      box.innerHTML = '<div class="empty">今天还没有任务，家长可在工作台按教材布置</div>';
+      return;
+    }
+    box.innerHTML = tasks.map(function (t) {
+      var done = t.status === 1;
+      var meta = [];
+      if (t.subjectName) { meta.push('<span class="tag">' + esc(t.subjectName) + '</span>'); }
+      if (t.lessonTitle) { meta.push('<span>' + esc(t.lessonTitle) + '</span>'); }
+      meta.push('<span>' + (t.priority === 1 ? '高优先级' : t.priority === 3 ? '低优先级' : '普通') + '</span>');
+      meta.push('<span class="tag star">★ ' + (t.rewardStar || 1) + '</span>');
+      return '<div class="task' + (done ? ' done' : '') + '">' +
+        '<div class="tick' + (done ? ' on' : '') + '" onclick="toggleTask(' + t.id + ')">' + (done ? '✓' : '') + '</div>' +
+        '<div class="t-main"><div class="t-title">' + esc(t.title) + '</div>' +
+        '<div class="t-meta">' + meta.join('') + '</div></div></div>';
+    }).join('');
+  }
+
+  function renderBooks(books) {
+    var box = document.getElementById('bookList');
+    if (!books.length) {
+      box.innerHTML = '<div class="empty">暂无教材数据，请先执行教材升级脚本</div>';
+      return;
+    }
+    box.innerHTML = books.map(function (b) {
+      var rate = b.rate || 0;
+      var color = b.subjectCode === 'chinese' ? 'var(--orange)' : 'var(--brand)';
+      return '<div class="book" onclick="location.href=\'curriculum.html\'">' +
+        '<div class="book-top"><div class="name"><span class="dot" style="background:' + color + '"></span>' +
+        esc(b.title || (b.subjectName + ' ' + b.semester)) + '</div>' +
+        '<div class="num">' + (b.lessonDone || 0) + '/' + (b.lessonTotal || 0) + ' 课时 · ' + rate + '%</div></div>' +
+        '<div class="bar"><i style="width:' + Math.min(rate, 100) + '%;background:linear-gradient(90deg,' +
+        color + ',var(--green))"></i></div></div>';
+    }).join('');
+  }
+
+  function toggleTask(id) {
+    api('/task/' + id + '/toggle', { method: 'PATCH', query: { viewUserId: viewUserId } })
+      .then(function () { loadAll(); })
+      .catch(function (e) { toast(e.message); });
+  }
+
+  loadAll();
+</script>
+</body>
+</html>

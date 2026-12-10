@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.diary.mapper.StudyProgressMapper">
+
+    <!-- 统计指定用户某教材已完成课时数（已学 + 已掌握） -->
+    <select id="countFinishedLessons" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM biz_study_progress
+        WHERE user_id = #{userId}
+          AND textbook_id = #{textbookId}
+          AND status IN (2, 3)
+    </select>
+
+</mapper>

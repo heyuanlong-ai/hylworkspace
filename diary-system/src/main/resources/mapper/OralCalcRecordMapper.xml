@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.diary.mapper.OralCalcRecordMapper">
+
+    <!-- 统计指定用户的口算练习总题数与正确题数 -->
+    <select id="selectSummary" resultType="com.example.diary.entity.OralCalcRecord">
+        SELECT IFNULL(SUM(total), 0)   AS total,
+               IFNULL(SUM(correct), 0) AS correct
+        FROM biz_oral_calc_record
+        WHERE user_id = #{userId}
+    </select>
+
+</mapper>

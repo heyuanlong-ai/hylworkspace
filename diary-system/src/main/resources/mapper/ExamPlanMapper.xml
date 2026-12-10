@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.diary.mapper.ExamPlanMapper">
+
+    <!-- 统计指定用户的备考计划完成情况（对应 Excel 01_总览） -->
+    <select id="selectPlanStats" resultType="com.example.diary.dto.response.ExamOverviewVO">
+        SELECT COUNT(*)                                                        AS plan_days,
+               IFNULL(SUM(CASE WHEN done = 1 THEN 1 ELSE 0 END), 0)             AS done_days,
+               IFNULL(SUM(CASE WHEN done = 2 THEN 1 ELSE 0 END), 0)             AS miss_days,
+               IFNULL(SUM(CASE WHEN done = 0 THEN 1 ELSE 0 END), 0)             AS todo_days,
+               IFNULL(SUM(CASE WHEN subject = '科一' THEN 1 ELSE 0 END), 0)      AS subject1_total,
+               IFNULL(SUM(CASE WHEN subject = '科一' AND done = 1 THEN 1 ELSE 0 END), 0) AS subject1_done,
+               IFNULL(SUM(CASE WHEN subject = '科二' THEN 1 ELSE 0 END), 0)      AS subject2_total,
+               IFNULL(SUM(CASE WHEN subject = '科二' AND done = 1 THEN 1 ELSE 0 END), 0) AS subject2_done,
+               IFNULL(SUM(CASE WHEN subject = '复盘/模考' THEN 1 ELSE 0 END), 0)  AS review_total,
+               IFNULL(SUM(CASE WHEN subject = '复盘/模考' AND done = 1 THEN 1 ELSE 0 END), 0) AS review_done,
+               IFNULL(SUM(plan_hours), 0)                                       AS plan_hours,
+               IFNULL(SUM(actual_hours), 0)                                     AS actual_hours
+        FROM biz_exam_plan
+        WHERE user_id = #{userId}
+          AND deleted = 0
+    </select>
+
+</mapper>

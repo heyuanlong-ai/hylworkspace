@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.diary.mapper.DiaryMapper">
+
+    <!-- 统计每个用户的日记数量 -->
+    <select id="countByUser" resultType="java.util.Map">
+        SELECT user_id AS userId, COUNT(*) AS count
+        FROM biz_diary
+        WHERE deleted = 0
+        GROUP BY user_id
+        ORDER BY count DESC
+    </select>
+
+    <!-- 统计指定用户的日记总数与累计工时 -->
+    <select id="selectSummaryByUser" resultType="java.util.Map">
+        SELECT COUNT(*)                    AS totalCount,
+               IFNULL(SUM(hours), 0)       AS totalHours
+        FROM biz_diary
+        WHERE user_id = #{userId}
+          AND deleted = 0
+    </select>
+
+    <!-- 按月统计指定用户的日记数量与工时 -->
+    <select id="selectMonthStatsByUser" resultType="java.util.Map">
+        SELECT DATE_FORMAT(create_time, '%Y-%m') AS month,
+               COUNT(*)                          AS count,
+               IFNULL(SUM(hours), 0)             AS hours
+        FROM biz_diary
+        WHERE user_id = #{userId}
+          AND deleted = 0
+        GROUP BY DATE_FORMAT(create_time, '%Y-%m')
+        ORDER BY month DESC
+    </select>
+
+    <!-- 统计指定用户的累计学习分钟数 -->
+    <select id="selectTotalStudyMinutes" resultType="java.lang.Long">
+        SELECT IFNULL(SUM(study_minutes), 0)
+        FROM biz_diary
+        WHERE user_id = #{userId}
+          AND deleted = 0
+    </select>
+
+    <!-- 统计指定用户在某个日期区间内的学习分钟数 -->
+    <select id="selectStudyMinutesBetween" resultType="java.lang.Long">
+        SELECT IFNULL(SUM(study_minutes), 0)
+        FROM biz_diary
+        WHERE user_id = #{userId}
+          AND deleted = 0
+          AND COALESCE(log_date, DATE(create_time)) BETWEEN #{startDate} AND #{endDate}
+    </select>
+
+    <!-- 按学科统计学习分钟数与日志篇数 -->
+    <select id="selectSubjectStatsByUser" resultType="java.util.Map">
+        SELECT subject_id                       AS subjectId,
+               IFNULL(SUM(study_minutes), 0)    AS minutes,
+               COUNT(*)                         AS count
+        FROM biz_diary
+        WHERE user_id = #{userId}
+          AND deleted = 0
+          AND subject_id IS NOT NULL
+        GROUP BY subject_id
+        ORDER BY minutes DESC
+    </select>
+
+    <!-- 查询所有有学习记录的日期（去重、倒序） -->
+    <select id="selectLogDatesByUser" resultType="java.lang.String">
+        SELECT DISTINCT DATE_FORMAT(COALESCE(log_date, DATE(create_time)), '%Y-%m-%d') AS logDate
+        FROM biz_diary
+        WHERE user_id = #{userId}
+          AND deleted = 0
+        ORDER BY logDate DESC
+    </select>
+
+    <!-- 结果映射：把查询结果映射到 DiaryWithUserVO -->
+    <resultMap id="diaryWithUserMap" type="com.example.diary.dto.response.DiaryWithUserVO">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="nickname" column="nickname"/>
+        <result property="title" column="title"/>
+        <result property="content" column="content"/>
+        <result property="mood" column="mood"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <!-- 查询日记详情（关联用户表） -->
+    <select id="selectDiaryWithUserById" resultMap="diaryWithUserMap">
+        SELECT d.id, d.user_id, d.title, d.content, d.mood, d.create_time,
+               u.nickname
+        FROM biz_diary d
+                 LEFT JOIN sys_user u ON d.user_id = u.id
+        WHERE d.id = #{diaryId}
+          AND d.deleted = 0
+          AND u.deleted = 0
+    </select>
+
+</mapper>
