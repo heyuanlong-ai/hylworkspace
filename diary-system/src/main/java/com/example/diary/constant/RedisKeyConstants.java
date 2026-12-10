@@ -19,6 +19,8 @@ public final class RedisKeyConstants {
 
     public static final String BBB = "2222222";
 
+    public static final String CCC = "33333333";
+
     private RedisKeyConstants() {
     }
 }
