@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="docx-page-size" content="A4">
+<title>中级Java程序员面试手册</title>
+<style>
+:root{
+  --fs-cover-title: 28pt;
+  --fs-cover-sub: 12pt;
+  --fs-cover-meta: 10.5pt;
+  --fs-h1: 16pt;
+  --fs-h2: 12.5pt;
+  --fs-body: 12pt;
+  --fs-cell: 10.5pt;
+  --ff-heading: "Microsoft YaHei", "微软雅黑", sans-serif;
+  --ff-body: "SimSun", "宋体", serif;
+  --fw-bold: 700;
+  --fw-normal: 400;
+  --color-primary: #1F4E79;
+  --color-secondary: #2E75B6;
+  --color-accent: #0F6E60;
+  --color-text: #1F1F1F;
+  --color-muted: #5A6675;
+  --color-border: #D3DDE8;
+  --color-label-bg: #E8F0F8;
+  --color-head-bg: #1F4E79;
+  --color-head-text: #FFFFFF;
+  --color-warn-bg: #FDF3E7;
+  --color-warn-line: #C97A16;
+  --spacing-paragraph: 0.45em;
+  --spacing-section: 1.5em;
+  --page-content-width: 16.2cm;
+  --margin-page: 2.4cm;
+}
+@page{
+  margin: var(--margin-page);
+  @bottom-center { content: counter(page); }
+}
+@page cover{
+  @bottom-center { content: none; }
+}
+section[role="cover"]{ page: cover; }
+body{
+  max-width: var(--page-content-width);
+  margin-left: auto;
+  margin-right: auto;
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  color: var(--color-text);
+}
+p{
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--color-text);
+  text-align: justify;
+  text-indent: 2em;
+  margin: 0 0 var(--spacing-paragraph) 0;
+}
+h1{
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  color: var(--color-head-text);
+  background-color: var(--color-head-bg);
+  text-align: left;
+  text-indent: 0;
+  padding: 5pt 8pt;
+  margin: var(--spacing-section) 0 0.55em 0;
+}
+h2{
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  text-align: left;
+  text-indent: 0;
+  margin: 1.0em 0 0.3em 0;
+}
+table{
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.25em 0 0.7em 0;
+}
+td, th{
+  font-family: var(--ff-body);
+  font-size: var(--fs-cell);
+  color: var(--color-text);
+  border: 0.75pt solid var(--color-border);
+  padding: 3pt 6pt;
+  vertical-align: top;
+  text-align: left;
+  text-indent: 0;
+  line-height: 1.5;
+}
+th{
+  font-family: var(--ff-heading);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  background-color: var(--color-label-bg);
+}
+td.lbl, th.lbl{
+  font-family: var(--ff-heading);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  background-color: var(--color-label-bg);
+  width: 17%;
+}
+ul, ol{
+  margin: 0.15em 0 0.65em 0;
+  padding-left: 1.5em;
+}
+li{
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  color: var(--color-text);
+  line-height: 1.55;
+  text-align: justify;
+  margin-bottom: 0.1em;
+}
+</style>
+</head>
+<body>
+
+<section role="cover">
+  <p style="text-align:center;text-indent:0;font-family:var(--ff-heading);font-size:var(--fs-cover-meta);color:var(--color-muted);margin-top:3.6cm;">面试官现场用册 · 内部资料</p>
+  <p style="text-align:center;text-indent:0;font-family:var(--ff-heading);font-size:var(--fs-cover-title);font-weight:var(--fw-bold);color:var(--color-primary);line-height:1.35;margin-top:0.5cm;">中级 Java 程序员<br>面试提问手册</p>
+  <p style="text-align:center;text-indent:0;font-family:var(--ff-heading);font-size:var(--fs-cover-sub);color:var(--color-muted);margin-top:0.9cm;">面向 3–5 年经验候选人｜Java 基础 · 集合 · 并发 · Spring 生态</p>
+  <p style="text-align:center;text-indent:0;font-family:var(--ff-heading);font-size:var(--fs-cover-sub);color:var(--color-muted);margin-top:0.2cm;">另含数据库与缓存、项目深挖话术、评分表</p>
+  <p style="text-align:center;text-indent:0;font-family:var(--ff-body);font-size:var(--fs-cover-meta);color:var(--color-muted);margin-top:6.6cm;">29 道主问题 · 5 条项目追问主线 · 单场约 60 分钟</p>
+  <p style="text-align:center;text-indent:0;font-family:var(--ff-body);font-size:var(--fs-cover-meta);color:var(--color-muted);margin-top:0.2cm;">2026 年 12 月</p>
+</section>
+
+<section role="body" data-page-restart="1">
+
+<h1>第一章 面试流程脚本</h1>
+
+<p>这份文档按"能直接念"的标准写：每道题给出考察点、参考回答要点、一句追问和判断口径。Java 与 Spring 共 20 道题占主体，数据库与缓存 4 道作为补充。你不需要记住所有答案，只需要在候选人答完后对照"判断"一行决定给几分。</p>
+
+<h2>一、60 分钟怎么分配</h2>
+<table>
+  <thead>
+    <tr><th class="lbl">环节</th><th>时长</th><th>目的</th><th>要点</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="lbl">开场与自我介绍</td><td>5 分钟</td><td>降压力、核对简历时间线</td><td>让候选人讲 2 分钟，不打断</td></tr>
+    <tr><td class="lbl">项目深挖</td><td>15 分钟</td><td>判断"真做过"还是"参与过"</td><td>见第八章，全场权重最高的一段</td></tr>
+    <tr><td class="lbl">Java 语言基础</td><td>8 分钟</td><td>看基本功扎不扎实</td><td>第二章，挑 3 道</td></tr>
+    <tr><td class="lbl">集合</td><td>5 分钟</td><td>数据结构理解与源码经验</td><td>第三章，ArrayList 与 HashMap 必问</td></tr>
+    <tr><td class="lbl">并发</td><td>4 分钟</td><td>是否有线上并发问题的处理经验</td><td>第四章，挑 2 道</td></tr>
+    <tr><td class="lbl">Spring / Spring Boot</td><td>13 分钟</td><td>能不能看懂框架、改得动框架</td><td>第五、六章，按顺序问，不必问完</td></tr>
+    <tr><td class="lbl">数据库与缓存</td><td>5 分钟</td><td>工程能力、线上经验</td><td>第七章，挑 2 道</td></tr>
+    <tr><td class="lbl">反问与收尾</td><td>5 分钟</td><td>判断动机、给候选人体验</td><td>别省这 5 分钟，很多人最后就靠它决定来不来</td></tr>
+  </tbody>
+</table>
+
+<p>时间不够时的裁剪顺序：先砍并发和缓存，再砍 Java 基础里偏冷门的题（泛型擦除、自动装箱）；集合和 Spring 原理不能省，这两块分别对应"基础扎不扎实"和"能不能改框架代码"，是最能拉开差距的地方。</p>
+
+<h2>二、开场话术</h2>
+
+<p style="border-left:3pt solid var(--color-primary);background-color:var(--color-label-bg);padding:6pt 8pt;">&nbsp;&nbsp;"今天大概聊 50 分钟。前半段想请你讲讲最近做的项目，后半段会问一些 Java 基础、Spring 和数据库的题。答不上来没关系，我更关心你的思路，卡住了直接说不会就行，我们换下一个。"</p>
+
+<p>这段话的作用不是客套。明确告诉对方"可以说不懂"，后面才能观察到真实的能力边界；否则候选人会硬编，你花二十分钟也只能得到一堆术语。</p>
+
+<h2>三、追问节奏的四条纪律</h2>
+
+<ul>
+  <li>每题三层就够：先问开放版本，答完问"为什么这么设计"，最后问"换个场景会怎样"。问到第四层只会把时间耗在单点上。</li>
+  <li>背答案的特征是语速快、术语密、但没有取舍。听到"因为 Spring 官方推荐"这类回答，立刻追问"不这么做会出什么问题"。</li>
+  <li>同一知识点最多换两个角度问，两次都空就记为不会，直接转下一题，别在一个人身上反复验证自己的判断。</li>
+  <li>记录只写关键词加结论，例如"三级缓存：知道有三级，说不清为何要三级"，不要现场写长句，会漏听。</li>
+</ul>
+
+<h1>第二章 Java 语言基础</h1>
+
+<h2>Q1｜String 为什么设计成不可变？String、StringBuilder、StringBuffer 怎么选？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>不可变性 · 常量池 · 拼接性能</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>String 类本身是 final，内部的字符数组也是 final（JDK 9 起改为 byte 数组加编码标记）。不可变带来三个直接好处：可以安全共享并缓存 hash 值，天然线程安全，能放进字符串常量池复用。代价是每次拼接都产生新对象，循环里用加号拼字符串会生成大量临时对象。单线程拼接用 StringBuilder，多线程才考虑 StringBuffer（方法带 synchronized），但实际项目里更常见的做法是每个线程各用自己的 StringBuilder。</td></tr>
+    <tr><td class="lbl">追问</td><td>String s = "a" + "b" 编译之后是什么？</td></tr>
+    <tr><td class="lbl">判断</td><td>能串起"不可变 → 可缓存 hash → 适合当 HashMap 的 key"这条链的算扎实；只会背"因为被 final 修饰"的，理解停在表面。能答出编译期已优化成常量 "ab" 的是加分。</td></tr>
+  </tbody>
+</table>
+
+<h2>Q2｜接口和抽象类怎么选？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>面向对象设计 · 契约与模板</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>接口是能力约定，可以多实现，Java 8 后能写 default 和 static 方法，成员变量默认是 public static final；抽象类是模板，只能单继承，可以有构造器、成员变量和已实现的方法。选择标准是：描述"是什么"用抽象类，描述"能做什么"用接口；需要复用代码和保存状态用抽象类，需要跨不相关的类定义契约、或者要多继承能力就用接口。</td></tr>
+    <tr><td class="lbl">追问</td><td>Java 8 加 default 方法是为了解决什么问题？</td></tr>
+    <tr><td class="lbl">判断</td><td>能给出"模板方法用抽象类、策略用接口"这类具体判断的，设计感在线；只说"抽象类单继承、接口多实现"的，是背定义。</td></tr>
+  </tbody>
+</table>
+
+<h2>Q3｜重载和重写的区别？只靠返回值类型不同算重载吗？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>编译期绑定与运行期绑定</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>重载是同一个类里方法名相同、参数列表不同，编译期就确定调用哪个版本；重写是子类覆盖父类方法，要求方法签名相同、返回值可以协变、访问权限不能更小、不能抛更宽的检查异常，运行期动态绑定。只改返回值类型不构成重载，编译直接报错。另外静态方法不能被重写，子类写同名方法只是隐藏。</td></tr>
+    <tr><td class="lbl">追问</td><td>为什么重载不能只靠返回值区分？</td></tr>
+    <tr><td class="lbl">判断</td><td>能说清"重载看编译期、重写看运行期"的，基础过关；能补充"调用时编译器只看方法名和参数"的，理解更深。</td></tr>
+  </tbody>
+</table>
+
+<h2>Q4｜泛型擦除是什么？会带来哪些坑？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>泛型实现机制 · 类型安全边界</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>Java 泛型是编译期特性，编译完成后类型参数被擦成 Object 或它的上界，所以 List&lt;String&gt; 和 List&lt;Integer&gt; 在运行时是同一个类，拿不到真实类型参数。由此带来几个坑：不能直接 new T()、不能 new T[]、不能用 instanceof 判断带泛型的类型、静态成员不能使用类型参数。同时反射可以绕过编译检查塞进错误类型，很多序列化框架正是这么干的。</td></tr>
+    <tr><td class="lbl">追问</td><td>既然擦除了，为什么取出来还能正常用？</td></tr>
+    <tr><td class="lbl">判断</td><td>能举出"反射塞错类型、取出来才抛 ClassCastException"这种具体现象的，是真踩过；能说出编译器在取值处插入了强制转换的，是加分。</td></tr>
+  </tbody>
+</table>
+
+<h2>Q5｜异常体系是怎样的？受检异常和非受检异常分别怎么用？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>异常分类 · 设计习惯</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>Throwable 下面分两支：Error（OutOfMemoryError、StackOverflowError，程序不该也无法捕获）和 Exception。Exception 里 RuntimeException 及其子类是非受检异常（空指针、数组越界、类型转换），其余是受检异常（IOException、SQLException）。受检异常强制调用方处理，适合可恢复的外部依赖错误；非受检异常代表编程错误，一般不捕获而是修代码。</td></tr>
+    <tr><td class="lbl">追问</td><td>finally 里写 return 会发生什么？</td></tr>
+    <tr><td class="lbl">判断</td><td>能说出"会覆盖 try 里的返回值、还会吞掉异常"的，说明踩过；能补充"不要用异常做流程控制"的，工程习惯过关。</td></tr>
+  </tbody>
+</table>
+
+<h2>Q6｜自动装箱拆箱有什么坑？Integer 的缓存范围是多少？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>包装类 · 缓存 · 空指针</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>Integer 内部有 IntegerCache，默认缓存 -128 到 127，这个范围内 valueOf 直接返回缓存对象，超出就新建。所以两个值都是 127 时用 == 比较为 true，换成 128 就是 false，比较包装类必须用 equals。另一个常见坑是 Integer 为 null 时参与运算会自动拆箱，直接空指针；三目运算符两边一个是包装类一个是基本类型时也会触发拆箱。</td></tr>
+    <tr><td class="lbl">追问</td><td>这个缓存范围能改吗？线上有场景需要改吗？</td></tr>
+    <tr><td class="lbl">判断</td><td>能完整说出 127 与 128 那个例子的，基础扎实；只知道"装箱有缓存"却说不出范围的，印象分打折。知道 -XX:AutoBoxCacheMax 的属明显加分。</td></tr>
+  </tbody>
+</table>
+
+<h1>第三章 集合</h1>
+
+<h2>Q7｜ArrayList 和 LinkedList 有什么区别？实际项目里怎么选？</h2>
+<table>
+  <thead>
+    <tr><th class="lbl">对比维度</th><th>ArrayList</th><th>LinkedList</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="lbl">底层结构</td><td>动态数组（Object[]）</td><td>双向链表（Node 存前后指针）</td></tr>
+    <tr><td class="lbl">随机访问 get(i)</td><td>O(1)，直接下标寻址</td><td>O(n)，从头部或尾部遍历</td></tr>
+    <tr><td class="lbl">头部插入删除</td><td>O(n)，要整体搬移元素</td><td>O(1)，改两个指针</td></tr>
+    <tr><td class="lbl">尾部插入</td><td>均摊 O(1)，扩容那次是 O(n)</td><td>O(1)</td></tr>
+    <tr><td class="lbl">中间插入</td><td>O(n)，搬移元素</td><td>O(n)，找到位置本身就要遍历</td></tr>
+    <tr><td class="lbl">扩容</td><td>1.5 倍扩容并数组拷贝</td><td>不需要扩容</td></tr>
+    <tr><td class="lbl">内存占用</td><td>连续内存，有预留空位</td><td>每个节点多两个引用，碎片多</td></tr>
+    <tr><td class="lbl">CPU 缓存友好性</td><td>好，连续访问命中率高</td><td>差，节点分散在堆上</td></tr>
+  </tbody>
+</table>
+
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>数据结构选型 · 复杂度 · 真实场景</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>理论上 LinkedList 头尾操作更快，但实际几乎总是 ArrayList 更快：一是数组内存连续、CPU 缓存命中率高，二是 LinkedList 每个元素都要额外对象头和两个引用，遍历时的指针跳转代价远超想象。真实项目里的选型是：普通列表用 ArrayList，需要队列或栈用 ArrayDeque（比 LinkedList 快），读多写少且要线程安全用 CopyOnWriteArrayList。</td></tr>
+    <tr><td class="lbl">追问</td><td>Arrays.asList 返回的 List 能 add 吗？subList 有什么坑？</td></tr>
+    <tr><td class="lbl">判断</td><td>只会背"数组与链表、查询快慢"的属教科书答案；能说出"实际场景 ArrayList 几乎总是更快"的，是真写过或压测过。能答出 asList 返回固定长度内部类、subList 是视图会互相影响的是加分。</td></tr>
+  </tbody>
+</table>
+
+<h2>Q8｜HashMap 在 JDK 1.8 里 put 一个键值对，完整流程是什么？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>底层结构 · 扩容机制 · 树化条件</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>对 key 的 hashCode 做扰动（高 16 位异或低 16 位），用 (n-1)&amp;hash 定位桶；桶为空直接放，非空则比较 hash 与 equals，相同则覆盖，不同则尾插链表；链表长度 ≥8 且数组容量 ≥64 才转红黑树，容量不足时先扩容；size 超过容量 ×0.75 时扩容一倍，按 hash 高位拆成 lo/hi 两条链搬迁，不像 1.7 那样重新计算并可能成环。</td></tr>
+    <tr><td class="lbl">追问</td><td>为什么负载因子是 0.75？1.7 的头插为什么会死循环？</td></tr>
+    <tr><td class="lbl">判断</td><td>能讲清"树化要同时满足链表长度和数组容量"算读过源码；只说"数组 + 链表 + 红黑树"、说不出扩容触发条件的，是背的。</td></tr>
+  </tbody>
+</table>
+
+<h2>Q9｜HashMap、Hashtable、ConcurrentHashMap 有什么区别？1.8 的 ConcurrentHashMap 怎么保证线程安全？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>并发容器 · 锁粒度演进</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>HashMap 非线程安全、允许 null 键值；Hashtable 整个方法加 synchronized，性能差，已不推荐使用；ConcurrentHashMap 在 1.7 用 Segment 分段锁，1.8 改成 CAS 加 synchronized 锁单个桶（锁链表头节点或树根），锁粒度细到桶级别。计数用 baseCount 加 CounterCell 分散热点，读操作基本无锁，靠 Node 的 val 和 next 用 volatile 保证可见性。</td></tr>
+    <tr><td class="lbl">追问</td><td>ConcurrentHashMap 为什么不允许 null 键和 null 值？</td></tr>
+    <tr><td class="lbl">判断</td><td>能说出"1.8 锁的是桶而不是段"的，说明真看过版本差异；只背"分段锁"的，知识停在 1.7。能答出 null 会让并发下"没有"与"值为空"无法区分的是高分。</td></tr>
+  </tbody>
+</table>
+
+<h2>Q10｜== 和 equals 的区别？重写 equals 为什么必须重写 hashCode？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>Object 契约 · 集合中的正确性</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>== 比较引用（基本类型比值），equals 默认也是引用比较，重写后比内容。契约是"equals 相等则 hashCode 必须相等"，反之不成立。只重写 equals 不重写 hashCode，对象存进 HashMap / HashSet 会落到不同桶，出现存进去取不出来、去重失效。</td></tr>
+    <tr><td class="lbl">追问</td><td>用 Lombok 的 @Data 生成 equals 有什么坑？</td></tr>
+    <tr><td class="lbl">判断</td><td>能举出"HashSet 放两个内容相同的对象、size 变成 2"这种具体现象，说明真踩过；只说"这是规范要求"的，理解停在表面。</td></tr>
+  </tbody>
+</table>
+
+<h1>第四章 Java 并发</h1>
+
+<h2>Q11｜synchronized 和 volatile 有什么区别？synchronized 的锁升级过程是怎样的？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>内存语义 · 锁优化</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>volatile 只保证可见性和有序性（禁止指令重排），不保证原子性，适合做状态标志位和双重检查锁的单例；synchronized 三性都保证，还额外保证互斥。锁升级路径是无锁、偏向锁、轻量级锁（CAS 自旋）、重量级锁（操作系统互斥量），目的是让无竞争和低竞争场景尽量不进入内核态。</td></tr>
+    <tr><td class="lbl">追问</td><td>双重检查锁的单例，实例字段为什么必须加 volatile？</td></tr>
+    <tr><td class="lbl">判断</td><td>能写出双重检查单例并解释 volatile 是在防止"分配内存、初始化、赋值引用"被重排的，并发基础过关；只会背"volatile 不保证原子性"的，理解停在结论。</td></tr>
+  </tbody>
+</table>
+
+<h2>Q12｜线程池七个参数分别是什么？你们线上怎么配？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>参数含义 · 提交顺序 · 线上实践</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>corePoolSize、maximumPoolSize、keepAliveTime、unit、workQueue、threadFactory、handler。提交顺序是：核心线程未满就建线程，满了入队列，队列满再扩到最大线程，仍满则走拒绝策略，很多人把"先扩容"和"先入队"记反。拒绝策略四种：Abort 抛异常、CallerRuns 由调用线程执行、Discard 静默丢弃、DiscardOldest 丢最老的。线上必须自定义 threadFactory 起名字，否则 jstack 里全是 pool-1-thread。</td></tr>
+    <tr><td class="lbl">追问</td><td>为什么阿里规约禁止用 Executors 创建线程池？</td></tr>
+    <tr><td class="lbl">判断</td><td>能答出 FixedThreadPool 用无界队列导致 maximumPoolSize 失效、有 OOM 风险，并说得出自己项目的队列容量和拒绝策略，算过关。</td></tr>
+  </tbody>
+</table>
+
+<h2>Q13｜ThreadLocal 的原理是什么？为什么会内存泄漏？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>ThreadLocalMap · 弱引用 · 线程复用</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>每个 Thread 内部持有一个 ThreadLocalMap，key 是 ThreadLocal 的弱引用，value 是强引用。ThreadLocal 对象被回收后 key 变成 null，但 value 仍被 Entry 强引用，线程池里的线程长期存活，这些 value 就一直得不到释放。所以规范写法是 try-finally 里调用 remove()。ThreadLocal 最常见的用途是用户上下文、租户信息、链路追踪 ID 的透传。</td></tr>
+    <tr><td class="lbl">追问</td><td>既然会泄漏，为什么 key 还要设计成弱引用？</td></tr>
+    <tr><td class="lbl">判断</td><td>能说清"key 弱引用、value 强引用、线程复用导致堆积"这条链的是真懂；只说"用完要 remove 否则泄漏"的，是背的。</td></tr>
+  </tbody>
+</table>
+
+<h2>Q14｜死锁的四个必要条件是什么？线上发生死锁怎么排查？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>并发问题定位 · 实战经验</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>互斥、持有并等待、不可剥夺、循环等待，破坏任意一个就能避免，工程上最常用的是固定加锁顺序。排查用 jstack，它会直接打印 Found one Java-level deadlock 并列出线程各自持有和等待的锁；也可以用 jconsole 或 Arthas 的 thread -b 快速定位阻塞线程。生产上还会配合线程栈 dump 和 CPU 火焰图分析。</td></tr>
+    <tr><td class="lbl">追问</td><td>你们项目里加锁有什么规范？</td></tr>
+    <tr><td class="lbl">判断</td><td>能说出 jstack 输出长什么样、能讲一次真实死锁的定位过程，是明显加分；只知道四个条件、没排查过的，说明只有理论。</td></tr>
+  </tbody>
+</table>
+
+<h1>第五章 Spring 核心原理</h1>
+
+<h2>Q15｜一个 Bean 从创建到销毁，经历了哪些阶段？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>容器启动过程 · 扩展点顺序</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>实例化（构造）→ 属性填充（依赖注入）→ Aware 回调（BeanNameAware / BeanFactoryAware / ApplicationContextAware）→ BeanPostProcessor 前置处理 → @PostConstruct → InitializingBean#afterPropertiesSet → 自定义 init-method → BeanPostProcessor 后置处理（AOP 代理在这一步生成）→ 使用 → @PreDestroy → DisposableBean#destroy → destroy-method。</td></tr>
+    <tr><td class="lbl">追问</td><td>AOP 代理是在哪一步创建的？为什么 @PostConstruct 里拿到的是原始对象？</td></tr>
+    <tr><td class="lbl">判断</td><td>能点出"代理在 afterInitialization 生成、所以早于它的回调拿不到代理"，说明真看过源码；只按顺序背一串接口名的，是背的。</td></tr>
+  </tbody>
+</table>
+
+<h2>Q16｜Spring 用三级缓存解决循环依赖，为什么需要三级而不是两级？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>循环依赖 · 缓存的真实目的</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>三级分别是 singletonObjects（成品）、earlySingletonObjects（半成品）、singletonFactories（ObjectFactory）。A 依赖 B、B 依赖 A 时，A 实例化后先把工厂放进三级缓存；B 创建时通过工厂拿到 A 的早期引用（需要代理时在这里提前生成）并放入二级缓存；B 完成后 A 继续填充属性。两级也能解普通循环依赖，第三级的意义是把"要不要提前生成代理"延迟到真的发生循环时才决定，避免所有 Bean 都白白提前代理。</td></tr>
+    <tr><td class="lbl">追问</td><td>构造器注入的循环依赖能解决吗？为什么？</td></tr>
+    <tr><td class="lbl">判断</td><td>能说出"第三级是为了延迟代理生成"的是高分；只会说"三级缓存解决循环依赖"的，是背结论。答不出构造器注入为什么失败（实例化都没完成、没有工厂可放）要扣分。</td></tr>
+  </tbody>
+</table>
+
+<h2>Q17｜Spring AOP 的底层实现是什么？为什么同类方法互相调用时事务不生效？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>代理机制 · 失效根因</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>Spring AOP 是运行期代理：目标类有接口默认用 JDK 动态代理（Proxy 加 InvocationHandler），没有接口用 CGLIB 生成子类；Spring Boot 2.x 起默认 proxyTargetClass=true，统一走 CGLIB。同类内部 this.method() 是原始对象在调用，不经过代理，所以 @Transactional、@Async、@Cacheable 全部失效。解法是注入自身、AopContext.currentProxy()，或者把方法拆到另一个 Bean。</td></tr>
+    <tr><td class="lbl">追问</td><td>@Async 自调用失效和 @Transactional 是同一个原因吗？</td></tr>
+    <tr><td class="lbl">判断</td><td>能一句话点出"调用没经过代理对象"的，比背七八条失效场景更有价值。</td></tr>
+  </tbody>
+</table>
+
+<h2>Q18｜@Transactional 在哪些情况下会失效？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>边界条件 · 踩坑经验</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>① 同类自调用；② 方法不是 public（基于接口的代理对非 public 直接不生效）；③ 异常被自己 catch 掉了；④ 抛的是检查异常且没配 rollbackFor；⑤ 在子线程里执行，事务绑定在当前线程；⑥ 类没被 Spring 管理；⑦ 表引擎不支持事务（如 MyISAM）。</td></tr>
+    <tr><td class="lbl">追问</td><td>为什么默认只对 RuntimeException 回滚？</td></tr>
+    <tr><td class="lbl">判断</td><td>能主动提"团队规范统一写 rollbackFor = Exception.class"的，说明有生产经验；只知道自调用一种的，经验偏薄。</td></tr>
+  </tbody>
+</table>
+
+<h2>Q19｜事务传播行为里 REQUIRED、REQUIRES_NEW、NESTED 有什么区别？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>嵌套事务语义 · 场景选择</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>REQUIRED 是默认值，有事务就加入、没有就新建；REQUIRES_NEW 挂起外层事务、自己独立提交，外层回滚不影响它；NESTED 用 savepoint 实现，内层可单独回滚，但外层回滚会连带回滚。典型场景：主流程失败必须回滚，但操作日志必须留下，日志方法就该用 REQUIRES_NEW。</td></tr>
+    <tr><td class="lbl">追问</td><td>REQUIRES_NEW 用多了会有什么问题？</td></tr>
+    <tr><td class="lbl">判断</td><td>能给出"日志必须留痕"这类具体场景的是真用过；能补充"同时持有两个连接、高并发下容易打满连接池"的，是加分项。</td></tr>
+  </tbody>
+</table>
+
+<h2>Q20｜Spring 的单例 Bean 是线程安全的吗？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>对"单例"的误解 · 状态管理</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>单例只保证容器里只有一个实例，不保证线程安全。Controller / Service 通常是无状态的（没有可变成员变量），所以默认安全；一旦有人把成员变量当缓存用，立刻出并发问题。需要状态时用 ThreadLocal、方法内局部变量或加锁。改成 prototype 并不是解决线程安全的正确手段。</td></tr>
+    <tr><td class="lbl">追问</td><td>ThreadLocal 在 Tomcat 线程池里要注意什么？</td></tr>
+    <tr><td class="lbl">判断</td><td>能分清"Bean 单例"与"对象状态"两件事的，基础扎实；认为"Spring 的 Bean 天生线程安全"的，是明显误解。</td></tr>
+  </tbody>
+</table>
+
+<h1>第六章 Spring Boot</h1>
+
+<h2>Q21｜Spring Boot 自动装配的原理是什么？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>Boot 核心机制 · 条件装配</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>@SpringBootApplication 等于 @SpringBootConfiguration 加 @EnableAutoConfiguration 加 @ComponentScan。@EnableAutoConfiguration 通过 @Import(AutoConfigurationImportSelector) 读取 META-INF/spring.factories（2.7 起改为 AutoConfiguration.imports），拿到一批自动配置类；这些类并不是全生效，还要过 @ConditionalOnClass、@ConditionalOnMissingBean、@ConditionalOnProperty 等条件，满足的才注册成 Bean。</td></tr>
+    <tr><td class="lbl">追问</td><td>自己定义的 Bean 怎么覆盖自动配置的 Bean？</td></tr>
+    <tr><td class="lbl">判断</td><td>能说清"先全量加载配置类、再靠条件过滤"这条主线的，是真理解；只会说"读取 spring.factories"的，停在表面。</td></tr>
+  </tbody>
+</table>
+
+<h2>Q22｜如果让你写一个自定义 starter，你会怎么做？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>工程化能力 · 依赖治理</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>拆两个模块：xxx-spring-boot-autoconfigure 放自动配置类和 @ConfigurationProperties 配置项，xxx-spring-boot-starter 只做依赖聚合、基本没有代码；autoconfigure 模块里用 AutoConfiguration.imports 声明配置类；配置类上加 @ConditionalOnMissingBean，让使用方可以自己定义覆盖。命名规范是官方的叫 spring-boot-starter-xxx，第三方的叫 xxx-spring-boot-starter。</td></tr>
+    <tr><td class="lbl">追问</td><td>怎么让 starter 的配置项在 IDE 里有提示？</td></tr>
+    <tr><td class="lbl">判断</td><td>说不清"为什么拆两个模块"的，多半只是用过没做过；能提到配置处理器生成元数据的，是明显加分。</td></tr>
+  </tbody>
+</table>
+
+<h2>Q23｜SpringApplication.run 这一行代码背后发生了什么？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>启动主链路 · 与 Spring 的关系</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>准备 Environment（加载配置文件、激活 profile）→ 打印 Banner → 创建 ApplicationContext（Web 应用是 AnnotationConfigServletWebServerApplicationContext）→ prepareContext（执行 Initializer、注册主配置类）→ refreshContext，也就是 Spring 的 refresh，完成 BeanFactory 初始化、Bean 实例化和内嵌容器启动 → afterRefresh → 执行 ApplicationRunner 或 CommandLineRunner → 发布 ready 事件。</td></tr>
+    <tr><td class="lbl">追问</td><td>内嵌 Tomcat 是在 refresh 的哪一步起来的？</td></tr>
+    <tr><td class="lbl">判断</td><td>能说出"Boot 只是包装了 Spring 的 refresh"的，说明没被 Boot 的魔法吓住；能答出 onRefresh 的，是真读过。</td></tr>
+  </tbody>
+</table>
+
+<h2>Q24｜Spring Boot 的配置加载优先级是怎样的？多环境怎么管？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>配置来源 · 覆盖规则</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>优先级从高到低依次是：命令行参数、Java 系统属性、操作系统环境变量、jar 包外的 application-{profile}.yml、jar 包内的 application-{profile}.yml、jar 包外的 application.yml、jar 包内的 application.yml、@PropertySource、代码里的默认值。规律是"外部优先于内部、具体优先于通用"。多环境用 spring.profiles.active 激活，启动时可以用 --spring.profiles.active=prod 覆盖。</td></tr>
+    <tr><td class="lbl">追问</td><td>配置中心的配置为什么能覆盖本地文件？</td></tr>
+    <tr><td class="lbl">判断</td><td>能总结出规律而不是硬背顺序的，说明理解到位；配置中心从来没接触过的，可以降低这块权重。</td></tr>
+  </tbody>
+</table>
+
+<h2>Q25｜@Configuration 类里，@Bean 方法互相调用为什么拿到的是同一个实例？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>Boot 底层细节 · CGLIB 增强</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>@Configuration 默认 proxyBeanMethods=true，Spring 用 CGLIB 生成配置类的子类并重写 @Bean 方法：第一次调用走容器创建 Bean，之后直接返回容器里的单例，所以拿到的是同一个对象。如果设成 proxyBeanMethods=false（Lite 模式），方法之间互调就是普通 Java 调用，会 new 出新实例，可能引发重复初始化。@Component 里的 @Bean 本来就是 Lite 模式。</td></tr>
+    <tr><td class="lbl">追问</td><td>那 Lite 模式有什么好处，为什么 Boot 2.x 开始很多自动配置类用它？</td></tr>
+    <tr><td class="lbl">判断</td><td>这题能答出来的人不多，答出来是明显加分；答不出也不该直接否决，但要看看前面 Q17 的代理理解是否到位。</td></tr>
+  </tbody>
+</table>
+
+<h1>第七章 数据库与缓存</h1>
+
+<h2>Q26｜联合索引的最左前缀是什么？哪些情况会导致索引失效？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>索引原理 · SQL 调优基本功</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>联合索引 (a,b,c) 必须先用到 a 才能用 b、c，中间断了后面就失效。常见失效场景：字段上做函数或运算、隐式类型转换（varchar 列传数字）、前导模糊 like '%x'、or 两侧有一侧没索引、范围查询之后的列失效、字符集不一致的 join。</td></tr>
+    <tr><td class="lbl">追问</td><td>explain 你最关注哪几列？</td></tr>
+    <tr><td class="lbl">判断</td><td>能主动说"先 explain 验证而不是猜"的，习惯比知识更重要；能说出 type、key、rows 和 Extra 里 Using filesort / Using temporary 的含义，算过关。</td></tr>
+  </tbody>
+</table>
+
+<h2>Q27｜MySQL 的 MVCC 是怎么实现的？RR 和 RC 差在哪？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>事务原理 · 隔离级别</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>InnoDB 靠 undo log 加行上的隐藏字段（trx_id、roll_pointer）加 ReadView 实现。RC 每次快照读都重新生成 ReadView，所以能看到别人已提交的新数据；RR 只在事务第一次快照读时生成，之后一直复用，所以同一事务内多次查询结果一致。RR 下 MVCC 解决了大部分幻读，但当前读仍然要靠间隙锁。</td></tr>
+    <tr><td class="lbl">追问</td><td>快照读和当前读的区别是什么？</td></tr>
+    <tr><td class="lbl">判断</td><td>能把"快照读 / 当前读"分开讲清楚的，是真懂；只会背"MVCC 靠版本链"却说不出 ReadView 生成时机的，理解不完整。</td></tr>
+  </tbody>
+</table>
+
+<h2>Q28｜缓存穿透、击穿、雪崩分别是什么，怎么解决？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>Redis 实战 · 方案取舍</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>穿透是查根本不存在的数据，每次都打到库，解法是缓存空值（设短过期）或布隆过滤器；击穿是单个热点 key 过期瞬间大量请求涌向库，解法是互斥锁重建或逻辑过期；雪崩是大量 key 同时过期或 Redis 整个挂掉，解法是过期时间加随机、多级缓存、集群高可用加降级。</td></tr>
+    <tr><td class="lbl">追问</td><td>布隆过滤器有什么缺点？</td></tr>
+    <tr><td class="lbl">判断</td><td>三个概念能分清、能对上具体解法的及格；只会背名词、问一句"你们用的是哪个"就卡住的，直接扣分。</td></tr>
+  </tbody>
+</table>
+
+<h2>Q29｜缓存和数据库的一致性怎么保证？先删缓存还是先更新库？</h2>
+<table>
+  <thead><tr><th class="lbl">考察点</th><th>一致性方案 · 工程取舍</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">参考回答</td><td>主流是 Cache Aside：读时先读缓存、没有则读库并回填；写时先更新数据库、再删除缓存，注意是删除不是更新。先删缓存再更新库在并发下更容易脏：缓存刚删掉、库还没更新，另一个读请求就把旧值回填了。删除失败用消息队列或 binlog 补偿重试；极端要求强一致的场景就不该用缓存。</td></tr>
+    <tr><td class="lbl">追问</td><td>为什么是删除缓存，而不是更新缓存？</td></tr>
+    <tr><td class="lbl">判断</td><td>能说出"没有绝对一致，只有最终一致加兜底"的，认知到位；认为"加个分布式锁就万无一失"的，要追问代价。</td></tr>
+  </tbody>
+</table>
+
+<h1>第八章 项目追问怎么问</h1>
+
+<p>原理题只能验证知识，项目才能验证能力。这一段的目标不是听他讲完，而是找出"他说的和他做的是不是一回事"。先让候选人用三分钟讲一个他主导的项目：背景一句话、你的角色一句话、结果带数字一句话。然后按下面这张表挑着追问。</p>
+
+<table>
+  <thead>
+    <tr><th class="lbl">他这样说</th><th>你这样追问</th><th>想验证什么</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="lbl">"这个模块是我负责的"</td><td>模块多大？几张核心表、多少个接口、日请求量大概多少？</td><td>是不是真的 owner，还是只写了其中两个接口</td></tr>
+    <tr><td class="lbl">"用了 Redis 做缓存"</td><td>缓存的是什么数据？key 怎么设计的？过期时间怎么定？更新策略是什么？</td><td>会"用"还是会"设计"，后者才有价值</td></tr>
+    <tr><td class="lbl">"做过性能优化"</td><td>优化前多少、优化后多少？怎么压测的？瓶颈是怎么定位的？</td><td>有没有量化能力，还是把别人的成果算成自己的</td></tr>
+    <tr><td class="lbl">"用 MQ 做了异步解耦"</td><td>为什么这里必须异步？消息丢了怎么办？重复消费怎么保证幂等？</td><td>知不知道引入中间件要付的代价</td></tr>
+    <tr><td class="lbl">"线上出过一次故障"</td><td>怎么发现的？定位过程是什么？根因是什么？之后做了什么改进？</td><td>排障方法论，这是中级和初级最大的分水岭</td></tr>
+  </tbody>
+</table>
+
+<p>如果候选人主动提到踩坑和返工，一定要让他讲完整，这是最真实的能力信号；如果全程都是"很顺利、没什么问题"，通常是记忆已经被美化，或者他本来就只在外围。</p>
+
+<p>另外五条主线，任何一个项目都值得问一遍：数据量级有多大、最难的技术点是什么、哪些是你做的哪些是别人做的、如果重做你会改哪里、这套方案现在有什么已知的问题。最后一条最能筛人，答不出"已知问题"的，说明上线之后就没再管过。</p>
+
+<p style="border-left:3pt solid var(--color-warn-line);background-color:var(--color-warn-bg);padding:6pt 8pt;">&nbsp;&nbsp;一个实用判据：如果 15 分钟里他讲不出一个具体数字（QPS、表数据量、响应时间、故障持续时长），基本可以判定这个项目他是"参与"而不是"负责"。</p>
+
+<h1>第九章 评分与决策</h1>
+
+<table>
+  <thead>
+    <tr><th class="lbl">维度</th><th>权重</th><th>5 分</th><th>3 分</th><th>1 分</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="lbl">Java 基础与集合</td><td>20%</td><td>能自己推导结论，讲得出源码层面的原因</td><td>常见题能答，深问就空</td><td>概念混淆，只会背定义</td></tr>
+    <tr><td class="lbl">并发与问题定位</td><td>10%</td><td>有真实的死锁、线程池、OOM 排查经历</td><td>知道原理，没独立排查过</td><td>只知道名词</td></tr>
+    <tr><td class="lbl">Spring / Boot 原理</td><td>25%</td><td>能讲清代理、生命周期、循环依赖的因果</td><td>知道结论，说不清原因</td><td>只会用注解，不知道背后发生什么</td></tr>
+    <tr><td class="lbl">数据库与缓存</td><td>15%</td><td>能给出方案并说清代价与兜底</td><td>会用，谈不上取舍</td><td>只会写简单 SQL</td></tr>
+    <tr><td class="lbl">项目深度</td><td>20%</td><td>能说清取舍、量级和已知问题</td><td>能讲清做了什么</td><td>说不清自己负责的部分</td></tr>
+    <tr><td class="lbl">沟通与表达</td><td>10%</td><td>结构清晰，会先给结论</td><td>能沟通，略啰嗦</td><td>答非所问，需要反复引导</td></tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr><th class="lbl">加权总分</th><th>建议</th><th>说明</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="lbl">4.0 以上</td><td>推荐录用</td><td>可以给到中级偏上的职级，重点谈成长空间</td></tr>
+    <tr><td class="lbl">3.3 – 4.0</td><td>可以录用</td><td>中级达标，按团队缺口决定，注意补齐弱项</td></tr>
+    <tr><td class="lbl">2.6 – 3.3</td><td>待定</td><td>看是否有明显亮点（某一块接近 5 分），否则降级或再看一轮</td></tr>
+    <tr><td class="lbl">2.6 以下</td><td>不通过</td><td>不建议用"培养一下就好了"说服自己</td></tr>
+  </tbody>
+</table>
+
+<p>中级岗的核心诉求只有一句：能独立把一个需求从设计做到上线，并且线上出问题时能自己定位。原理题是验证手段，不是目的。如果一个人原理答得一般、但项目里每个故障都能讲清定位路径，这种人通常比"八股很熟、线上没碰过"的更值得要。</p>
+
+<p>面试结束后趁记忆还新，把三个问题的答案写下来：他最擅长的一块是什么、最明显的短板是什么、如果入职第一个月你打算让他做什么。三条都写不出来，说明这场面试没问到位。</p>
+
+</section>
+</body>
+</html>

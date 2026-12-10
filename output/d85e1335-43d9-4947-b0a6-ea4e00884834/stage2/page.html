@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="docx-page-size" content="A4">
+<title>Java中级开发工程师面试题集</title>
+<style>
+:root{
+  --fs-cover-title: 28pt;
+  --fs-cover-sub: 14pt;
+  --fs-cover-meta: 12pt;
+  --fs-h1: 17pt;
+  --fs-h2: 13pt;
+  --fs-body: 12pt;
+  --fs-cell: 12pt;
+  --ff-heading: "Microsoft YaHei", "微软雅黑", sans-serif;
+  --ff-body: "SimSun", "宋体", serif;
+  --fw-bold: 700;
+  --fw-normal: 400;
+  --color-text: #212121;
+  --color-primary: #212121;
+  --color-accent: #1B6B52;
+  --color-muted: #5A5A5A;
+  --color-border: #BDBDBD;
+  --color-head-bg: #EDEDED;
+  --color-cover-bg: #212121;
+  --color-cover-text: #FFFFFF;
+  --spacing-paragraph: 0.5em;
+  --spacing-section: 1.6em;
+  --page-content-width: 16.2cm;
+  --margin-page: 2.4cm;
+}
+@page{
+  margin: var(--margin-page);
+  @bottom-center { content: counter(page); }
+}
+@page cover{
+  margin: var(--margin-page);
+  @bottom-center { content: none; }
+}
+section[role="cover"]{ page: cover; }
+body{
+  max-width: var(--page-content-width);
+  margin-left: auto;
+  margin-right: auto;
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  color: var(--color-text);
+}
+p{
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--color-text);
+  text-align: justify;
+  text-indent: 2em;
+  margin: 0 0 var(--spacing-paragraph) 0;
+}
+h1{
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  text-align: left;
+  text-indent: 0;
+  line-height: 1.4;
+  border-bottom: 1.5pt solid var(--color-primary);
+  padding-bottom: 3pt;
+  margin: var(--spacing-section) 0 0.7em 0;
+}
+h2{
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  text-align: left;
+  text-indent: 0;
+  line-height: 1.45;
+  margin: 1.3em 0 0.25em 0;
+}
+p.meta{
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--color-muted);
+  text-align: justify;
+  text-indent: 0;
+  margin: 0 0 0.5em 0;
+}
+p.meta strong{
+  font-weight: var(--fw-bold);
+  color: var(--color-accent);
+}
+ul, ol{
+  margin: 0.15em 0 0.65em 0;
+}
+li{
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: var(--color-text);
+  text-align: justify;
+  margin-bottom: 0.1em;
+}
+table{
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.25em 0 0.3em 0;
+}
+caption{
+  font-family: var(--ff-heading);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  text-align: center;
+  caption-side: top;
+  padding-bottom: 4pt;
+}
+th, td{
+  font-family: var(--ff-body);
+  font-size: var(--fs-cell);
+  line-height: 1.5;
+  color: var(--color-text);
+  border: 0.5pt solid var(--color-border);
+  padding: 3pt 6pt;
+  text-align: left;
+  text-indent: 0;
+  vertical-align: top;
+}
+th{
+  font-family: var(--ff-heading);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  background-color: var(--color-head-bg);
+}
+p.note{
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--color-muted);
+  text-align: center;
+  text-indent: 0;
+  margin: 0 0 0.8em 0;
+}
+p.kicker{
+  font-family: var(--ff-heading);
+  font-size: var(--fs-cover-sub);
+  font-weight: var(--fw-normal);
+  color: var(--color-accent);
+  text-align: left;
+  text-indent: 0;
+  margin: 2.4cm 0 0.6em 0;
+}
+p.cover-title{
+  font-family: var(--ff-heading);
+  font-size: var(--fs-cover-title);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  text-align: left;
+  text-indent: 0;
+  line-height: 1.35;
+  margin: 0 0 0.5em 0;
+}
+p.cover-sub{
+  font-family: var(--ff-heading);
+  font-size: var(--fs-cover-sub);
+  font-weight: var(--fw-normal);
+  color: var(--color-text);
+  text-align: left;
+  text-indent: 0;
+  margin: 0 0 0.4em 0;
+}
+p.cover-meta{
+  font-family: var(--ff-body);
+  font-size: var(--fs-cover-meta);
+  color: var(--color-muted);
+  text-align: left;
+  text-indent: 0;
+  margin: 0 0 0.2em 0;
+}
+p.cover-gap{
+  font-family: var(--ff-body);
+  font-size: var(--fs-cover-meta);
+  color: var(--color-text);
+  text-align: left;
+  text-indent: 0;
+  margin: 4.2cm 0 0 0;
+}
+p.toc-title{
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  text-align: left;
+  text-indent: 0;
+  margin: 0 0 0.8em 0;
+}
+.toc-list, .toc-list ol, .toc-list ul{ list-style: none; }
+.toc-list li{
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--color-text);
+  text-align: left;
+  margin-bottom: 0.1em;
+}
+.toc-list li a{
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.toc-list ol li a{
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  color: var(--color-muted);
+  text-decoration: none;
+}
+</style>
+</head>
+<body>
+
+<section role="cover">
+  <p class="kicker">面试备战资料</p>
+  <p class="cover-title">Java 中级开发工程师<br>面试题集</p>
+  <p class="cover-sub">Java 基础 10 题 · Spring 框架 10 题</p>
+  <p class="cover-gap"></p>
+  <p class="cover-meta">适用对象：有 3 到 5 年经验、准备面试中级岗位的 Java 后端开发</p>
+  <p class="cover-meta">每题包含考察点、参考回答、追问与易错点</p>
+  <p class="cover-meta">2026 年 12 月</p>
+</section>
+
+<section role="cover">
+<nav class="doc-toc" aria-label="文档目录">
+  <p class="toc-title">目录</p>
+  <ol class="toc-list">
+    <li><a href="#section-1">一、使用说明</a></li>
+    <li><a href="#section-12">二、Java 基础篇</a>
+      <ol>
+        <li><a href="#section-2">题 1｜Java 是值传递还是引用传递？</a></li>
+        <li><a href="#section-3">题 2｜深拷贝和浅拷贝有什么区别？如何实现深拷贝？</a></li>
+        <li><a href="#section-4">题 3｜什么是反射？有什么用途和缺点？</a></li>
+        <li><a href="#section-5">题 4｜Java 8 有哪些重要新特性？Stream 有什么特点？</a></li>
+        <li><a href="#section-6">题 5｜JVM 运行时数据区包括哪些部分？哪些线程共享，哪些线程私有？</a></li>
+        <li><a href="#section-7">题 6｜JVM 如何判断对象可以被回收？常见的垃圾回收器有哪些？</a></li>
+        <li><a href="#section-8">题 7｜类加载过程是怎样的？什么是双亲委派模型？</a></li>
+        <li><a href="#section-9">题 8｜线程有哪几种状态？sleep 和 wait 有什么区别？</a></li>
+        <li><a href="#section-10">题 9｜CAS 的原理是什么？有哪些问题？</a></li>
+        <li><a href="#section-11">题 10｜synchronized 和 ReentrantLock 有什么区别？如何选择？</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-23">三、Spring 框架篇</a>
+      <ol>
+        <li><a href="#section-13">题 11｜如何理解 IoC 和 DI？Spring 容器的启动流程是怎样的？</a></li>
+        <li><a href="#section-14">题 12｜BeanFactory 和 ApplicationContext 有什么区别？BeanFactoryPostProcessor 和 BeanPostProcessor 又有什么区别？</a></li>
+        <li><a href="#section-15">题 13｜Spring 有哪些依赖注入方式？@Autowired 和 @Resource 有什么区别？</a></li>
+        <li><a href="#section-16">题 14｜Bean 有哪些作用域？把 prototype 的 Bean 注入到 singleton 的 Bean 中，为什么拿到的总是同一个对象？</a></li>
+        <li><a href="#section-17">题 15｜讲一下 Spring MVC 处理一个请求的完整流程。</a></li>
+        <li><a href="#section-18">题 16｜JDK 动态代理和 CGLIB 动态代理有什么区别？Spring AOP 如何选择？</a></li>
+        <li><a href="#section-19">题 17｜过滤器和拦截器有什么区别？</a></li>
+        <li><a href="#section-20">题 18｜Spring Boot 项目中如何做全局异常处理？</a></li>
+        <li><a href="#section-21">题 19｜Spring 管理事务有哪几种方式？@Transactional 的原理是什么？</a></li>
+        <li><a href="#section-22">题 20｜Spring 框架中用到了哪些设计模式？请举例说明。</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-24">四、答题建议</a></li>
+  </ol>
+</nav>
+</section>
+
+<section role="body" data-page-restart="1">
+
+<h1 id="section-1">一、使用说明</h1>
+<p>本题集面向有 3 到 5 年经验、准备面试 Java 中级开发工程师岗位的读者，共 20 题，其中 Java 基础 10 题、Spring 框架 10 题。每题由四部分组成：考察点说明面试官想确认什么；参考回答给出可以直接说出口的答案；追问列出面试官最常接着问的问题及答法；易错点提醒常见的错误说法。</p>
+<p>String、HashMap、线程池、Bean 生命周期、循环依赖、事务失效等另一批高频题，已收录在《中级Java程序员面试手册》中，本册不重复，两份资料可以搭配使用。</p>
+<table>
+<caption>表 1　题目总览</caption>
+<colgroup>
+<col style="width:9%"><col style="width:57%"><col style="width:14%"><col style="width:20%">
+</colgroup>
+<thead>
+<tr><th>题号</th><th>题目</th><th>难度</th><th>出现频率</th></tr>
+</thead>
+<tbody>
+<tr><td>题 1</td><td>Java 是值传递还是引用传递</td><td>低</td><td>高频</td></tr>
+<tr><td>题 2</td><td>深拷贝和浅拷贝的区别与实现</td><td>低</td><td>常见</td></tr>
+<tr><td>题 3</td><td>反射的用途和缺点</td><td>低</td><td>高频</td></tr>
+<tr><td>题 4</td><td>Java 8 新特性与 Stream 的特点</td><td>低</td><td>高频</td></tr>
+<tr><td>题 5</td><td>JVM 运行时数据区</td><td>中</td><td>必问</td></tr>
+<tr><td>题 6</td><td>对象回收判断与常见垃圾回收器</td><td>中</td><td>必问</td></tr>
+<tr><td>题 7</td><td>类加载过程与双亲委派模型</td><td>中</td><td>高频</td></tr>
+<tr><td>题 8</td><td>线程状态，sleep 与 wait 的区别</td><td>低</td><td>高频</td></tr>
+<tr><td>题 9</td><td>CAS 的原理与问题</td><td>中</td><td>高频</td></tr>
+<tr><td>题 10</td><td>synchronized 与 ReentrantLock 的区别</td><td>中</td><td>必问</td></tr>
+<tr><td>题 11</td><td>IoC 与 DI 的理解，容器启动流程</td><td>中</td><td>必问</td></tr>
+<tr><td>题 12</td><td>BeanFactory 与 ApplicationContext，两类后处理器</td><td>中</td><td>常见</td></tr>
+<tr><td>题 13</td><td>依赖注入方式，@Autowired 与 @Resource</td><td>低</td><td>必问</td></tr>
+<tr><td>题 14</td><td>Bean 的作用域，prototype 注入 singleton 的问题</td><td>中</td><td>常见</td></tr>
+<tr><td>题 15</td><td>Spring MVC 的请求处理流程</td><td>中</td><td>必问</td></tr>
+<tr><td>题 16</td><td>JDK 动态代理与 CGLIB 动态代理</td><td>中</td><td>高频</td></tr>
+<tr><td>题 17</td><td>过滤器与拦截器的区别</td><td>低</td><td>高频</td></tr>
+<tr><td>题 18</td><td>全局异常处理</td><td>低</td><td>常见</td></tr>
+<tr><td>题 19</td><td>Spring 事务的方式与 @Transactional 的原理</td><td>中</td><td>必问</td></tr>
+<tr><td>题 20</td><td>Spring 中的设计模式</td><td>中</td><td>高频</td></tr>
+</tbody>
+</table>
+<p class="note">注：难度与出现频率为备考经验估计，不同公司和岗位差异较大。</p>
+
+<h1 id="section-12">二、Java 基础篇</h1>
+
+<h2 id="section-2">题 1｜Java 是值传递还是引用传递？</h2>
+<p class="meta"><strong>考察点：</strong>对参数传递机制的理解，能否解释“方法里修改了对象内容，调用方能看到；方法里给参数重新赋值，调用方却看不到”这一现象。</p>
+<p>Java 只有值传递。基本类型传的是值的副本，方法内怎么改都不影响调用方。引用类型传的是引用的副本：形参和实参指向同一个对象，所以方法内修改对象的内容，调用方能看到；但方法内让形参指向一个新对象，只改变了这个副本，调用方手里的引用不变。</p>
+<p>可以把引用类型的参数理解成“复制了一把钥匙”：用这把钥匙开门搬走家具，也就是修改对象，双方都受影响；另配一把钥匙去开别的门，也就是重新赋值，和原来那把钥匙没有关系。</p>
+<p><strong>追问：</strong>String 作为参数时，为什么方法内的修改不生效？因为 String 不可变，所谓的修改其实是创建了新对象并让形参重新指向它，而形参只是一个副本。想让修改生效，需要借助返回值、成员变量，或者改用 StringBuilder。</p>
+<p><strong>易错点：</strong>回答“基本类型是值传递，引用类型是引用传递”是错误的，Java 中不存在引用传递。</p>
+
+<h2 id="section-3">题 2｜深拷贝和浅拷贝有什么区别？如何实现深拷贝？</h2>
+<p class="meta"><strong>考察点：</strong>对象复制与引用关系，以及 Object 的 clone 方法的行为。</p>
+<p>浅拷贝只复制对象本身，字段里的引用类型仍然指向原来的对象，新旧对象共享这些内部对象。深拷贝会沿着引用关系递归复制，新旧对象之间不再共享任何可变对象。Object 的 clone 方法默认是浅拷贝，类必须实现 Cloneable 接口并重写 clone，否则会抛出 CloneNotSupportedException。</p>
+<p>实现深拷贝有三种常见做法：</p>
+<ul>
+<li>重写 clone 方法：对每个引用字段递归拷贝，适合结构简单的类；</li>
+<li>拷贝构造器：显式编写复制逻辑，不依赖 clone，代码更清晰；</li>
+<li>序列化后再反序列化：适合复杂的对象关系，但要求涉及的类都可序列化，性能也最差。</li>
+</ul>
+<p><strong>追问：</strong>String 类型的字段需要深拷贝吗？不需要。String、Integer 等对象是不可变的，即使被共享也不会被意外修改，深拷贝只需要处理可变对象。</p>
+<p><strong>易错点：</strong>以为实现了 Cloneable 接口就是深拷贝。实际上不做额外处理的 clone 仍是浅拷贝，内部的 List、Date 等字段依然被两个对象共享。</p>
+
+<h2 id="section-4">题 3｜什么是反射？有什么用途和缺点？</h2>
+<p class="meta"><strong>考察点：</strong>对运行时类型信息的理解，以及是否知道反射在主流框架中的位置。</p>
+<p>反射是程序在运行时检查和操作类的能力：可以获取类的构造器、字段、方法和注解，并在运行时创建对象、调用方法、读写属性，即使成员是私有的。获取 Class 对象有三种方式：调用对象的 getClass 方法、使用类名加 class 字面量、调用 Class 的 forName 方法（会触发类初始化）。</p>
+<p>反射主要用在通用框架中：Spring 根据类的信息创建 Bean 并注入依赖，MyBatis 把查询结果映射到实体类，Jackson 等序列化库读取字段生成 JSON。</p>
+<p>它有三个缺点：</p>
+<ul>
+<li>性能开销比直接调用大，热点代码需要缓存反射对象；</li>
+<li>可以访问私有成员，破坏了封装；</li>
+<li>受模块系统约束，JDK 16 起默认拒绝跨模块的非法访问，部分库需要额外的启动参数。</li>
+</ul>
+<p><strong>追问：</strong>用 new 创建对象和用反射创建对象有什么区别？new 在编译期就确定了类型，由字节码指令直接完成；反射在运行时才解析类型，更灵活，但有额外开销。</p>
+<p><strong>易错点：</strong>把反射的性能说得太绝对。反射确实比直接调用慢，但经过缓存和优化后差距会明显缩小，回答时应当说明前提。</p>
+
+<h2 id="section-5">题 4｜Java 8 有哪些重要新特性？Stream 有什么特点？</h2>
+<p class="meta"><strong>考察点：</strong>是否熟悉现代 Java 的写法，能否说清 Stream 的工作方式。</p>
+<p>Java 8 引入了 Lambda 表达式和函数式接口、Stream API、Optional、接口的默认方法与静态方法、新的日期时间 API，以及 CompletableFuture。Lambda 简化了匿名内部类的写法，Stream 提供了声明式的集合处理方式，Optional 用来明确表达“值可能不存在”。</p>
+<p>Stream 有三个关键特点：</p>
+<ul>
+<li>不保存数据：它是对数据源的加工流程，本身不存储元素；</li>
+<li>惰性求值：filter、map 等中间操作不会立即执行，遇到 collect、forEach 等终止操作才一次性执行；</li>
+<li>只能消费一次：一个流调用过终止操作后不能再次使用，否则抛出 IllegalStateException。</li>
+</ul>
+<p><strong>追问一：</strong>map 和 flatMap 有什么区别？map 是一对一转换，每个输入元素得到一个输出元素；flatMap 是一对多，先把每个元素转换成一个流，再把所有流合并成一个流，常用于把嵌套的列表摊平。</p>
+<p><strong>追问二：</strong>使用并行流要注意什么？parallelStream 底层使用公共的 ForkJoinPool，适合数据量大、以纯计算为主的任务；不适合包含阻塞 IO 的任务，也不能在处理过程中修改共享变量。</p>
+<p><strong>易错点：</strong>把 Stream 等同于“更快”。它的价值在于表达清晰，串行流通常不会比手写循环更快。</p>
+
+<h2 id="section-6">题 5｜JVM 运行时数据区包括哪些部分？哪些线程共享，哪些线程私有？</h2>
+<p class="meta"><strong>考察点：</strong>JVM 的内存布局，以及它与内存溢出、栈溢出等线上问题的对应关系。</p>
+<p>运行时数据区分两类。线程私有的部分随线程创建和销毁，包括：</p>
+<ul>
+<li>程序计数器：记录当前线程执行到的字节码位置，是唯一不会发生内存溢出的区域；</li>
+<li>Java 虚拟机栈：每个方法调用对应一个栈帧，存放局部变量表、操作数栈等信息；</li>
+<li>本地方法栈：为本地方法服务，HotSpot 虚拟机把它与虚拟机栈合在一起。</li>
+</ul>
+<p>线程共享的部分是堆和方法区。堆是对象实例的主要存放地，分为新生代（Eden 区和两个 Survivor 区）与老年代，是垃圾回收的主要区域。方法区存放类的元数据、运行时常量等信息，HotSpot 从 JDK 8 起用元空间实现它，使用的是本地内存。此外还有不属于运行时数据区的直接内存，NIO 操作会用到。</p>
+<p><strong>追问：</strong>栈溢出和堆溢出的典型场景分别是什么？栈深度超过上限时抛出 StackOverflowError，常见于没有终止条件的递归；堆或元空间不足时抛出 OutOfMemoryError，常见于大对象、内存泄漏，或加载的类过多导致元空间耗尽。</p>
+<p><strong>易错点：</strong>仍然说“方法区就是永久代”。永久代是 JDK 7 及以前 HotSpot 的实现方式，JDK 8 起已被元空间取代。</p>
+
+<h2 id="section-7">题 6｜JVM 如何判断对象可以被回收？常见的垃圾回收器有哪些？</h2>
+<p class="meta"><strong>考察点：</strong>垃圾回收的基础知识，以及对线上默认回收器的了解。</p>
+<p>主流 JVM 使用可达性分析算法：从一组称为 GC Roots 的根对象出发（例如栈中引用的对象、类的静态变量、常量、JNI 引用），沿着引用链遍历，能够到达的对象存活，不可达的对象可以被回收。之所以不使用引用计数，是因为引用计数无法处理循环引用。</p>
+<p>基础算法有三种：标记清除，会留下碎片；标记复制，新生代使用，需要空出一块空间；标记整理，老年代使用，通过移动对象消除碎片。在分代收集下，新生代的回收称为 Minor GC，涉及整个堆和方法区的回收称为 Full GC。</p>
+<p>常见的垃圾回收器：</p>
+<ul>
+<li>Parallel：多线程并行，注重吞吐量，是 JDK 8 的默认回收器；</li>
+<li>G1：把堆划分成大小相等的 Region，可以设置期望的停顿时间，JDK 9 起为默认回收器；</li>
+<li>ZGC、Shenandoah：以极低的停顿时间为目标，适合大内存、对延迟敏感的服务。</li>
+</ul>
+<p><strong>追问：</strong>对象什么时候会进入老年代？大对象直接进入；新生代对象每经历一次回收且存活，年龄就加一，达到晋升阈值后进入老年代，阈值可以配置，默认上限是 15。</p>
+<p><strong>易错点：</strong>只背得出算法名字，说不出 G1 和 Parallel 的区别。区别在于 G1 的停顿时间可以预期，而不是 G1 一定更快。</p>
+
+<h2 id="section-8">题 7｜类加载过程是怎样的？什么是双亲委派模型？</h2>
+<p class="meta"><strong>考察点：</strong>类加载机制，以及是否了解自定义类加载器的应用场景。</p>
+<p>一个类从加载到可用，要经过加载、验证、准备、解析、初始化几个阶段。加载是根据类的全限定名获取字节流并生成 Class 对象；验证确保字节码合法且安全；准备为静态变量分配内存并设置零值；解析把常量池中的符号引用替换为直接引用；初始化执行类的构造器，也就是静态变量的赋值和静态代码块，这是真正开始执行用户代码的阶段。</p>
+<p>类加载器分为启动类加载器、平台类加载器（JDK 8 及以前称为扩展类加载器）、应用程序类加载器，以及自定义加载器。双亲委派模型是指：类加载器收到加载请求后，先委派给父加载器完成，父加载器无法完成时才自己加载。这样做的目的有两个：避免同一个类被重复加载；保证核心类库的安全，自己编写的 java.lang.String 不会被加载。</p>
+<p><strong>追问一：</strong>有哪些打破双亲委派的场景？JDBC 这类 SPI 需要加载用户类路径下的实现，启动类加载器无法做到，于是通过线程上下文类加载器委派给应用类加载器；Tomcat 为每个应用提供独立的类加载器，实现应用之间的类隔离；热部署也依赖自定义类加载器。</p>
+<p><strong>追问二：</strong>如何判断两个类是否相同？不仅全限定名要相同，还必须由同一个类加载器加载。</p>
+<p><strong>易错点：</strong>混淆准备阶段和初始化阶段。普通静态变量在准备阶段只是零值，真正的赋值发生在初始化阶段；被 final 修饰的编译期常量例外，它在准备阶段就会被赋值。</p>
+
+<h2 id="section-9">题 8｜线程有哪几种状态？sleep 和 wait 有什么区别？</h2>
+<p class="meta"><strong>考察点：</strong>线程状态的转换，以及对锁释放行为的理解。</p>
+<p>Thread 的 State 枚举定义了六种状态：新建（NEW）、可运行（RUNNABLE）、阻塞（BLOCKED，等待获取监视器锁）、无限期等待（WAITING，调用了 wait、join 等方法）、限期等待（TIMED_WAITING，调用了带时间的 sleep、wait 等方法）、终止（TERMINATED）。</p>
+<p>sleep 和 wait 的区别主要有四点：</p>
+<ul>
+<li>归属不同：sleep 是 Thread 的静态方法，wait 是 Object 的方法；</li>
+<li>是否释放锁：sleep 不释放已持有的锁，wait 会释放该对象的监视器锁；</li>
+<li>唤醒方式：sleep 到时间后自动恢复；wait 需要 notify、notifyAll 或超时才能返回，返回后还要重新竞争锁；</li>
+<li>使用条件：wait 必须在同步代码块中调用，否则抛出 IllegalMonitorStateException。</li>
+</ul>
+<p>两者都会响应中断，并抛出 InterruptedException。</p>
+<p><strong>追问：</strong>调用 start 方法和直接调用 run 方法有什么区别？start 会由虚拟机创建新线程并执行 run 方法；直接调用 run 只是普通的方法调用，仍然在当前线程中执行。</p>
+<p><strong>易错点：</strong>认为线程调用 sleep 后进入 BLOCKED 状态，实际上进入的是 TIMED_WAITING。BLOCKED 只用于等待进入 synchronized 代码块或方法。</p>
+
+<h2 id="section-10">题 9｜CAS 的原理是什么？有哪些问题？</h2>
+<p class="meta"><strong>考察点：</strong>无锁并发的基础，以及 Java 原子类的实现原理。</p>
+<p>CAS 即比较并交换，涉及三个操作数：内存中的值 V、期望值 E 和新值 N。只有当 V 等于 E 时，才把 V 更新为 N，否则不做任何操作，整个过程由处理器指令保证原子性。它体现的是乐观的思路：不加锁，先尝试更新，发现值被其他线程改过就重试。JUC 包中 atomic 包下的 AtomicInteger 等原子类就建立在 CAS 之上，并配合 volatile 保证可见性。</p>
+<p>CAS 有三个问题：</p>
+<ul>
+<li>ABA 问题：值从 A 改成 B 又改回 A，CAS 发现不了变化，对引用类型可能造成数据错乱，解决办法是加上版本号，例如使用 AtomicStampedReference；</li>
+<li>自旋开销：竞争激烈时不断失败重试，消耗 CPU，LongAdder 通过分散热点来缓解这个问题；</li>
+<li>只能保证单个变量的原子操作，多个变量需要加锁，或者封装成一个对象再更新。</li>
+</ul>
+<p><strong>追问：</strong>volatile 能保证原子性吗？不能。它只保证可见性和有序性，像自增这种由读取、修改、写回三步组成的操作，仍然会出现更新丢失。</p>
+<p><strong>易错点：</strong>认为 CAS 完全没有开销，忽略了高并发下自旋重试带来的 CPU 消耗。</p>
+
+<h2 id="section-11">题 10｜synchronized 和 ReentrantLock 有什么区别？如何选择？</h2>
+<p class="meta"><strong>考察点：</strong>两种锁的实现层次、功能差异和实际选型。</p>
+<p>两者都是可重入锁，区别主要在实现层次和功能上。synchronized 是 JVM 关键字，自动加锁和释放锁，代码简洁，JDK 6 之后加入了锁升级、自适应自旋等优化。ReentrantLock 是 JDK 类库中的实现，基于 AQS，需要手动调用 lock 和 unlock，unlock 必须放在 finally 代码块中。两者的主要差异见表 2。</p>
+<table>
+<caption>表 2　synchronized 与 ReentrantLock 对比</caption>
+<colgroup><col style="width:28%"><col style="width:34%"><col style="width:38%"></colgroup>
+<thead><tr><th>对比维度</th><th>synchronized</th><th>ReentrantLock</th></tr></thead>
+<tbody>
+<tr><td>实现层次</td><td>JVM 关键字</td><td>JDK 类库，基于 AQS 实现</td></tr>
+<tr><td>释放锁</td><td>自动释放</td><td>手动调用 unlock，需放在 finally 中</td></tr>
+<tr><td>可中断</td><td>不支持</td><td>支持，等待锁时可以响应中断</td></tr>
+<tr><td>限时获取</td><td>不支持</td><td>支持，tryLock 可以设置等待时间</td></tr>
+<tr><td>公平锁</td><td>不支持</td><td>支持，构造时传入 true</td></tr>
+<tr><td>多个等待条件</td><td>不支持，只能配合 wait 和 notify</td><td>支持，可以创建多个 Condition</td></tr>
+</tbody>
+</table>
+<p>选择原则：没有特殊需求时优先使用 synchronized，写法简单，也不会忘记释放锁；需要可中断、限时、公平锁或多个等待队列时，使用 ReentrantLock。</p>
+<p><strong>追问：</strong>什么是可重入？同一个线程可以多次获取自己已经持有的锁，不会被自己阻塞，释放时需要释放相同的次数。</p>
+<p><strong>易错点：</strong>认为 ReentrantLock 一定比 synchronized 快。经过优化后两者的性能已经接近，选型应看功能需求，而不是只看速度。</p>
+
+<h1 id="section-23">三、Spring 框架篇</h1>
+
+<h2 id="section-13">题 11｜如何理解 IoC 和 DI？Spring 容器的启动流程是怎样的？</h2>
+<p class="meta"><strong>考察点：</strong>对 Spring 核心思想的理解，检验是否只会使用注解，而不清楚容器做了什么。</p>
+<p>IoC 即控制反转，指对象的创建以及对象之间依赖关系的组装，不再由对象自己完成，而是交给容器管理。DI 即依赖注入，是实现 IoC 最常见的方式：容器在创建 Bean 时，把它需要的依赖传进去。这样做的好处是降低耦合、依赖可以替换、便于单元测试，同时由容器统一管理生命周期，例如单例 Bean 在整个应用中复用。</p>
+<p>容器的启动大致分为四步：</p>
+<ul>
+<li>读取配置：扫描注解，解析 XML 或 Java 配置类；</li>
+<li>注册定义：把每个 Bean 的信息封装成 BeanDefinition，注册到 BeanFactory；</li>
+<li>扩展处理：执行 BeanFactoryPostProcessor，修改 Bean 的定义，例如解析配置中的占位符；</li>
+<li>实例化与装配：创建单例 Bean，填充属性，完成初始化，放入单例池。</li>
+</ul>
+<p><strong>追问：</strong>IoC 和 DI 是一回事吗？不是。IoC 是一种设计思想，DI 是实现它的手段之一，另一种手段是依赖查找，即对象主动向容器获取依赖。</p>
+<p><strong>易错点：</strong>把 IoC 简单理解为“Spring 帮我们创建对象”，忽略了它对依赖关系和生命周期的统一管理。</p>
+
+<h2 id="section-14">题 12｜BeanFactory 和 ApplicationContext 有什么区别？BeanFactoryPostProcessor 和 BeanPostProcessor 又有什么区别？</h2>
+<p class="meta"><strong>考察点：</strong>容器的核心接口，以及两个扩展点的执行时机。</p>
+<p>BeanFactory 是 IoC 容器最基础的接口，提供获取 Bean、判断 Bean 是否存在等基本能力，默认在获取时才创建对象。ApplicationContext 在它的基础上扩展，除了充当容器，还提供国际化、事件发布、资源加载和环境信息，并且会自动注册后处理器，在启动时预先实例化所有的单例 Bean。日常开发中使用的都是 ApplicationContext。</p>
+<p>两个后处理器的区别在于介入的时机不同：</p>
+<ul>
+<li>BeanFactoryPostProcessor 工作在 Bean 定义加载完成之后、Bean 实例化之前，修改的是 BeanDefinition，例如把配置中的占位符替换成真实的值；</li>
+<li>BeanPostProcessor 工作在 Bean 实例化之后、初始化的前后，处理的是 Bean 实例本身，可以在初始化前后加工甚至替换对象，Spring AOP 生成代理对象就是靠它实现的。</li>
+</ul>
+<p><strong>追问：</strong>Spring AOP 的代理对象是在 Bean 生命周期的哪个阶段生成的？在初始化之后，由 AbstractAutoProxyCreator 这个 BeanPostProcessor 在初始化后的处理方法中生成代理对象，并用代理对象替换原始对象放入容器。</p>
+<p><strong>易错点：</strong>两个后处理器的名字相近，回答时容易混淆。记住“一个修改定义，一个加工实例”。</p>
+
+<h2 id="section-15">题 13｜Spring 有哪些依赖注入方式？@Autowired 和 @Resource 有什么区别？</h2>
+<p class="meta"><strong>考察点：</strong>对注入方式的取舍，以及两个常用注解的处理规则。</p>
+<p>注入方式有三种。构造器注入通过构造方法传入依赖，是官方推荐的方式：依赖可以声明为 final，对象创建完成时依赖必然已经就绪，不会出现空值，单元测试时也便于直接传参；当类只有一个构造方法时，甚至不需要加 @Autowired。Setter 注入适合可选的依赖。字段注入直接在字段上使用 @Autowired，代码最短，但依赖不能声明为 final，脱离容器后难以测试，也会掩盖一个类依赖过多的问题，不建议大量使用。</p>
+<p>@Autowired 和 @Resource 的区别：</p>
+<ul>
+<li>来源不同：@Autowired 由 Spring 提供，@Resource 是 JDK 内置的 JSR-250 标准注解；</li>
+<li>匹配规则不同：@Autowired 默认按类型匹配，有多个候选者时再参考 @Qualifier、@Primary 或字段名；@Resource 默认先按名称匹配，找不到时再按类型匹配；</li>
+<li>使用位置不同：@Autowired 可以用在构造器、方法和字段上，@Resource 只能用在方法和字段上；</li>
+<li>是否必需：@Autowired 默认要求依赖必须存在，可以设置 required 属性为 false；@Resource 找不到依赖时直接报错。</li>
+</ul>
+<p><strong>追问：</strong>@Component 和 @Bean 有什么区别？@Component 写在类上，由组件扫描自动发现并注册；@Bean 写在配置类的方法上，方法的返回值就是 Bean，适合注册第三方库中的类，或需要自定义创建过程的 Bean。</p>
+<p><strong>易错点：</strong>同一个类型有多个实现类时没有处理歧义，启动时报 NoUniqueBeanDefinitionException。可以通过 @Qualifier 指定名称、给其中一个实现加上 @Primary，或者使用 @Resource 按名称注入。</p>
+
+<h2 id="section-16">题 14｜Bean 有哪些作用域？把 prototype 的 Bean 注入到 singleton 的 Bean 中，为什么拿到的总是同一个对象？</h2>
+<p class="meta"><strong>考察点：</strong>作用域的概念，以及实际项目中容易遇到的问题。</p>
+<p>Spring 支持 singleton（默认，整个容器中只有一个实例）、prototype（每次获取都创建新实例），以及 request、session、application、websocket 等作用域，后几种只在 Web 环境下有效。</p>
+<p>问题产生的原因是：singleton 的 Bean 在容器启动时只创建一次，注入依赖也只发生一次。之后每次调用方法，使用的都是当初注入的那个 prototype 对象，它不会再每次新建，表现得和 singleton 一样。</p>
+<p>常见的解决方式：</p>
+<ul>
+<li>注入 ObjectProvider，每次调用它的 getObject 方法获取新的实例；</li>
+<li>在方法上使用 @Lookup 注解，Spring 会生成子类来覆盖这个方法；</li>
+<li>在需要的地方调用 ApplicationContext 的 getBean 方法；</li>
+<li>为 request、session 等作用域的 Bean 声明作用域代理，注入的是代理对象，调用时再根据当前请求找到真正的实例。</li>
+</ul>
+<p><strong>追问：</strong>Spring 的单例 Bean 是线程安全的吗？Spring 本身不做保证。如果 Bean 没有可变的成员变量，它就是线程安全的；存在可变状态时，需要开发者自己处理，例如改为无状态设计、使用 ThreadLocal 或者加锁。</p>
+<p><strong>易错点：</strong>认为把 Bean 声明成 prototype 之后，每次使用都会新建对象，忽略了依赖注入只发生一次。</p>
+
+<h2 id="section-17">题 15｜讲一下 Spring MVC 处理一个请求的完整流程。</h2>
+<p class="meta"><strong>考察点：</strong>对 DispatcherServlet 以及各个组件职责的掌握程度。</p>
+<p>Spring MVC 的核心是前端控制器 DispatcherServlet，所有请求都先经过它，再由它分发。处理流程如下：</p>
+<ol>
+<li>请求到达 DispatcherServlet；</li>
+<li>DispatcherServlet 查询 HandlerMapping，根据请求地址找到对应的处理方法和拦截器链；</li>
+<li>拦截器执行前置处理，然后由 HandlerAdapter 调用处理方法，期间完成参数绑定与校验；</li>
+<li>Controller 中的方法执行并返回结果；</li>
+<li>DispatcherServlet 通过视图解析器解析视图并渲染，或者通过消息转换器把返回值写成 JSON；</li>
+<li>写回响应，最后执行拦截器的后置处理和完成回调。</li>
+</ol>
+<div data-flowchart data-width="520" data-height="440">
+  <div data-node="s" data-shape="flowChartTerminator" data-x="190" data-y="0" data-w="140" data-h="40">请求到达</div>
+  <div data-node="h" data-shape="flowChartProcess" data-x="160" data-y="70" data-w="200" data-h="44">HandlerMapping 定位处理方法</div>
+  <div data-node="a" data-shape="flowChartProcess" data-x="160" data-y="144" data-w="200" data-h="44">HandlerAdapter 执行 Controller</div>
+  <div data-node="r" data-shape="flowChartProcess" data-x="140" data-y="218" data-w="240" data-h="44">解析视图或序列化返回值</div>
+  <div data-node="e" data-shape="flowChartTerminator" data-x="190" data-y="292" data-w="140" data-h="40">写回响应</div>
+  <div data-edge data-from="s" data-to="h"></div>
+  <div data-edge data-from="h" data-to="a"></div>
+  <div data-edge data-from="a" data-to="r"></div>
+  <div data-edge data-from="r" data-to="e"></div>
+</div>
+<p class="note">图 1　Spring MVC 请求处理流程（各环节均由 DispatcherServlet 调度）</p>
+<p><strong>追问：</strong>@RequestBody 和 @RequestParam 有什么区别？@RequestBody 读取请求体，由 HttpMessageConverter 把 JSON 反序列化成对象；@RequestParam 读取 URL 参数或表单字段，绑定到简单类型的参数上。另外，@RestController 相当于 @Controller 加上 @ResponseBody，方法返回值直接写入响应体。</p>
+<p><strong>易错点：</strong>遗漏 HandlerAdapter。Controller 中方法的签名各不相同，DispatcherServlet 并不直接调用它们，而是交给 HandlerAdapter 统一执行。</p>
+
+<h2 id="section-18">题 16｜JDK 动态代理和 CGLIB 动态代理有什么区别？Spring AOP 如何选择？</h2>
+<p class="meta"><strong>考察点：</strong>AOP 的实现基础，以及 final 方法上的切面不生效等问题的原因。</p>
+<p>JDK 动态代理要求目标类实现接口，它在运行时生成一个实现了相同接口的代理类，并通过反射调用目标方法。CGLIB 不要求接口，它通过继承目标类生成子类并重写方法来实现增强，因此不能代理被 final 修饰的类，final、private、static 方法也不会被增强。在 JDK 8 及之后的版本中，两种代理的性能差距已经很小。</p>
+<p>Spring AOP 的选择规则是：目标类实现了接口时，默认使用 JDK 动态代理，否则使用 CGLIB；也可以把 proxyTargetClass 属性设置为 true，强制使用 CGLIB。Spring Boot 2.0 起该属性默认为 true，所以在 Spring Boot 项目中，默认使用的都是 CGLIB 代理。</p>
+<p><strong>追问：</strong>既然 AOP 基于代理，哪些调用不会被增强？同一个类内部的方法互相调用时，使用的是 this 而不是代理对象，因此被调用方法上的切面不会生效，@Transactional 也是如此。</p>
+<p><strong>易错点：</strong>认为 Spring Boot 中默认使用 JDK 动态代理。实际上从 2.0 版本开始，默认使用 CGLIB。</p>
+
+<h2 id="section-19">题 17｜过滤器和拦截器有什么区别？</h2>
+<p class="meta"><strong>考察点：</strong>是否清楚两者归属的规范、执行时机和适用场景。</p>
+<p>过滤器属于 Servlet 规范，由 Servlet 容器调用；拦截器属于 Spring MVC，由 DispatcherServlet 调度。一个请求的执行顺序是：过滤器，拦截器的 preHandle 方法，Controller，拦截器的 postHandle 方法，拦截器的 afterCompletion 方法，最后返回到过滤器。两者的对比见表 3。</p>
+<table>
+<caption>表 3　过滤器与拦截器对比</caption>
+<colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<thead><tr><th>对比维度</th><th>过滤器</th><th>拦截器</th></tr></thead>
+<tbody>
+<tr><td>所属规范</td><td>Servlet 规范</td><td>Spring MVC</td></tr>
+<tr><td>作用范围</td><td>几乎所有请求，包括静态资源</td><td>只拦截经过 DispatcherServlet 的请求</td></tr>
+<tr><td>能否获取处理方法信息</td><td>不能</td><td>能，可以取得 Controller 和方法的信息</td></tr>
+<tr><td>与 Spring 的关系</td><td>需借助 Spring Boot 的注册机制才能注入 Bean</td><td>由 Spring 创建，可以直接注入 Bean</td></tr>
+<tr><td>典型用途</td><td>编码、跨域、日志、XSS 过滤</td><td>登录校验、权限检查、耗时统计</td></tr>
+</tbody>
+</table>
+<p><strong>追问：</strong>过滤器中抛出的异常能被全局异常处理捕获吗？不能。全局异常处理只作用于请求进入 DispatcherServlet 之后的流程，过滤器中的异常需要由过滤器自己处理，或者交给容器的错误页机制处理。</p>
+<p><strong>易错点：</strong>只回答“过滤器在拦截器之前执行”，却说不清楚两者在归属和能力上的差异。</p>
+
+<h2 id="section-20">题 18｜Spring Boot 项目中如何做全局异常处理？</h2>
+<p class="meta"><strong>考察点：</strong>实际项目经验，能否给出统一返回结构和规范的异常处理方案。</p>
+<p>通常需要准备两部分。一是统一的返回对象，包含状态码、提示信息和数据；二是自定义的业务异常类，携带错误码，用来区分不同的业务错误。然后编写一个全局异常处理类：在类上添加 @RestControllerAdvice，在处理方法上添加 @ExceptionHandler 并指定要处理的异常类型，方法返回统一的结果对象，必要时配合 @ResponseStatus 设置 HTTP 状态码。</p>
+<p>处理时建议区分三类异常：</p>
+<ul>
+<li>参数校验异常：提示具体是哪个字段不合法，返回 400 状态码；</li>
+<li>业务异常：返回对应的错误码和提示信息，记录简要日志；</li>
+<li>其他未知异常：返回统一的通用提示，不把堆栈信息暴露给前端，同时在服务端记录完整的错误日志。</li>
+</ul>
+<p>当一个异常可以匹配多个处理方法时，Spring 会选择匹配程度最高的那个，也就是异常类型最具体的处理方法。</p>
+<p><strong>追问：</strong>这种处理方式有什么局限？它只能处理进入 Controller 流程之后抛出的异常。过滤器中的异常，以及没有匹配到接口时的 404，默认都不经过这里，需要通过实现 ErrorController 等方式补充处理。</p>
+<p><strong>易错点：</strong>把所有异常统一捕获为 Exception，一律返回状态码 200 和“系统错误”。这样既无法区分错误类型，也不利于排查问题。</p>
+
+<h2 id="section-21">题 19｜Spring 管理事务有哪几种方式？@Transactional 的原理是什么？</h2>
+<p class="meta"><strong>考察点：</strong>声明式事务的实现机制，以及默认的回滚规则。</p>
+<p>Spring 提供两种方式管理事务。编程式事务由开发者通过 TransactionTemplate 或 PlatformTransactionManager 手动控制提交和回滚，控制精细，但代码侵入性强。声明式事务只需要在方法上添加 @Transactional，业务代码不感知事务的存在，是实际项目中的主流做法。</p>
+<p>@Transactional 的原理是 AOP。Spring 为包含事务方法的 Bean 创建代理对象，由事务拦截器在方法执行前后进行增强：方法执行前，拦截器通过事务管理器获取数据库连接，关闭自动提交，并把连接绑定到当前线程；方法正常返回时提交，抛出异常时按照回滚规则决定是否回滚。在同一个事务中，同一线程上的数据访问操作都复用这一个连接。</p>
+<p>它的常用属性有：</p>
+<ul>
+<li>rollbackFor 和 noRollbackFor：指定对哪些异常回滚、对哪些异常不回滚；</li>
+<li>propagation：事务传播行为，决定方法嵌套调用时如何使用事务；</li>
+<li>isolation：事务隔离级别，默认使用数据库自身的设置；</li>
+<li>readOnly：提示当前事务只读；timeout：事务的超时时间。</li>
+</ul>
+<p><strong>追问：</strong>@Transactional 默认对哪些异常回滚？默认只对 RuntimeException 和 Error 回滚，受检异常默认不回滚。因此在实际项目中通常设置 rollbackFor 属性为 Exception 类，让所有异常都触发回滚。</p>
+<p><strong>易错点：</strong>以为加上注解就一定有事务，而忽略了同类内部调用、默认配置下的非 public 方法、异常被内部代码捕获、在新线程中执行等常见的失效场景。</p>
+
+<h2 id="section-22">题 20｜Spring 框架中用到了哪些设计模式？请举例说明。</h2>
+<p class="meta"><strong>考察点：</strong>能否把设计模式与框架的实现联系起来，而不是只背模式的定义。</p>
+<p>Spring 中常见的设计模式及对应实现如下：</p>
+<ul>
+<li>工厂模式：BeanFactory 负责创建和管理 Bean；</li>
+<li>单例模式：Bean 的默认作用域，由容器保证每个名称只有一个实例；</li>
+<li>代理模式：AOP 的实现基础；</li>
+<li>模板方法模式：JdbcTemplate、RestTemplate 固定了流程，把可变的步骤留给子类或回调；</li>
+<li>观察者模式：事件机制，发布 ApplicationEvent 后由对应的监听器处理；</li>
+<li>适配器模式：HandlerAdapter 让签名各不相同的处理方法以统一的方式执行；</li>
+<li>策略模式：资源加载等场景根据条件选择不同的实现；</li>
+<li>责任链模式：拦截器链、安全过滤器链依次处理请求；</li>
+<li>建造者模式：BeanDefinitionBuilder、UriComponentsBuilder 等构建工具类。</li>
+</ul>
+<p><strong>追问：</strong>BeanFactory 和 FactoryBean 有什么区别？BeanFactory 是容器本身，负责管理所有的 Bean；FactoryBean 是一个特殊的 Bean，实现它之后，通过 getBean 获取到的是它的 getObject 方法返回的对象，而不是它自己。Spring 用它来封装复杂对象的创建过程，例如 MyBatis 中的 SqlSessionFactoryBean。</p>
+<p><strong>易错点：</strong>只列举模式的名称，却举不出对应的源码实现；或者把 BeanFactory 和 FactoryBean 的含义说反。</p>
+
+<h1 id="section-24">四、答题建议</h1>
+<p>面试中级岗位时，面试官通常不满足于标准答案，更关注你能否讲清原理，以及是否在项目中用过。回答时可以按照“先给结论，再讲原理，然后联系项目，最后补充容易出错的地方”的顺序展开，每个问题控制在一到两分钟。</p>
+<ul>
+<li>先结论后展开：用一句话直接回答问题，再补充细节；</li>
+<li>点明关键类或机制：例如指出是哪个类、哪个扩展点在起作用；</li>
+<li>联系项目场景：说明这个问题在你的项目中如何体现、如何解决；</li>
+<li>不确定时如实说明：给出自己的推测，并标明这是推测。</li>
+</ul>
+<p>以上 20 题覆盖了 Java 基础和 Spring 框架在中级面试中最常见的考察方向，建议在理解的基础上用自己的话复述，而不是逐字背诵。</p>
+
+</section>
+</body>
+</html>
