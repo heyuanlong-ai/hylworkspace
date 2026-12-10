@@ -15,7 +15,10 @@ public final class RedisKeyConstants {
      */
     public static final String USER_TOKEN_PREFIX = "diary:user:token:";
 
-    public static final String SYSTEM_NAME = "何元龙";
+    public static final String SYSTEM_NAME = "何益楠";
+
+    public static final String SYSTEM_NAME_2 = "何元龙";
+
     private RedisKeyConstants() {
     }
 }
