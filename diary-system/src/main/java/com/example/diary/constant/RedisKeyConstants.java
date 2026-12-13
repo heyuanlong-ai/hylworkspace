@@ -8,7 +8,7 @@ package com.example.diary.constant;
  * @since 1.5.0
  */
 public final class RedisKeyConstants {
-
+    public static final String AAA = "11111";
     /**
      * 用户登录 Token 白名单前缀，完整 Key 为 {@code diary:user:token:{userId}}
      * 由 UserServiceImpl 登录时写入，LoginInterceptor 每次请求比对
@@ -17,7 +17,9 @@ public final class RedisKeyConstants {
 
     public static final String SYSTEM_NAME = "何益楠";
 
-    public static final String SYSTEM_NAME_2 = "何元龙";
+    public static final String BBB = "2222222";
+
+    public static final String CCC = "33333333";
 
     private RedisKeyConstants() {
     }
